@@ -751,12 +751,12 @@ function render(){
   $("pWords").innerHTML=t.total>0?"Importe total: <b>"+esc(importeLetras(t.total))+"</b> ("+eur(t.total)+").":"";
 
   /* Condiciones: las cuatro cláusulas de Sr. Lugo Phone, adaptadas a
-     cualquier artículo/servicio y a la compra online. El detalle de pago,
-     garantía y observaciones se integra en su cláusula, sin añadir más. */
+     cualquier artículo/servicio y a la compra online, más Garantía,
+     Conformidad, Envío y Devoluciones en versión corta. */
   var garantiaTxt;
-  if(warr==="Sin garantía")garantiaTxt="La única garantía es la expresamente indicada en este documento. Al figurar «sin garantía», el vendedor no ofrece garantía adicional y la operación se realiza en el estado descrito, sin perjuicio de los derechos que la ley reconozca al comprador por vicios ocultos.";
-  else if(warr==="La del fabricante")garantiaTxt="La única garantía aplicable es la oficial del fabricante, según sus condiciones y plazos; el vendedor no ofrece garantía adicional, sin perjuicio de los derechos que la ley reconozca por vicios ocultos.";
-  else garantiaTxt="La garantía es únicamente la indicada, de "+warr+" desde la fecha de este documento, frente a defectos de funcionamiento no derivados de mal uso, golpes, líquidos, desgaste o manipulación por terceros.";
+  if(warr==="Sin garantía")garantiaTxt="No hay garantía adicional a la expresamente indicada; al figurar «sin garantía», la operación se realiza en el estado descrito, sin perjuicio de los derechos por vicios ocultos que reconozca la ley.";
+  else if(warr==="La del fabricante")garantiaTxt="La garantía es solo la oficial del fabricante, según sus condiciones y plazos; el vendedor no ofrece otra, sin perjuicio de los derechos por vicios ocultos que reconozca la ley.";
+  else garantiaTxt="Garantía de "+warr+" desde la fecha de este documento, solo frente a defectos de funcionamiento no derivados de mal uso, golpes, líquidos, desgaste o manipulación por terceros.";
   var notes=$("notes").value.trim();
   var estadoExtra="";
   var pagoTxt="";
@@ -796,12 +796,10 @@ function render(){
     ];
   }
   conds.push(
-    ["Vendedor particular","Quien vende o presta el servicio actúa como particular, no como empresa. La operación es entre particulares y no se aplica la normativa de consumo propia de la venta empresarial, salvo lo que la ley disponga para operaciones entre particulares."],
     ["Garantía",garantiaTxt],
-    ["Conformidad y reclamaciones","Quien recibe acepta el estado, el alcance y los accesorios descritos, y desde la entrega la custodia y el uso son de su responsabilidad. Toda incidencia visible deberá comunicarse por escrito al vendedor en las 48 horas siguientes a la entrega, con fotos o vídeo; pasado ese plazo se entenderá recibido conforme, sin perjuicio de los derechos por vicios ocultos que reconozca la ley."],
-    ["Envío","Si hay envío, el artículo viajará embalado y protegido. Las incidencias o daños del transporte se reclamarán ante la plataforma o el transportista según sus condiciones, y el vendedor colaborará aportando la documentación disponible. Si el paquete llega dañado, conviene fotografiarlo antes de abrirlo."],
-    ["Devoluciones","No se admiten devoluciones ni reembolsos por cambio de opinión. Solo procederán cuando lo prevea la ley o cuando lo entregado no coincida de forma relevante con lo descrito en este documento."],
-    ["Datos","Cada parte responde de la veracidad de los datos que facilita y de comunicar cualquier error en este documento en cuanto lo advierta."]
+    ["Conformidad y reclamaciones","Quien recibe acepta el estado y los accesorios descritos; desde la entrega, la custodia y el uso son su responsabilidad. Toda incidencia visible debe comunicarse por escrito en 48 horas, con fotos o vídeo; pasado ese plazo se entenderá recibido conforme, sin perjuicio de los derechos por vicios ocultos."],
+    ["Envío","Si hay envío, viajará embalado y protegido. Los daños del transporte se reclamarán ante la plataforma o el transportista, con la colaboración del vendedor. Si el paquete llega dañado, conviene fotografiarlo antes de abrirlo."],
+    ["Devoluciones","No se admiten devoluciones por cambio de opinión; solo cuando lo prevea la ley o lo entregado no coincida de forma relevante con lo descrito."]
   );
   if(notes)conds.push(["Observaciones",notes.replace(/\.*$/,".")]);
   $("pConds").innerHTML=conds.map(function(c){return"<li><b>"+esc(c[0])+".</b> "+esc(c[1])+"</li>"}).join("");
