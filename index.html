@@ -111,10 +111,10 @@ input.is-warn{border-color:#d97706}
 @media (max-width:560px){.p-signs.only-seller{grid-template-columns:minmax(0,62%)}}
 
 /* ---------- Paper ---------- */
-.paperwrap{overflow:auto;border-radius:6px}
-.paper{background:#fff;color:#191b21;width:100%;min-width:0;aspect-ratio:210/297;padding:7.2% 7.6%;box-shadow:var(--shadow);border-radius:4px;display:flex;flex-direction:column;font-size:clamp(10px,1.35vw,14.5px);line-height:1.5;position:relative;overflow:hidden;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.paperwrap{overflow:auto;border-radius:6px;container-type:inline-size}
+.paper{background:#fff;color:#191b21;width:100%;min-width:0;min-height:141.42cqw;padding:7.2% 7.6%;box-shadow:var(--shadow);border-radius:4px;display:flex;flex-direction:column;font-size:clamp(10px,1.35vw,14.5px);line-height:1.5;position:relative;overflow:hidden;-webkit-print-color-adjust:exact;print-color-adjust:exact}
 .paper>*:not(.p-watermark){position:relative;z-index:1}
-.p-watermark{position:absolute;inset:0;z-index:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2.6em;transform:rotate(-24deg) scale(1.18);opacity:.055;filter:blur(.7px);color:#161a26;font-weight:900;letter-spacing:.09em;pointer-events:none;user-select:none;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.p-watermark{position:absolute;inset:0;z-index:0;display:flex;flex-direction:column;align-items:center;justify-content:space-evenly;transform:rotate(-24deg) scale(1.18);opacity:.055;filter:blur(.7px);color:#161a26;font-weight:900;letter-spacing:.09em;pointer-events:none;user-select:none;-webkit-print-color-adjust:exact;print-color-adjust:exact}
 .p-watermark span{display:block;white-space:nowrap;font-size:2.35em;line-height:1;text-align:center}
 .preview-note{margin:10px 2px 0;font-size:12.5px;color:var(--muted);line-height:1.5}
 .btn.whatsapp{background:#128c7e;border-color:#128c7e;color:#fff}
@@ -172,10 +172,10 @@ table.p-items .r,table.p-items th.r{text-align:right;white-space:nowrap}
 .p-words b{color:#191b21;text-transform:capitalize}
 .p-conds{margin-top:1.3em;border-top:1px solid #e8eaf0;padding-top:1em}
 .p-conds h4{margin:0 0 .5em;font-size:.72em;letter-spacing:.18em;text-transform:uppercase;color:#8a90a0}
-.p-conds ul{margin:0;padding-left:1.25em;color:#454b58;font-size:.92em}
-.p-conds li{margin:.3em 0}
+.p-conds ol{margin:0;padding-left:1.35em;color:#454b58;font-size:.86em;line-height:1.42}
+.p-conds li{margin:.24em 0;padding-left:.15em}
 .p-conds li b{color:#191b21}
-.p-signs{margin-top:auto;padding-top:2em;display:grid;grid-template-columns:1fr 1fr;gap:2.2em}
+.p-signs{margin-top:auto;padding-top:1.4em;display:grid;grid-template-columns:1fr 1fr;gap:2.2em}
 .p-sign .sigimg{height:3.4em;display:flex;align-items:flex-end}
 .p-sign .sigimg img{max-height:3.4em;max-width:100%}
 .p-sign .line{border-top:1.5px solid #161a26;padding-top:.45em;font-size:.85em;color:#454b58}
@@ -200,7 +200,7 @@ table.p-items .r,table.p-items th.r{text-align:right;white-space:nowrap}
   .actions .btn{padding:10px 13px}
   .brand-sub{display:none}
   .mobilebar{display:flex;gap:8px;position:fixed;left:0;right:0;bottom:0;z-index:50;padding:10px 14px calc(10px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));background:color-mix(in srgb,var(--panel) 92%,transparent);backdrop-filter:blur(14px);border-top:1px solid var(--line)}
-  .mobilebar .btn{flex:1;justify-content:center}
+  .mobilebar .btn{flex:1;justify-content:center;padding:10px 6px;font-size:13.5px}
 }
 @media (max-width:560px){
   .grid{grid-template-columns:1fr}
@@ -214,8 +214,10 @@ table.p-items .r,table.p-items th.r{text-align:right;white-space:nowrap}
   body{background:#fff;padding:0}
   .toolbar,.formcol,.viewtabs,.preview-label,.preview-note,.history-wrap,.toast,.mobilebar{display:none!important}
   .layout{display:block;padding:0;max-width:none}
-  .previewcol{position:static}
-  .paper{box-shadow:none;border-radius:0;aspect-ratio:auto;width:100%;font-size:13.5px;padding:6mm 4mm}
+  .previewcol{position:static;display:block!important}
+  .paperwrap{overflow:visible}
+  .paper{box-shadow:none;border-radius:0;min-height:0;width:100%;font-size:12px;padding:4mm 2mm;overflow:visible}
+  .p-watermark{opacity:.055}
   @page{size:A4;margin:12mm}
 }
 </style>
@@ -237,6 +239,7 @@ table.p-items .r,table.p-items th.r{text-align:right;white-space:nowrap}
       <button class="btn hide-mobile" id="btnSaveHist" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/><path d="M17 21v-8H7v8M7 3v5h8"/></svg><span>Guardar en historial</span></button>
       <button class="btn whatsapp hide-mobile" id="btnWhats" type="button" title="Abre WhatsApp con el resumen del recibo listo para enviar"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.4 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.4-.7-2.9-1.2-4.7-4.1-4.9-4.3-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .6l-.4.6-.4.5c-.1.1-.3.3-.1.6.2.3.8 1.4 1.8 2.2 1.2 1.1 2.3 1.5 2.6 1.6.3.1.5.1.7-.1l1-1.2c.2-.3.4-.2.7-.1l2.1 1c.3.2.5.3.6.4 0 .1 0 .7-.2 1.2z"/></svg><span>Enviar por WhatsApp</span></button>
       <button class="btn hide-mobile" id="btnCopy" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg><span>Copiar resumen</span></button>
+      <button class="btn" id="btnPrint" type="button" title="Imprime solo el documento, en A4 y con su marca de agua"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9V3h12v6"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="7"/></svg><span>Imprimir</span></button>
       <button class="btn gold" id="btnDownload" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 3v12m0 0 4-4m-4 4-4-4M4 21h16"/></svg><span>Descargar documento</span></button>
     </div>
   </div>
@@ -386,7 +389,7 @@ table.p-items .r,table.p-items th.r{text-align:right;white-space:nowrap}
     <div class="preview-label"><span>Documento</span><span class="live">● Se actualiza al escribir</span></div>
     <div class="paperwrap">
       <article class="paper" id="paper" aria-label="Vista previa del documento">
-        <div class="p-watermark" aria-hidden="true"><span class="wm-line">SR.LUGO SERVICES</span><span class="wm-line">SR.LUGO SERVICES</span><span class="wm-line">SR.LUGO SERVICES</span><span class="wm-line">SR.LUGO SERVICES</span></div>
+        <div class="p-watermark" aria-hidden="true"><span class="wm-line">SR.LUGO SERVICES</span><span class="wm-line">SR.LUGO SERVICES</span><span class="wm-line">SR.LUGO SERVICES</span><span class="wm-line">SR.LUGO SERVICES</span><span class="wm-line">SR.LUGO SERVICES</span></div>
         <div class="p-head">
           <div class="p-brand">SR.LUGO SERVICES<small>Compra · Venta · Servicios</small></div>
           <div class="p-meta">
@@ -406,7 +409,7 @@ table.p-items .r,table.p-items th.r{text-align:right;white-space:nowrap}
         </table>
         <div class="p-totals" id="pTotals"></div>
         <p class="p-words" id="pWords"></p>
-        <div class="p-conds"><h4>Condiciones</h4><ul id="pConds"></ul></div>
+        <div class="p-conds"><h4>Condiciones</h4><ol id="pConds"></ol></div>
         <div class="p-signs only-seller" id="pSigns">
           <div class="p-sign"><div class="sigimg" id="pSigSeller"></div><div class="line"><b id="pSignSellerName">—</b><span id="pSignSellerRole">Vendedor</span></div></div>
           <div class="p-sign" id="pSignBuyerWrap" style="display:none"><div class="sigimg" id="pSigBuyer"></div><div class="line"><b id="pSignBuyerName">—</b><span id="pSignBuyerRole">Comprador</span></div></div>
@@ -414,13 +417,14 @@ table.p-items .r,table.p-items th.r{text-align:right;white-space:nowrap}
         <div class="p-foot">SR.LUGO SERVICES · Gracias por su confianza</div>
       </article>
     </div>
-    <p class="preview-note">El documento lleva una marca de agua muy difuminada con su número de referencia, para dificultar copias y falsificaciones. Por WhatsApp se envía el resumen del recibo listo para mandar; el documento completo se adjunta descargándolo y adjuntándolo en el chat, porque WhatsApp no permite adjuntar el archivo automáticamente desde la web.</p>
+    <p class="preview-note">El documento lleva una marca de agua muy difuminada solo con «SR.LUGO SERVICES», para dificultar copias y falsificaciones. Con «Imprimir» sale solo el documento, en A4 y con la marca de agua; si tu impresora o la app no responden, descárgalo y ábrelo para imprimirlo. Por WhatsApp se envía el resumen del recibo listo para mandar; el documento completo se adjunta descargándolo y adjuntándolo en el chat, porque WhatsApp no permite adjuntar el archivo automáticamente desde la web.</p>
   </div>
 </main>
 
 <div class="mobilebar">
   <button class="btn" id="mSaveHist" type="button">Guardar</button>
   <button class="btn whatsapp" id="mWhats" type="button">WhatsApp</button>
+  <button class="btn" id="mPrint" type="button">Imprimir</button>
   <button class="btn gold" id="mDownload" type="button">Descargar</button>
 </div>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
@@ -710,8 +714,7 @@ function render(){
   validateSerials();
 
   $("pNum").textContent=$("docNum").value.trim()||"—";
-  var wmText="SR.LUGO SERVICES"+($("docNum").value.trim()?" · "+$("docNum").value.trim():"");
-  document.querySelectorAll(".wm-line").forEach(function(s){s.textContent=wmText});
+  document.querySelectorAll(".wm-line").forEach(function(s){s.textContent="SR.LUGO SERVICES"});
   var place=$("docPlace").value.trim(),date=fmtDate($("docDate").value);
   $("pDatePlace").textContent=(place?place+", ":"")+(date||"—");
   $("pTitle").textContent=doc.title;
@@ -751,47 +754,56 @@ function render(){
      cualquier artículo/servicio y a la compra online. El detalle de pago,
      garantía y observaciones se integra en su cláusula, sin añadir más. */
   var garantiaTxt;
-  if(warr==="Sin garantía")garantiaTxt="Sin garantía: la operación se realiza en el estado descrito, sin cobertura posterior salvo lo que marque la ley.";
-  else if(warr==="La del fabricante")garantiaTxt="Garantía: la oficial del fabricante, según sus condiciones y plazos.";
-  else garantiaTxt="Garantía de "+warr+" desde la fecha de este documento, frente a defectos de funcionamiento no derivados de mal uso, golpes, líquidos o manipulación por terceros.";
+  if(warr==="Sin garantía")garantiaTxt="La única garantía es la expresamente indicada en este documento. Al figurar «sin garantía», el vendedor no ofrece garantía adicional y la operación se realiza en el estado descrito, sin perjuicio de los derechos que la ley reconozca al comprador por vicios ocultos.";
+  else if(warr==="La del fabricante")garantiaTxt="La única garantía aplicable es la oficial del fabricante, según sus condiciones y plazos; el vendedor no ofrece garantía adicional, sin perjuicio de los derechos que la ley reconozca por vicios ocultos.";
+  else garantiaTxt="La garantía es únicamente la indicada, de "+warr+" desde la fecha de este documento, frente a defectos de funcionamiento no derivados de mal uso, golpes, líquidos, desgaste o manipulación por terceros.";
   var notes=$("notes").value.trim();
-  var estadoExtra=" "+garantiaTxt+(notes?" Observaciones: "+notes:"");
+  var estadoExtra="";
   var pagoTxt="";
   if(type==="presupuesto")pagoTxt=" Este presupuesto tiene una validez de 15 días desde su fecha y no se realizará ningún trabajo ni entrega sin la aceptación expresa del cliente.";
   else if(status==="pagado")pagoTxt=" Importe abonado en su totalidad mediante "+pay.toLowerCase()+".";
-  else if(status==="senal")pagoTxt=" Se entrega a cuenta "+eur(paid)+" mediante "+pay.toLowerCase()+"; quedan pendientes "+eur(t.total-paid)+($("dueDate").value?" a abonar antes del "+fmtDate($("dueDate").value):"")+".";
-  else pagoTxt=" Importe pendiente de abono mediante "+pay.toLowerCase()+($("dueDate").value?", antes del "+fmtDate($("dueDate").value):"")+".";
+  else if(status==="senal")pagoTxt=" Se entrega a cuenta "+eur(paid)+" mediante "+pay.toLowerCase()+"; quedan pendientes "+eur(t.total-paid)+($("dueDate").value?" a abonar antes del "+fmtDate($("dueDate").value):"")+", que el comprador se compromete a pagar en ese plazo.";
+  else pagoTxt=" Importe pendiente de abono mediante "+pay.toLowerCase()+($("dueDate").value?", antes del "+fmtDate($("dueDate").value):"")+", que el comprador se compromete a pagar en ese plazo.";
 
   var conds;
   if(type==="servicio"){
     conds=[
-      ["Objeto","El prestador realiza para el cliente el servicio descrito en este documento, sobre el artículo identificado, en su caso, por su número de IMEI o de serie."],
-      ["Titularidad","El cliente declara ser propietario legítimo del artículo sobre el que se realiza el servicio, que se entrega libre de cargas y sin reserva de dominio, y no tener conocimiento de que figure como perdido o robado."],
+      ["Objeto","El prestador realiza para el cliente el servicio descrito en este documento, sobre el artículo identificado, en su caso, por su número de IMEI o de serie. El servicio comprende únicamente lo descrito; cualquier trabajo adicional se acordará y presupuestará aparte."],
+      ["Titularidad","El cliente declara ser el propietario legítimo del artículo sobre el que se realiza el servicio, que se entrega libre de cargas y sin reserva de dominio."],
       ["Estado","El cliente declara haber revisado el servicio —o, en la contratación por internet, haber aceptado su descripción y alcance al completar la contratación— y recibirlo conforme a lo indicado, aceptando la operación."+estadoExtra],
       ["Precio","El precio y la forma de pago son los reflejados en este documento."+pagoTxt]
     ];
   }else if(type==="entrega"){
     conds=[
-      ["Objeto","La parte que entrega transmite a la parte receptora el artículo descrito en este documento, identificado, en su caso, por su número de IMEI o de serie."],
-      ["Titularidad","La parte que entrega declara ser propietaria legítima del artículo, que se entrega libre de cargas y sin reserva de dominio, y no tener conocimiento de que figure como perdido o robado."],
+      ["Objeto","La parte que entrega transmite a la parte receptora el artículo descrito en este documento, identificado, en su caso, por su número de IMEI o de serie. La entrega comprende únicamente lo descrito y los accesorios expresamente indicados."],
+      ["Titularidad","La parte que entrega declara ser la propietaria legítima del artículo, que se entrega libre de cargas y sin reserva de dominio."],
       ["Estado","La parte receptora declara haber revisado el artículo —o, en la compra por internet, haber aceptado su descripción y estado al completar la compra— y recibirlo conforme al estado indicado, aceptando la operación."+estadoExtra],
       ["Precio","El precio y la forma de pago, en su caso, son los reflejados en este documento."+pagoTxt]
     ];
   }else if(type==="presupuesto"){
     conds=[
-      ["Objeto","El presente presupuesto se refiere al artículo o servicio descrito en este documento, identificado, en su caso, por su número de IMEI o de serie."],
-      ["Titularidad","En caso de venta, el vendedor declara ser propietario legítimo del artículo, que se entregará libre de cargas y sin reserva de dominio, y no tener conocimiento de que figure como perdido o robado."],
+      ["Objeto","El presente presupuesto se refiere al artículo o servicio descrito en este documento, identificado, en su caso, por su número de IMEI o de serie, y comprende únicamente lo descrito y los accesorios expresamente indicados."],
+      ["Titularidad","En caso de venta, el vendedor declara ser el propietario legítimo del artículo, que se entregará libre de cargas y sin reserva de dominio."],
       ["Estado","El cliente declara haber revisado la descripción y el estado indicados —o, por internet, aceptarlos al confirmar el presupuesto— y, de aceptarlo, recibir el artículo o servicio conforme a lo indicado, aceptando la operación."+estadoExtra],
       ["Precio","El precio y la forma de pago son los reflejados en este documento."+pagoTxt]
     ];
   }else{
     conds=[
-      ["Objeto","El vendedor transmite al comprador el artículo descrito en este documento, identificado, en su caso, por su número de IMEI o de serie."],
-      ["Titularidad","El vendedor declara ser propietario legítimo del artículo, que se entrega libre de cargas y sin reserva de dominio, y no tener conocimiento de que figure como perdido o robado."],
+      ["Objeto","El vendedor transmite al comprador el artículo descrito en este documento, identificado, en su caso, por su número de IMEI o de serie. La venta comprende únicamente lo descrito en este documento y los accesorios expresamente indicados."],
+      ["Titularidad","El vendedor declara ser el propietario legítimo del artículo, que se entrega libre de cargas y sin reserva de dominio."],
       ["Estado","El comprador declara haber revisado el artículo —o, en la compra por internet, haber aceptado su descripción y estado al completar la compra— y recibirlo conforme al estado indicado, aceptando la operación."+estadoExtra],
       ["Precio","El precio y la forma de pago son los reflejados en este documento."+pagoTxt]
     ];
   }
+  conds.push(
+    ["Vendedor particular","Quien vende o presta el servicio actúa como particular, no como empresa. La operación es entre particulares y no se aplica la normativa de consumo propia de la venta empresarial, salvo lo que la ley disponga para operaciones entre particulares."],
+    ["Garantía",garantiaTxt],
+    ["Conformidad y reclamaciones","Quien recibe acepta el estado, el alcance y los accesorios descritos, y desde la entrega la custodia y el uso son de su responsabilidad. Toda incidencia visible deberá comunicarse por escrito al vendedor en las 48 horas siguientes a la entrega, con fotos o vídeo; pasado ese plazo se entenderá recibido conforme, sin perjuicio de los derechos por vicios ocultos que reconozca la ley."],
+    ["Envío","Si hay envío, el artículo viajará embalado y protegido. Las incidencias o daños del transporte se reclamarán ante la plataforma o el transportista según sus condiciones, y el vendedor colaborará aportando la documentación disponible. Si el paquete llega dañado, conviene fotografiarlo antes de abrirlo."],
+    ["Devoluciones","No se admiten devoluciones ni reembolsos por cambio de opinión. Solo procederán cuando lo prevea la ley o cuando lo entregado no coincida de forma relevante con lo descrito en este documento."],
+    ["Datos","Cada parte responde de la veracidad de los datos que facilita y de comunicar cualquier error en este documento en cuanto lo advierta."]
+  );
+  if(notes)conds.push(["Observaciones",notes.replace(/\.*$/,".")]);
   $("pConds").innerHTML=conds.map(function(c){return"<li><b>"+esc(c[0])+".</b> "+esc(c[1])+"</li>"}).join("");
 
   $("pSigSeller").innerHTML=sigData.sigSeller?'<img alt="Firma" src="'+sigData.sigSeller+'">':"";
@@ -847,7 +859,7 @@ function downloadDoc(){
     "<meta name=\"viewport\" content=\"width=device-width,initial-scale=1\">"+
     "<title>SR.LUGO SERVICES — "+esc($("docNum").value.trim()||"documento")+"</title>"+
     "<link href=\"https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700;800;900&family=IBM+Plex+Mono:wght@400;500;600&display=swap\" rel=\"stylesheet\">"+
-    "<style>"+styles+"body{background:#e8eaf0;padding:24px}.paper{max-width:820px;margin:0 auto;font-size:14px}@media print{body{background:#fff;padding:0}.paper{box-shadow:none;max-width:none}}</style></head>"+
+    "<style>"+styles+"body{background:#e8eaf0;padding:24px}.paper{max-width:820px;margin:0 auto;font-size:14px;min-height:1120px}@media print{body{background:#fff;padding:0}.paper{box-shadow:none;max-width:none;min-height:0}}</style></head>"+
     "<body>"+$("paper").outerHTML+"</body></html>";
   var blob=new Blob([html],{type:"text/html;charset=utf-8"});
   var a=document.createElement("a");
@@ -1037,6 +1049,9 @@ $("btnSaveHist").addEventListener("click",saveToHistory);
 $("mSaveHist").addEventListener("click",saveToHistory);
 $("btnWhats").addEventListener("click",sendWhatsApp);
 $("mWhats").addEventListener("click",sendWhatsApp);
+function printDoc(){render();window.print()}
+$("btnPrint").addEventListener("click",printDoc);
+$("mPrint").addEventListener("click",printDoc);
 $("btnDownload").addEventListener("click",downloadDoc);
 $("mDownload").addEventListener("click",downloadDoc);
 $("btnClear").addEventListener("click",function(){
