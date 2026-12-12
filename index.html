@@ -218,30 +218,52 @@ table.p-items .r,table.p-items th.r{text-align:right;white-space:nowrap}
   /* Sin margen de página: así Chrome/Safari no imprimen su encabezado y pie
      automáticos (fecha y hora, título y URL). El documento lleva su propio
      padding interno equivalente a los márgenes, para que nada se corte. */
-  html,body{background:#fff;margin:0;padding:0}
+  html,body{background:#fff;margin:0;padding:0;height:auto}
   .toolbar,.formcol,.viewtabs,.preview-label,.preview-note,.print-hint,.history-wrap,.toast,.mobilebar{display:none!important}
-  .layout{display:block;padding:0;max-width:none}
-  .previewcol{position:static;display:block!important}
-  .paperwrap{overflow:hidden}
+  .layout{display:block;padding:0;max-width:none;height:auto}
+  .previewcol{position:static;display:block!important;height:auto}
+  .paperwrap{overflow:visible;height:auto;border-radius:0}
+  /* Una sola hoja A4 (297mm): la hoja mide 292mm contando su padding
+     (box-sizing:border-box), con 5mm de margen de seguridad para redondeos
+     del navegador, y el espaciado va un poco más compacto que en pantalla
+     para que el contenido habitual (1 artículo, condiciones y firma) quepa
+     con holgura. El pie va abajo del todo de esa misma hoja gracias a su
+     margin-top:auto, sin hueco fijo extra que lo empuje a otra página.
+     Si hay muchas líneas y no cabe, el contenido fluye a la segunda hoja
+     de forma natural, sin hoja en blanco ni pie huérfano. */
+  .paper{box-sizing:border-box;box-shadow:none;border-radius:0;min-height:292mm;width:100%;font-size:12.6px;font-weight:500;line-height:1.48;padding:13mm 13mm 9mm;overflow:hidden;background:#fff;color:#000;text-rendering:optimizeLegibility}
+  .paper>*{flex:none}
   /* Blanco y negro nítido para papel: en pantalla el documento conserva su
-     color, pero al imprimir todo el texto va en negro puro y un poco más
-     grande y con más peso, para que la impresora no lo reproduzca borroso
-     como hacía con los grises claros y el dorado. */
-  .paper{box-shadow:none;border-radius:0;min-height:296mm;width:100%;font-size:13px;font-weight:500;line-height:1.55;padding:16mm 14mm 14mm;overflow:hidden;background:#fff;color:#000;text-rendering:optimizeLegibility}
+     color, pero al imprimir todo el texto va en negro puro y con más peso,
+     para que la impresora no lo reproduzca borroso como hacía con los
+     grises claros y el dorado. */
   .paper *{color:#000!important;background:transparent!important;border-color:#000!important;box-shadow:none!important}
   .p-party,table.p-items td,.p-conds{border-color:#555!important}
   .p-brand small,.p-party h4,table.p-items th,.p-conds h4{color:#000!important}
-  .p-meta{font-size:.88em;font-weight:500}
-  .p-intro{font-size:1.02em}
+  .p-head{padding-bottom:.85em;break-inside:avoid;page-break-inside:avoid}
+  .p-meta{font-size:.88em;font-weight:500;line-height:1.55}
+  .p-title{margin:.95em 0 .1em;line-height:1.2}
+  .p-intro{font-size:1.02em;margin-bottom:.95em}
+  .p-parties{margin-bottom:1em;break-inside:avoid;page-break-inside:avoid}
+  .p-party{padding:.7em .9em}
   .p-party div{font-size:.96em}
   .p-party .empty{color:#000!important}
+  table.p-items{margin-bottom:.85em}
   table.p-items th{font-size:.76em}
+  table.p-items td{padding:.5em .4em}
+  table.p-items tr{break-inside:avoid;page-break-inside:avoid}
   .p-item-detail{font-size:.94em}
-  .p-words{font-size:.96em}
-  .p-conds ol{font-size:.98em;line-height:1.52;font-weight:500}
-  .p-conds li{margin:.32em 0}
+  .p-totals{break-inside:avoid;page-break-inside:avoid}
+  .p-totals .row{padding:.18em 0}
+  .p-totals .row.grand{margin-top:.25em;padding-top:.4em}
+  .p-words{font-size:.96em;margin-top:.65em}
+  .p-words:empty{display:none}
+  .p-conds{margin-top:1em;padding-top:.8em}
+  .p-conds ol{font-size:.94em;line-height:1.46;font-weight:500}
+  .p-conds li{margin:.2em 0;break-inside:avoid;page-break-inside:avoid}
+  .p-signs{margin-top:.9em;padding-top:.4em;break-inside:avoid;page-break-inside:avoid;break-after:avoid;page-break-after:avoid}
   .p-sign .line{font-size:.9em}
-  .p-foot{font-size:.76em;font-weight:700}
+  .p-foot{font-size:.76em;font-weight:700;padding-top:1.2em;break-inside:avoid;page-break-inside:avoid;break-before:avoid;page-break-before:avoid}
   /* La marca de agua sigue muy difuminada, también en blanco y negro. */
   .p-watermark{opacity:.055;color:#000!important}
   .p-watermark span{color:#000!important}
@@ -885,7 +907,7 @@ function downloadDoc(){
     "<meta name=\"viewport\" content=\"width=device-width,initial-scale=1\">"+
     "<title>SR.LUGO SERVICES — "+esc($("docNum").value.trim()||"documento")+"</title>"+
     "<link href=\"https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700;800;900&family=IBM+Plex+Mono:wght@400;500;600&display=swap\" rel=\"stylesheet\">"+
-    "<style>"+styles+"body{background:#e8eaf0;padding:24px}.paper{max-width:820px;margin:0 auto;font-size:14px;min-height:1120px}@media print{body{background:#fff;padding:0}.paper{box-shadow:none;max-width:none;min-height:296mm;font-size:13px}}</style></head>"+
+    "<style>"+styles+"body{background:#e8eaf0;padding:24px}.paper{max-width:820px;margin:0 auto;font-size:14px;min-height:1120px}@media print{body{background:#fff;padding:0}.paper{box-shadow:none;max-width:none;min-height:292mm;margin:0}}</style></head>"+
     "<body>"+$("paper").outerHTML+"</body></html>";
   var blob=new Blob([html],{type:"text/html;charset=utf-8"});
   var a=document.createElement("a");
