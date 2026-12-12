@@ -1,0 +1,1056 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="data:,">
+<title>SR.LUGO SERVICES</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700;800;900&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#eef0f4; --panel:#ffffff; --panel2:#f6f7fa; --ink:#14161c; --muted:#6b7280;
+  --line:#e2e5ec; --brand:#161a26; --gold:#c39a3b; --gold-soft:#f3e9d2;
+  --accent:#1d4ed8; --ok:#15803d; --danger:#b91c1c; --radius:16px;
+  --shadow:0 18px 50px rgba(20,22,28,.14);
+}
+@media (prefers-color-scheme:dark){
+  :root{--bg:#0c0e13;--panel:#161a22;--panel2:#1c212c;--ink:#f2f3f7;--muted:#9aa3b2;--line:#2a303d;--brand:#f2f3f7;--gold:#d9b45c;--gold-soft:#2c2617;--accent:#7aa5ff;--shadow:0 18px 50px rgba(0,0,0,.5)}
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Archivo",system-ui,sans-serif;padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+
+/* ---------- Toolbar ---------- */
+.toolbar{position:sticky;top:0;z-index:40;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.toolbar-in{max-width:1440px;margin:0 auto;padding:12px 18px;display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:11px;margin-right:auto}
+.brand-mark{width:40px;height:40px;border-radius:11px;background:#161a26;color:#e8c877;display:grid;place-items:center;font-weight:900;font-size:15px;letter-spacing:.02em;border:1px solid #2c3247;flex:none}
+@media (prefers-color-scheme:dark){.brand-mark{background:#e8c877;color:#161a26;border-color:#e8c877}}
+.brand-name{font-weight:900;letter-spacing:.06em;font-size:16px;line-height:1.05}
+.brand-sub{font-size:11.5px;color:var(--muted);letter-spacing:.14em;text-transform:uppercase;margin-top:2px}
+.actions{display:flex;gap:8px;flex-wrap:wrap}
+.btn{min-height:44px;padding:10px 16px;border-radius:12px;border:1px solid var(--line);background:var(--panel);font-weight:700;font-size:14px;display:inline-flex;align-items:center;gap:8px}
+.btn:hover{border-color:var(--gold)}
+.btn.primary{background:#161a26;color:#fff;border-color:#161a26}
+.btn.gold{background:var(--gold);border-color:var(--gold);color:#1a1505}
+@media (prefers-color-scheme:dark){.btn.primary{background:#e8c877;color:#161a26;border-color:#e8c877}}
+.btn svg{width:17px;height:17px;flex:none}
+
+/* ---------- Layout ---------- */
+.layout{max-width:1440px;margin:0 auto;padding:20px 18px 90px;display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:22px;align-items:start}
+.viewtabs{display:none}
+.formcol{display:grid;gap:16px;min-width:0}
+.previewcol{position:sticky;top:82px;min-width:0}
+.preview-label{display:flex;justify-content:space-between;align-items:center;margin:2px 2px 10px;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);font-weight:700}
+.preview-label .live{color:var(--ok);letter-spacing:.02em;text-transform:none;font-size:12.5px}
+
+/* ---------- Form ---------- */
+.card{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:20px}
+.card h2{margin:0 0 4px;font-size:17px;font-weight:800;display:flex;align-items:baseline;gap:10px}
+.card h2 .num{font-family:"IBM Plex Mono",monospace;font-size:12px;color:var(--gold);font-weight:600}
+.card .hint{margin:0 0 16px;color:var(--muted);font-size:13.5px;line-height:1.45}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.grid .full{grid-column:1/-1}
+label.field{display:grid;gap:6px;font-size:12.5px;font-weight:700;letter-spacing:.02em}
+label.field span{color:var(--muted);font-weight:600}
+label.field span b{color:var(--danger)}
+input,select,textarea{width:100%;min-height:46px;padding:11px 13px;border:1px solid var(--line);border-radius:11px;background:var(--panel2);font-size:15px;font-weight:500}
+textarea{min-height:74px;resize:vertical;line-height:1.45}
+input:focus,select:focus,textarea:focus{outline:none;border-color:var(--gold);box-shadow:0 0 0 3px var(--gold-soft)}
+.pills{display:flex;flex-wrap:wrap;gap:8px}
+.pill{min-height:42px;padding:9px 15px;border-radius:999px;border:1px solid var(--line);background:var(--panel2);font-weight:700;font-size:13.5px}
+.pill[aria-pressed="true"]{background:#161a26;color:#fff;border-color:#161a26}
+@media (prefers-color-scheme:dark){.pill[aria-pressed="true"]{background:#e8c877;color:#161a26;border-color:#e8c877}}
+.subhead{font-size:12px;letter-spacing:.13em;text-transform:uppercase;color:var(--muted);font-weight:800;margin:18px 0 10px}
+.subhead:first-of-type{margin-top:0}
+
+/* Items */
+.item{border:1px solid var(--line);border-radius:14px;padding:16px;background:var(--panel2);margin-bottom:12px}
+.item-top{display:flex;align-items:center;gap:10px;margin-bottom:12px}
+.item-top strong{font-size:14px}
+.item-top .tag{font-family:"IBM Plex Mono",monospace;font-size:11px;color:var(--gold);font-weight:600}
+.remove{margin-left:auto;min-height:38px;padding:7px 12px;border-radius:9px;border:1px solid var(--line);background:var(--panel);color:var(--danger);font-weight:700;font-size:13px}
+.additem{width:100%;min-height:48px;border-radius:12px;border:1.5px dashed var(--gold);background:transparent;color:var(--ink);font-weight:800;font-size:14.5px}
+.additem:hover{background:var(--gold-soft)}
+.money{font-family:"IBM Plex Mono",monospace}
+
+/* Signatures */
+.siggrid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.sigbox label{font-size:12.5px;font-weight:700;color:var(--muted);display:block;margin-bottom:7px}
+.sigpad{width:100%;height:128px;border:1.5px dashed var(--line);border-radius:12px;background:#fff;touch-action:none;display:block}
+.sigclear{margin-top:8px;min-height:38px;padding:7px 13px;border-radius:9px;border:1px solid var(--line);background:var(--panel);font-weight:700;font-size:13px}
+.signote{margin:8px 0 0;font-size:12.5px;color:var(--muted);line-height:1.4}
+.toggle{display:flex;align-items:center;gap:12px;cursor:pointer;padding:12px 14px;border:1px solid var(--line);border-radius:12px;background:var(--panel2);margin-bottom:14px;position:relative}
+.toggle input{position:absolute;opacity:0;width:1px;height:1px;min-height:0;padding:0;margin:0}
+.toggle .track{width:50px;height:29px;border-radius:999px;background:var(--line);flex:none;position:relative;transition:background .2s}
+.toggle .thumb{position:absolute;top:3px;left:3px;width:23px;height:23px;border-radius:50%;background:#fff;box-shadow:0 1px 4px rgba(0,0,0,.28);transition:transform .2s}
+.toggle input:checked + .track{background:var(--ok)}
+.toggle input:checked + .track .thumb{transform:translateX(21px)}
+.toggle input:focus-visible + .track{outline:3px solid var(--accent);outline-offset:2px}
+.toggle .ttext{font-weight:700;font-size:14.5px}
+.toggle .tsub{display:block;font-weight:500;color:var(--muted);font-size:12.5px;margin-top:2px;line-height:1.4}
+@media (prefers-reduced-motion:reduce){.toggle .track,.toggle .thumb{transition:none}}
+
+/* Validación IMEI / n.º de serie */
+.feedback{font-size:12.5px;font-weight:600;line-height:1.4}
+.feedback:empty{display:none}
+.feedback.valid{color:var(--ok)}
+.feedback.invalid{color:var(--danger)}
+.feedback.warn{color:#b45309}
+@media (prefers-color-scheme:dark){.feedback.warn{color:#fbbf24}}
+input.is-valid{border-color:var(--ok)}
+input.is-invalid{border-color:var(--danger)}
+input.is-warn{border-color:#d97706}
+.p-signs.only-seller{grid-template-columns:minmax(0,48%)}
+@media (max-width:560px){.p-signs.only-seller{grid-template-columns:minmax(0,62%)}}
+
+/* ---------- Paper ---------- */
+.paperwrap{overflow:auto;border-radius:6px}
+.paper{background:#fff;color:#191b21;width:100%;min-width:0;aspect-ratio:210/297;padding:7.2% 7.6%;box-shadow:var(--shadow);border-radius:4px;display:flex;flex-direction:column;font-size:clamp(10px,1.35vw,14.5px);line-height:1.5;position:relative;overflow:hidden;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.paper>*:not(.p-watermark){position:relative;z-index:1}
+.p-watermark{position:absolute;inset:0;z-index:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2.6em;transform:rotate(-24deg) scale(1.18);opacity:.055;filter:blur(.7px);color:#161a26;font-weight:900;letter-spacing:.09em;pointer-events:none;user-select:none;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.p-watermark span{display:block;white-space:nowrap;font-size:2.35em;line-height:1;text-align:center}
+.preview-note{margin:10px 2px 0;font-size:12.5px;color:var(--muted);line-height:1.5}
+.btn.whatsapp{background:#128c7e;border-color:#128c7e;color:#fff}
+.btn.whatsapp:hover{border-color:#0b6e63}
+.sigactions{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
+.sigactions .sigclear{margin-top:0}
+.uploadbtn{display:inline-flex;align-items:center;min-height:38px;padding:7px 13px;border-radius:9px;border:1px solid var(--line);background:var(--panel);font-weight:700;font-size:13px;cursor:pointer}
+.uploadbtn:hover{border-color:var(--gold)}
+.sigstatus{margin:8px 0 0;font-size:12.5px;line-height:1.45;color:var(--muted)}
+.sigstatus b{color:var(--ok)}
+
+/* ---------- Historial ---------- */
+.history-wrap{max-width:1440px;margin:0 auto;padding:18px 18px 0}
+.history-wrap[hidden]{display:none}
+.history-head{display:flex;align-items:flex-start;gap:14px;flex-wrap:wrap;margin-bottom:14px}
+.history-head h2{margin:0;font-size:17px;font-weight:800}
+.history-head p{margin:4px 0 0;color:var(--muted);font-size:13.5px;line-height:1.45;max-width:640px}
+.history-search{margin-left:auto;width:min(320px,100%)}
+.history-list{display:grid;gap:10px}
+.history-empty{border:1.5px dashed var(--line);border-radius:12px;padding:22px;text-align:center;color:var(--muted);font-size:14px;line-height:1.55}
+.history-item{display:flex;gap:14px;align-items:center;flex-wrap:wrap;border:1px solid var(--line);border-radius:13px;padding:14px 16px;background:var(--panel2)}
+.history-info{min-width:min(280px,100%);flex:1}
+.history-title{font-weight:800;font-size:15px}
+.history-meta{color:var(--muted);font-size:13px;margin-top:3px;line-height:1.5}
+.history-total{font-family:"IBM Plex Mono",monospace;font-weight:600;font-size:16px;white-space:nowrap}
+.history-actions{display:flex;gap:7px;flex-wrap:wrap}
+.history-actions button{min-height:38px;padding:7px 12px;border-radius:9px;border:1px solid var(--line);background:var(--panel);font-weight:700;font-size:13px}
+.history-actions button:hover{border-color:var(--gold)}
+.history-actions .danger{color:var(--danger)}
+.history-actions .danger.confirm{background:var(--danger);border-color:var(--danger);color:#fff}
+@media (max-width:980px){.history-wrap{padding:14px 14px 0}.history-search{margin-left:0;width:100%}.actions .hide-mobile{display:none}}
+.p-head{display:flex;justify-content:space-between;gap:18px;border-bottom:3px solid #161a26;padding-bottom:1.1em}
+.p-brand{font-weight:900;letter-spacing:.07em;font-size:1.55em;line-height:1.05;color:#161a26}
+.p-brand small{display:block;font-size:.42em;letter-spacing:.3em;color:#c39a3b;font-weight:800;margin-top:.45em}
+.p-meta{text-align:right;font-family:"IBM Plex Mono",monospace;font-size:.82em;color:#555b68;line-height:1.7}
+.p-meta b{color:#191b21}
+.p-title{margin:1.25em 0 .15em;font-size:1.5em;font-weight:900;letter-spacing:.01em;color:#161a26}
+.p-intro{color:#454b58;margin:0 0 1.2em}
+.p-parties{display:grid;grid-template-columns:1fr 1fr;gap:1em;margin-bottom:1.25em}
+.p-party{border:1px solid #e3e6ee;border-radius:.7em;padding:.85em 1em;background:#fafbfc}
+.p-party h4{margin:0 0 .45em;font-size:.72em;letter-spacing:.18em;text-transform:uppercase;color:#c39a3b}
+.p-party .who{font-weight:800;font-size:1.05em}
+.p-party div{color:#454b58;font-size:.92em;word-break:break-word}
+.p-party .empty{color:#a3a9b6;font-style:italic}
+table.p-items{width:100%;border-collapse:collapse;margin-bottom:1.1em}
+table.p-items th{text-align:left;font-size:.7em;letter-spacing:.15em;text-transform:uppercase;color:#8a90a0;border-bottom:2px solid #161a26;padding:.5em .4em}
+table.p-items td{padding:.65em .4em;border-bottom:1px solid #e8eaf0;vertical-align:top}
+table.p-items .r,table.p-items th.r{text-align:right;white-space:nowrap}
+.p-item-name{font-weight:800}
+.p-item-detail{color:#5b6170;font-size:.88em}
+.p-totals{margin-left:auto;width:min(62%,300px);font-size:.96em}
+.p-totals .row{display:flex;justify-content:space-between;padding:.28em 0;color:#454b58}
+.p-totals .row.grand{border-top:2px solid #161a26;margin-top:.35em;padding-top:.55em;font-weight:900;font-size:1.22em;color:#161a26}
+.p-words{margin:.9em 0 0;color:#454b58;font-size:.92em}
+.p-words b{color:#191b21;text-transform:capitalize}
+.p-conds{margin-top:1.3em;border-top:1px solid #e8eaf0;padding-top:1em}
+.p-conds h4{margin:0 0 .5em;font-size:.72em;letter-spacing:.18em;text-transform:uppercase;color:#8a90a0}
+.p-conds ul{margin:0;padding-left:1.25em;color:#454b58;font-size:.92em}
+.p-conds li{margin:.3em 0}
+.p-signs{margin-top:auto;padding-top:2em;display:grid;grid-template-columns:1fr 1fr;gap:2.2em}
+.p-sign .sigimg{height:3.4em;display:flex;align-items:flex-end}
+.p-sign .sigimg img{max-height:3.4em;max-width:100%}
+.p-sign .line{border-top:1.5px solid #161a26;padding-top:.45em;font-size:.85em;color:#454b58}
+.p-sign .line b{color:#191b21;display:block;font-size:1.02em}
+.p-foot{margin-top:1.6em;text-align:center;font-size:.72em;letter-spacing:.22em;text-transform:uppercase;color:#a3a9b6}
+
+.toast{position:fixed;left:50%;transform:translate(-50%,20px);bottom:calc(22px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));background:#161a26;color:#fff;padding:13px 20px;border-radius:13px;font-weight:700;font-size:14px;opacity:0;pointer-events:none;transition:.25s;z-index:60;box-shadow:var(--shadow);max-width:92vw;text-align:center}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+.mobilebar{display:none}
+
+@media (max-width:980px){
+  .layout{grid-template-columns:1fr;padding:14px 14px 110px}
+  .previewcol{position:static}
+  .viewtabs{display:grid;grid-template-columns:1fr 1fr;gap:6px;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:6px;margin-bottom:14px}
+  .viewtabs button{min-height:46px;border:0;border-radius:10px;background:transparent;font-weight:800;font-size:15px}
+  .viewtabs button[aria-pressed="true"]{background:#161a26;color:#fff}
+  @media (prefers-color-scheme:dark){.viewtabs button[aria-pressed="true"]{background:#e8c877;color:#161a26}}
+  body[data-view="form"] .previewcol{display:none}
+  body[data-view="preview"] .formcol{display:none}
+  .paper{font-size:clamp(9.5px,2.9vw,14px)}
+  .actions .btn span{display:none}
+  .actions .btn{padding:10px 13px}
+  .brand-sub{display:none}
+  .mobilebar{display:flex;gap:8px;position:fixed;left:0;right:0;bottom:0;z-index:50;padding:10px 14px calc(10px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));background:color-mix(in srgb,var(--panel) 92%,transparent);backdrop-filter:blur(14px);border-top:1px solid var(--line)}
+  .mobilebar .btn{flex:1;justify-content:center}
+}
+@media (max-width:560px){
+  .grid{grid-template-columns:1fr}
+  .siggrid{grid-template-columns:1fr}
+  .p-parties{grid-template-columns:1fr 1fr;gap:.6em}
+  .p-brand{font-size:1.22em;letter-spacing:.03em;white-space:nowrap}
+  .p-meta{font-size:.74em}
+  .card{padding:16px}
+}
+@media print{
+  body{background:#fff;padding:0}
+  .toolbar,.formcol,.viewtabs,.preview-label,.preview-note,.history-wrap,.toast,.mobilebar{display:none!important}
+  .layout{display:block;padding:0;max-width:none}
+  .previewcol{position:static}
+  .paper{box-shadow:none;border-radius:0;aspect-ratio:auto;width:100%;font-size:13.5px;padding:6mm 4mm}
+  @page{size:A4;margin:12mm}
+}
+</style>
+</head>
+<body data-view="form">
+
+<header class="toolbar">
+  <div class="toolbar-in">
+    <div class="brand">
+      <div class="brand-mark" aria-hidden="true">SL</div>
+      <div>
+        <div class="brand-name">SR.LUGO SERVICES</div>
+        <div class="brand-sub">Justificantes para cualquier cosa</div>
+      </div>
+    </div>
+    <div class="actions">
+      <button class="btn" id="btnHistory" type="button" aria-expanded="false" aria-controls="historyPanel"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5M12 7v5l3 2"/></svg><span id="histCount">Historial</span></button>
+      <button class="btn hide-mobile" id="btnClear" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 6h18M8 6V4h8v2m-9 0 1 14h8l1-14"/></svg><span>Limpiar</span></button>
+      <button class="btn hide-mobile" id="btnSaveHist" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/><path d="M17 21v-8H7v8M7 3v5h8"/></svg><span>Guardar en historial</span></button>
+      <button class="btn whatsapp hide-mobile" id="btnWhats" type="button" title="Abre WhatsApp con el resumen del recibo listo para enviar"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.4 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.4-.7-2.9-1.2-4.7-4.1-4.9-4.3-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .6l-.4.6-.4.5c-.1.1-.3.3-.1.6.2.3.8 1.4 1.8 2.2 1.2 1.1 2.3 1.5 2.6 1.6.3.1.5.1.7-.1l1-1.2c.2-.3.4-.2.7-.1l2.1 1c.3.2.5.3.6.4 0 .1 0 .7-.2 1.2z"/></svg><span>Enviar por WhatsApp</span></button>
+      <button class="btn hide-mobile" id="btnCopy" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg><span>Copiar resumen</span></button>
+      <button class="btn gold" id="btnDownload" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 3v12m0 0 4-4m-4 4-4-4M4 21h16"/></svg><span>Descargar documento</span></button>
+    </div>
+  </div>
+</header>
+
+<section class="history-wrap" id="historyPanel" hidden aria-label="Historial de documentos">
+  <div class="card">
+    <div class="history-head">
+      <div>
+        <h2>Historial</h2>
+        <p>Tus justificantes guardados, como en Sr. Lugo Phone: ábrelos para editarlos, descárgalos de nuevo para imprimirlos, duplícalos o elimínalos. Se guardan solo en este navegador y dispositivo.</p>
+      </div>
+      <input class="history-search" id="historySearch" type="search" placeholder="Buscar por comprador, artículo o n.º…" aria-label="Buscar en el historial">
+    </div>
+    <div class="history-list" id="historyList"></div>
+  </div>
+</section>
+
+<main class="layout">
+  <div>
+    <div class="viewtabs" role="group" aria-label="Vista">
+      <button type="button" id="tabForm" aria-pressed="true">Rellenar</button>
+      <button type="button" id="tabPreview" aria-pressed="false">Ver documento</button>
+    </div>
+
+    <div class="formcol">
+      <!-- 01 Documento -->
+      <section class="card">
+        <h2><span class="num">01</span> Documento</h2>
+        <p class="hint">Elige qué vas a justificar. Vale para un móvil, una tablet, unas zapatillas, un proyector, un servicio… lo que sea.</p>
+        <div class="pills" id="docType" role="group" aria-label="Tipo de documento">
+          <button type="button" class="pill" data-v="venta" aria-pressed="true">Justificante de venta</button>
+          <button type="button" class="pill" data-v="servicio" aria-pressed="false">Justificante de servicio</button>
+          <button type="button" class="pill" data-v="entrega" aria-pressed="false">Recibo de entrega</button>
+          <button type="button" class="pill" data-v="presupuesto" aria-pressed="false">Presupuesto</button>
+        </div>
+        <div class="grid" style="margin-top:16px">
+          <label class="field"><span>N.º de documento</span><input id="docNum" class="money" autocomplete="off"></label>
+          <label class="field"><span>Fecha</span><input id="docDate" type="date"></label>
+          <label class="field full"><span>Lugar</span><input id="docPlace" value="Avilés" autocomplete="off"></label>
+        </div>
+      </section>
+
+      <!-- 02 Personas -->
+      <section class="card">
+        <h2><span class="num">02</span> Personas</h2>
+        <p class="hint">Solo el nombre es imprescindible; el resto aparece en el documento si lo rellenas.</p>
+        <p class="subhead" id="sellerHead">Vendedor</p>
+        <div class="grid">
+          <label class="field full"><span>Nombre y apellidos <b>*</b></span><input id="sellerName" value="Francisco Encarnacion Lugo" autocomplete="name"></label>
+          <label class="field"><span>DNI / NIE</span><input id="sellerId" autocomplete="off" placeholder="00000000X"></label>
+          <label class="field"><span>Teléfono</span><input id="sellerPhone" type="tel" autocomplete="tel" placeholder="6XX XXX XXX"></label>
+          <label class="field full"><span>Dirección / población</span><input id="sellerAddr" autocomplete="off" placeholder="Opcional"></label>
+        </div>
+        <p class="subhead" id="buyerHead">Comprador</p>
+        <div class="grid">
+          <label class="field full"><span>Nombre y apellidos <b>*</b></span><input id="buyerName" autocomplete="off" placeholder="Nombre del comprador"></label>
+          <label class="field"><span>DNI / NIE</span><input id="buyerId" autocomplete="off" placeholder="00000000X"></label>
+          <label class="field"><span>Teléfono</span><input id="buyerPhone" type="tel" autocomplete="off" placeholder="6XX XXX XXX"></label>
+          <label class="field full"><span>Dirección / población</span><input id="buyerAddr" autocomplete="off" placeholder="Opcional"></label>
+        </div>
+      </section>
+
+      <!-- 03 Artículos -->
+      <section class="card">
+        <h2><span class="num">03</span> <span id="itemsHead">Artículos</span></h2>
+        <p class="hint">Añade una línea por cada cosa. En «Marca» empieza a escribir y elige de la lista (hay de todo: móviles, informática, proyectores, consolas, electrodomésticos, calzado…), o escribe la tuya si no está. En «Identificación» pon el IMEI o n.º de serie: se comprueba al momento si es válido.</p>
+        <div id="items"></div>
+        <button type="button" class="additem" id="addItem">+ Añadir otra línea</button>
+        <div class="grid" style="margin-top:16px">
+          <label class="field"><span>Descuento (€)</span><input id="discount" class="money" type="number" min="0" step="0.01" inputmode="decimal" placeholder="0,00"></label>
+          <label class="field"><span>Envío / otros (€)</span><input id="shipping" class="money" type="number" min="0" step="0.01" inputmode="decimal" placeholder="0,00"></label>
+        </div>
+      </section>
+
+      <!-- 04 Pago y garantía -->
+      <section class="card">
+        <h2><span class="num">04</span> Pago y garantía</h2>
+        <p class="subhead">Forma de pago</p>
+        <div class="pills" id="payMethod" role="group" aria-label="Forma de pago">
+          <button type="button" class="pill" data-v="Efectivo" aria-pressed="true">Efectivo</button>
+          <button type="button" class="pill" data-v="Bizum" aria-pressed="false">Bizum</button>
+          <button type="button" class="pill" data-v="Transferencia" aria-pressed="false">Transferencia</button>
+          <button type="button" class="pill" data-v="Tarjeta" aria-pressed="false">Tarjeta</button>
+          <button type="button" class="pill" data-v="Wallapop Envíos" aria-pressed="false">Wallapop Envíos</button>
+          <button type="button" class="pill" data-v="Contrareembolso" aria-pressed="false">Contrareembolso</button>
+        </div>
+        <p class="subhead">Estado del pago</p>
+        <div class="pills" id="payStatus" role="group" aria-label="Estado del pago">
+          <button type="button" class="pill" data-v="pagado" aria-pressed="true">Pagado completo</button>
+          <button type="button" class="pill" data-v="senal" aria-pressed="false">Señal / a cuenta</button>
+          <button type="button" class="pill" data-v="pendiente" aria-pressed="false">Pendiente</button>
+        </div>
+        <div class="grid" id="paidRow" style="margin-top:14px;display:none">
+          <label class="field"><span>Importe entregado (€)</span><input id="paidAmount" class="money" type="number" min="0" step="0.01" inputmode="decimal" placeholder="0,00"></label>
+          <label class="field"><span>Fecha prevista del resto</span><input id="dueDate" type="date"></label>
+        </div>
+        <p class="subhead">Garantía</p>
+        <div class="pills" id="warranty" role="group" aria-label="Garantía">
+          <button type="button" class="pill" data-v="Sin garantía" aria-pressed="false">Sin garantía</button>
+          <button type="button" class="pill" data-v="3 meses" aria-pressed="false">3 meses</button>
+          <button type="button" class="pill" data-v="6 meses" aria-pressed="false">6 meses</button>
+          <button type="button" class="pill" data-v="12 meses" aria-pressed="true">12 meses</button>
+          <button type="button" class="pill" data-v="24 meses" aria-pressed="false">24 meses</button>
+          <button type="button" class="pill" data-v="La del fabricante" aria-pressed="false">La del fabricante</button>
+        </div>
+        <div class="grid" style="margin-top:14px">
+          <label class="field full"><span>Observaciones / condiciones extra</span><textarea id="notes" placeholder="Ej.: se entrega con caja y cargador. Probado delante del comprador."></textarea></label>
+        </div>
+      </section>
+
+      <!-- 05 Firmas -->
+      <section class="card">
+        <h2><span class="num">05</span> Mi firma y firmas</h2>
+        <p class="hint">Tu firma queda guardada como predeterminada y se aplica sola a todos los documentos nuevos, sin redibujarla. La del comprador es opcional: actívala solo cuando vendas en persona y te vaya a firmar; si vendes por internet, déjala apagada y ni aparece — el comprador online acepta las condiciones al completar la compra.</p>
+        <label class="toggle">
+          <input type="checkbox" id="buyerSigToggle" role="switch">
+          <span class="track" aria-hidden="true"><span class="thumb"></span></span>
+          <span class="ttext">Incluir firma del comprador
+            <span class="tsub">Apagado por defecto, para ventas por internet (la aceptación es al completar la compra online). Enciéndelo solo si te firma en persona.</span>
+          </span>
+        </label>
+        <div class="siggrid">
+          <div class="sigbox">
+            <label id="sigSellerLabel">Mi firma (predeterminada)</label>
+            <canvas class="sigpad" id="sigSeller" width="640" height="256" aria-label="Mi firma predeterminada"></canvas>
+            <div class="sigactions">
+              <label class="uploadbtn" for="sigUpload">Subir imagen de mi firma</label>
+              <input type="file" id="sigUpload" accept="image/*" hidden>
+              <button type="button" class="sigclear" id="sigSellerDelete">Borrar mi firma</button>
+            </div>
+            <p class="sigstatus" id="sigStatus">Aún no tienes firma guardada: dibújala con el dedo o el ratón, o sube una imagen, y quedará como predeterminada en este dispositivo.</p>
+            <p class="signote">Para cambiarla, bórrala y dibuja la nueva, o sube otra imagen. Se guarda solo en este navegador y dispositivo.</p>
+          </div>
+          <div class="sigbox" id="buyerSigBox" style="display:none">
+            <label id="sigBuyerLabel">Firma del comprador</label>
+            <canvas class="sigpad" id="sigBuyer" width="640" height="256" aria-label="Firma del comprador"></canvas>
+            <button type="button" class="sigclear" data-clear="sigBuyer">Borrar firma</button>
+          </div>
+        </div>
+      </section>
+    </div>
+  </div>
+
+  <!-- Preview -->
+  <div class="previewcol">
+    <div class="preview-label"><span>Documento</span><span class="live">● Se actualiza al escribir</span></div>
+    <div class="paperwrap">
+      <article class="paper" id="paper" aria-label="Vista previa del documento">
+        <div class="p-watermark" aria-hidden="true"><span class="wm-line">SR.LUGO SERVICES</span><span class="wm-line">SR.LUGO SERVICES</span><span class="wm-line">SR.LUGO SERVICES</span><span class="wm-line">SR.LUGO SERVICES</span></div>
+        <div class="p-head">
+          <div class="p-brand">SR.LUGO SERVICES<small>Compra · Venta · Servicios</small></div>
+          <div class="p-meta">
+            <div>N.º <b id="pNum">—</b></div>
+            <div id="pDatePlace">—</div>
+          </div>
+        </div>
+        <h1 class="p-title" id="pTitle">Justificante de venta</h1>
+        <p class="p-intro" id="pIntro"></p>
+        <div class="p-parties">
+          <div class="p-party"><h4 id="pSellerHead">Vendedor</h4><div id="pSeller"></div></div>
+          <div class="p-party"><h4 id="pBuyerHead">Comprador</h4><div id="pBuyer"></div></div>
+        </div>
+        <table class="p-items">
+          <thead><tr><th id="pColItem">Artículo</th><th class="r">Cant.</th><th class="r">Precio</th><th class="r">Importe</th></tr></thead>
+          <tbody id="pItems"></tbody>
+        </table>
+        <div class="p-totals" id="pTotals"></div>
+        <p class="p-words" id="pWords"></p>
+        <div class="p-conds"><h4>Condiciones</h4><ul id="pConds"></ul></div>
+        <div class="p-signs only-seller" id="pSigns">
+          <div class="p-sign"><div class="sigimg" id="pSigSeller"></div><div class="line"><b id="pSignSellerName">—</b><span id="pSignSellerRole">Vendedor</span></div></div>
+          <div class="p-sign" id="pSignBuyerWrap" style="display:none"><div class="sigimg" id="pSigBuyer"></div><div class="line"><b id="pSignBuyerName">—</b><span id="pSignBuyerRole">Comprador</span></div></div>
+        </div>
+        <div class="p-foot">SR.LUGO SERVICES · Gracias por su confianza</div>
+      </article>
+    </div>
+    <p class="preview-note">El documento lleva una marca de agua muy difuminada con su número de referencia, para dificultar copias y falsificaciones. Por WhatsApp se envía el resumen del recibo listo para mandar; el documento completo se adjunta descargándolo y adjuntándolo en el chat, porque WhatsApp no permite adjuntar el archivo automáticamente desde la web.</p>
+  </div>
+</main>
+
+<div class="mobilebar">
+  <button class="btn" id="mSaveHist" type="button">Guardar</button>
+  <button class="btn whatsapp" id="mWhats" type="button">WhatsApp</button>
+  <button class="btn gold" id="mDownload" type="button">Descargar</button>
+</div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<datalist id="brandList"></datalist>
+
+<script>
+(function(){
+"use strict";
+var $=function(id){return document.getElementById(id)};
+function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
+function num(v){var n=parseFloat(String(v).replace(",","."));return isFinite(n)?n:0}
+function eur(n){return n.toLocaleString("es-ES",{style:"currency",currency:"EUR"})}
+function toast(msg){var t=$("toast");t.textContent=msg;t.classList.add("show");clearTimeout(t._h);t._h=setTimeout(function(){t.classList.remove("show")},2600)}
+
+/* ---- importe en letras (español) ---- */
+function enLetras(n){
+  var u=["","uno","dos","tres","cuatro","cinco","seis","siete","ocho","nueve","diez","once","doce","trece","catorce","quince","dieciséis","diecisiete","dieciocho","diecinueve","veinte","veintiuno","veintidós","veintitrés","veinticuatro","veinticinco","veintiséis","veintisiete","veintiocho","veintinueve"];
+  var d=["","","","treinta","cuarenta","cincuenta","sesenta","setenta","ochenta","noventa"];
+  var c=["","ciento","doscientos","trescientos","cuatrocientos","quinientos","seiscientos","setecientos","ochocientos","novecientos"];
+  function menor1000(x){
+    if(x===0)return"";
+    if(x===100)return"cien";
+    var s=c[Math.floor(x/100)],r=x%100;
+    if(r>0){if(s)s+=" ";s+=r<30?u[r]:d[Math.floor(r/10)]+(r%10?" y "+u[r%10]:"")}
+    return s;
+  }
+  n=Math.floor(Math.abs(n));
+  if(n===0)return"cero";
+  var s="";
+  var mill=Math.floor(n/1000000),mil=Math.floor(n%1000000/1000),resto=n%1000;
+  if(mill>0)s+=(mill===1?"un millón":menor1000(mill)+" millones")+" ";
+  if(mil>0)s+=(mil===1?"mil":menor1000(mil)+" mil")+" ";
+  s+=menor1000(resto);
+  return s.trim().replace(/\buno\b$/,"un");
+}
+function importeLetras(total){
+  var euros=Math.floor(total),cent=Math.round((total-euros)*100);
+  if(cent===100){euros++;cent=0}
+  var s=enLetras(euros)+(euros===1?" euro":" euros");
+  if(cent>0)s+=" con "+enLetras(cent)+(cent===1?" céntimo":" céntimos");
+  return s;
+}
+
+/* ---- estado de píldoras ---- */
+function pillValue(id){var el=$(id).querySelector('[aria-pressed="true"]');return el?el.getAttribute("data-v"):""}
+document.querySelectorAll(".pills").forEach(function(group){
+  group.addEventListener("click",function(e){
+    var btn=e.target.closest(".pill");if(!btn)return;
+    group.querySelectorAll(".pill").forEach(function(p){p.setAttribute("aria-pressed","false")});
+    btn.setAttribute("aria-pressed","true");
+    render();
+  });
+});
+
+/* ---- tipos de documento ---- */
+var DOCS={
+  venta:{title:"Justificante de venta",seller:"Vendedor",buyer:"Comprador",items:"Artículos",col:"Artículo",
+    intro:"Por el presente documento se hace constar la venta y entrega de los artículos detallados a continuación, en el estado indicado y por el importe acordado entre ambas partes."},
+  servicio:{title:"Justificante de servicio",seller:"Prestador del servicio",buyer:"Cliente",items:"Servicios",col:"Servicio",
+    intro:"Por el presente documento se hace constar la prestación de los servicios detallados a continuación, por el importe acordado entre ambas partes."},
+  entrega:{title:"Recibo de entrega",seller:"Entrega",buyer:"Recibe",items:"Artículos entregados",col:"Artículo",
+    intro:"Por el presente documento se hace constar la entrega de los artículos detallados a continuación, que la parte receptora declara haber recibido y comprobado."},
+  presupuesto:{title:"Presupuesto",seller:"Emite",buyer:"Cliente",items:"Conceptos",col:"Concepto",
+    intro:"Presupuesto sin compromiso por los conceptos detallados a continuación. Los precios pueden variar si cambia el alcance de lo solicitado."}
+};
+
+/* ---- marcas (autocompletado; se puede escribir una libre) ---- */
+var BRANDS=("Apple|Samsung|Xiaomi|Redmi|POCO|Motorola|OPPO|realme|vivo|OnePlus|Google|Honor|Huawei|Sony|Nokia|LG|Nothing|ZTE|TCL|Alcatel|Tecno|Infinix|iQOO|Nubia|Meizu|Sharp|Wiko|HMD|Fairphone|Blackview|Doogee|Ulefone|Cubot|SPC|Denver|Prixton|"+
+"Lenovo|HP|Dell|ASUS|Acer|MSI|Microsoft|Razer|Gigabyte|Chuwi|Teclast|Dynabook|Fujitsu|Medion|Corsair|Logitech|Kingston|SanDisk|Western Digital|Seagate|Crucial|Intel|AMD|NVIDIA|Canon|Epson|Brother|TP-Link|Netgear|D-Link|Ubiquiti|Synology|QNAP|Wacom|BenQ|ViewSonic|AOC|Philips|"+
+"Panasonic|Hisense|Toshiba|Grundig|Thomson|JVC|Hitachi|XGIMI|Magcubic|Optoma|Anker|Nebula|Wanbo|BlitzWolf|Aurzen|Dangbei|Formovie|JBL|Bose|Marshall|Sonos|Sennheiser|Bang & Olufsen|Harman Kardon|Beats|Jabra|Poly|Skullcandy|Edifier|Yamaha|Denon|Marantz|Onkyo|Pioneer|Technics|Audio-Technica|Shure|Rode|GoPro|DJI|Insta360|Nikon|Fujifilm|OM System|Leica|Ricoh|Kodak|"+
+"Nintendo|PlayStation|Xbox|Valve|Sega|Atari|8BitDo|Anbernic|Retroid|AYN|Ayaneo|GPD|OneXPlayer|"+
+"Bosch|Siemens|Balay|Whirlpool|Indesit|Teka|Cecotec|Rowenta|Dyson|Miele|AEG|Electrolux|Zanussi|Beko|Haier|Candy|Hoover|Hotpoint|Smeg|Liebherr|Neff|Gaggenau|Fagor|Edesa|Saivod|Corberó|Infiniton|Taurus|Orbegozo|Ufesa|Jata|Solac|Moulinex|Tefal|Braun|De'Longhi|Nespresso|Kärcher|iRobot|Roborock|Dreame|Ecovacs|"+
+"Nike|Adidas|Pikolinos|Coolway|New Balance|Puma|Skechers|Zara|Reebok|Converse|Vans|Levi's|Tommy Hilfiger|Calvin Klein|Ralph Lauren|Lacoste|Hugo Boss|Armani|Gucci|Prada|Louis Vuitton|Bershka|Pull&Bear|Stradivarius|Massimo Dutti|H&M|Uniqlo|Mango|Desigual|Camper|Panama Jack|Munich|Joma|Kelme|Asics|Mizuno|Salomon|The North Face|Columbia|Timberland|Dr. Martens|Birkenstock|Crocs|Havaianas|Geox|Clarks|Ecco|"+
+"Garmin|Fitbit|Amazfit|Polar|Suunto|Casio|Seiko|Citizen|Tissot|Swatch|Fossil|Michael Kors|"+
+"IKEA|Decathlon|Quechua|Domyos|BH|Orbea|Specialized|Trek|Giant|Cannondale|Scott|Cube|Segway-Ninebot|NIU|Kymco|Honda|Suzuki|Kawasaki|Piaggio|Vespa|BMW|Mercedes-Benz|Audi|Volkswagen|Seat|Cupra|Renault|Peugeot|Citroën|Ford|Toyota|Hyundai|Kia|Dacia|Opel|Fiat|Nissan|Mazda|Volvo|Tesla|MG|BYD|"+
+"Makita|DeWalt|Stanley|Einhell|Parkside|Worx|Ryobi|Milwaukee|Hilti").split("|");
+(function(){
+  var seen={},html="";
+  BRANDS.forEach(function(b){if(seen[b])return;seen[b]=1;html+='<option value="'+esc(b)+'"></option>'});
+  $("brandList").innerHTML=html;
+})();
+
+/* ---- validación IMEI / n.º de serie (avisa, nunca bloquea) ---- */
+function luhnOk(d){
+  var s=0,alt=false;
+  for(var i=d.length-1;i>=0;i--){var n=+d[i];if(alt){n*=2;if(n>9)n-=9}s+=n;alt=!alt}
+  return s%10===0;
+}
+function serialCheck(v){
+  v=String(v||"").trim();
+  if(!v)return{state:"",msg:""};
+  var compact=v.replace(/[\s\-\/]/g,"");
+  if(/^\d+$/.test(compact)){
+    if(compact.length===15)
+      return luhnOk(compact)
+        ?{state:"valid",msg:"✓ IMEI válido: el dígito de control cuadra."}
+        :{state:"invalid",msg:"✕ IMEI no válido: revisa los dígitos, el de control no cuadra."};
+    if(compact.length>=12&&compact.length<=17)
+      return{state:"warn",msg:"⚠ Parece un IMEI, pero tiene "+compact.length+" dígitos y un IMEI tiene 15."};
+    if(compact.length<4)
+      return{state:"warn",msg:"⚠ Muy corto para un n.º de serie; revísalo."};
+    return{state:"valid",msg:"✓ Formato de n.º de serie correcto."};
+  }
+  if(!/^[A-Za-z0-9][A-Za-z0-9 .\/-]*$/.test(v))
+    return{state:"warn",msg:"⚠ Contiene caracteres raros para un n.º de serie; revísalo."};
+  if(compact.length<4)
+    return{state:"warn",msg:"⚠ Muy corto para un n.º de serie; revísalo."};
+  return{state:"valid",msg:"✓ Formato de n.º de serie correcto."};
+}
+function isIMEI(v){return /^\d{15}$/.test(String(v||"").replace(/[\s\-\/]/g,""))}
+function validateSerials(){
+  document.querySelectorAll(".item").forEach(function(it){
+    var input=it.querySelector(".f-serial"),fb=it.querySelector(".feedback");
+    if(!input||!fb)return;
+    var r=serialCheck(input.value);
+    fb.textContent=r.msg;
+    fb.className="feedback"+(r.state?" "+r.state:"");
+    input.classList.toggle("is-valid",r.state==="valid");
+    input.classList.toggle("is-invalid",r.state==="invalid");
+    input.classList.toggle("is-warn",r.state==="warn");
+    input.setAttribute("aria-invalid",r.state==="invalid"?"true":"false");
+  });
+}
+
+/* ---- líneas de artículo ---- */
+var itemSeq=0;
+function itemHTML(){
+  itemSeq++;
+  return '<div class="item-top"><span class="tag">LÍNEA '+itemSeq+'</span><strong class="item-title">Artículo</strong>'+
+    '<button type="button" class="remove">Quitar</button></div>'+
+    '<div class="grid">'+
+    '<label class="field full"><span>Nombre / descripción <b>*</b></span><input class="f-name" autocomplete="off" placeholder="Ej.: Tablet Samsung Galaxy Tab A11+ 128 GB"></label>'+
+    '<label class="field"><span>Marca</span><input class="f-brand" list="brandList" autocomplete="off" placeholder="Escribe o elige una marca"></label>'+
+    '<label class="field"><span>Modelo</span><input class="f-model" autocomplete="off" placeholder="SM-X230"></label>'+
+    '<label class="field"><span>Estado</span><select class="f-state"><option>Nuevo precintado</option><option>Nuevo</option><option>Seminuevo</option><option selected>Usado — buen estado</option><option>Usado — con marcas de uso</option><option>Para piezas / no funciona</option><option>No aplica (servicio)</option></select></label>'+
+    '<label class="field"><span>Color / talla / medida</span><input class="f-variant" autocomplete="off" placeholder="Gris · Talla 42 · 55\""></label>'+
+    '<label class="field full"><span>Identificación (IMEI, n.º de serie, referencia…)</span><input class="f-serial money" autocomplete="off" placeholder="Opcional · el IMEI se valida al escribirlo"><small class="feedback" aria-live="polite"></small></label>'+
+    '<label class="field full"><span>Incluye / accesorios</span><input class="f-includes" autocomplete="off" placeholder="Ej.: caja, cargador, funda, Tab Pen"></label>'+
+    '<label class="field"><span>Cantidad</span><input class="f-qty money" type="number" min="1" step="1" inputmode="numeric" value="1"></label>'+
+    '<label class="field"><span>Precio unitario (€) <b>*</b></span><input class="f-price money" type="number" min="0" step="0.01" inputmode="decimal" placeholder="0,00"></label>'+
+    '</div>';
+}
+function addItem(){
+  var div=document.createElement("div");div.className="item";div.innerHTML=itemHTML();
+  div.querySelector(".remove").addEventListener("click",function(){
+    if(document.querySelectorAll(".item").length<=1){toast("Tiene que quedar al menos una línea.");return}
+    div.remove();renumber();render();
+  });
+  $("items").appendChild(div);renumber();render();
+}
+function renumber(){
+  document.querySelectorAll(".item").forEach(function(it,i){
+    it.querySelector(".tag").textContent="LÍNEA "+(i+1);
+    it.querySelector(".remove").style.display=document.querySelectorAll(".item").length>1?"":"none";
+  });
+}
+$("addItem").addEventListener("click",addItem);
+
+function readItems(){
+  var out=[];
+  document.querySelectorAll(".item").forEach(function(it){
+    var g=function(cls){return it.querySelector(cls).value.trim()};
+    out.push({name:g(".f-name"),brand:g(".f-brand"),model:g(".f-model"),state:g(".f-state"),
+      variant:g(".f-variant"),serial:g(".f-serial"),includes:g(".f-includes"),
+      qty:Math.max(1,num(g(".f-qty"))||1),price:num(g(".f-price"))});
+  });
+  return out;
+}
+function totals(){
+  var items=readItems(),sub=0;
+  items.forEach(function(i){sub+=i.qty*i.price});
+  var disc=num($("discount").value),ship=num($("shipping").value);
+  return{items:items,sub:sub,disc:disc,ship:ship,total:Math.max(0,sub-disc+ship)};
+}
+
+/* ---- guardado local (solo en este navegador/dispositivo) ---- */
+var LS_SIG="srlugo_mi_firma_v1",LS_HIST="srlugo_historial_v1";
+function lsGet(k){try{return localStorage.getItem(k)}catch(e){return null}}
+function lsSet(k,v){try{localStorage.setItem(k,v);return true}catch(e){return false}}
+function lsRemove(k){try{localStorage.removeItem(k)}catch(e){}}
+
+/* ---- firmas ---- */
+var sigData={sigSeller:"",sigBuyer:""};
+function sigStatusUpdate(){
+  var el=$("sigStatus");if(!el)return;
+  if(lsGet(LS_SIG))el.innerHTML="<b>✓ Firma guardada como predeterminada</b> en este dispositivo: se aplica sola a cada documento nuevo.";
+  else el.textContent="Aún no tienes firma guardada: dibújala con el dedo o el ratón, o sube una imagen, y quedará como predeterminada en este dispositivo.";
+}
+function drawSigToCanvas(id,dataUrl){
+  var cv=$(id),ctx=cv.getContext("2d");
+  ctx.clearRect(0,0,cv.width,cv.height);
+  if(!dataUrl)return;
+  var img=new Image();
+  img.onload=function(){
+    ctx.clearRect(0,0,cv.width,cv.height);
+    var scale=Math.min(cv.width/img.width,cv.height/img.height);
+    var w=img.width*scale,h=img.height*scale;
+    ctx.drawImage(img,(cv.width-w)/2,(cv.height-h)/2,w,h);
+  };
+  img.src=dataUrl;
+}
+function saveDefaultSignature(){
+  if(sigData.sigSeller&&lsSet(LS_SIG,sigData.sigSeller))sigStatusUpdate();
+}
+function restoreDefaultSignature(){
+  sigData.sigSeller=lsGet(LS_SIG)||"";
+  drawSigToCanvas("sigSeller",sigData.sigSeller);
+  sigStatusUpdate();
+}
+function setupPad(id){
+  var cv=$(id),ctx=cv.getContext("2d"),drawing=false,last=null;
+  ctx.lineWidth=3.4;ctx.lineCap="round";ctx.lineJoin="round";ctx.strokeStyle="#191b21";
+  function pos(e){var r=cv.getBoundingClientRect();return{x:(e.clientX-r.left)*cv.width/r.width,y:(e.clientY-r.top)*cv.height/r.height}}
+  cv.addEventListener("pointerdown",function(e){e.preventDefault();cv.setPointerCapture(e.pointerId);drawing=true;last=pos(e);
+    ctx.beginPath();ctx.arc(last.x,last.y,1.7,0,7);ctx.fillStyle="#191b21";ctx.fill();});
+  cv.addEventListener("pointermove",function(e){if(!drawing)return;var p=pos(e);
+    ctx.beginPath();ctx.moveTo(last.x,last.y);ctx.lineTo(p.x,p.y);ctx.stroke();last=p;});
+  function end(){if(!drawing)return;drawing=false;sigData[id]=cv.toDataURL("image/png");
+    if(id==="sigSeller")saveDefaultSignature();
+    render()}
+  cv.addEventListener("pointerup",end);cv.addEventListener("pointercancel",end);
+}
+setupPad("sigSeller");setupPad("sigBuyer");
+document.querySelectorAll("[data-clear]").forEach(function(b){
+  b.addEventListener("click",function(){
+    var cv=$(b.getAttribute("data-clear"));
+    cv.getContext("2d").clearRect(0,0,cv.width,cv.height);
+    sigData[b.getAttribute("data-clear")]="";render();
+  });
+});
+$("sigSellerDelete").addEventListener("click",function(){
+  lsRemove(LS_SIG);sigData.sigSeller="";
+  drawSigToCanvas("sigSeller","");
+  sigStatusUpdate();render();
+  toast("Tu firma predeterminada se ha borrado de este dispositivo.");
+});
+$("sigUpload").addEventListener("change",function(e){
+  var file=e.target.files&&e.target.files[0];e.target.value="";
+  if(!file)return;
+  var reader=new FileReader();
+  reader.onload=function(){
+    var img=new Image();
+    img.onload=function(){
+      var cv=$("sigSeller"),ctx=cv.getContext("2d");
+      ctx.clearRect(0,0,cv.width,cv.height);
+      var scale=Math.min(cv.width/img.width,cv.height/img.height);
+      var w=img.width*scale,h=img.height*scale;
+      ctx.drawImage(img,(cv.width-w)/2,(cv.height-h)/2,w,h);
+      sigData.sigSeller=cv.toDataURL("image/png");
+      saveDefaultSignature();render();
+      toast("Firma subida y guardada como predeterminada.");
+    };
+    img.onerror=function(){toast("Esa imagen no se pudo leer. Prueba con otra.")};
+    img.src=reader.result;
+  };
+  reader.readAsDataURL(file);
+});
+
+/* ---- render del documento ---- */
+function partyHTML(name,id,phone,addr,fallback){
+  if(!name&&!id&&!phone&&!addr)return'<div class="empty">'+esc(fallback)+'</div>';
+  var h='<div class="who">'+esc(name||"—")+'</div>';
+  if(id)h+='<div>DNI/NIE: '+esc(id)+'</div>';
+  if(phone)h+='<div>Tel.: '+esc(phone)+'</div>';
+  if(addr)h+='<div>'+esc(addr)+'</div>';
+  return h;
+}
+function fmtDate(v){
+  if(!v)return"";
+  var p=v.split("-");if(p.length!==3)return v;
+  var meses=["enero","febrero","marzo","abril","mayo","junio","julio","agosto","septiembre","octubre","noviembre","diciembre"];
+  return parseInt(p[2],10)+" de "+meses[parseInt(p[1],10)-1]+" de "+p[0];
+}
+function render(){
+  var type=pillValue("docType"),doc=DOCS[type]||DOCS.venta;
+  var t=totals();
+  var pay=pillValue("payMethod"),status=pillValue("payStatus"),warr=pillValue("warranty");
+  $("paidRow").style.display=status==="pagado"?"none":"grid";
+  $("sellerHead").textContent=doc.seller;$("buyerHead").textContent=doc.buyer;
+  $("itemsHead").textContent=doc.items;
+  $("sigSellerLabel").textContent="Mi firma (predeterminada) — "+doc.seller;
+  $("sigBuyerLabel").textContent="Firma — "+doc.buyer;
+  var buyerSig=$("buyerSigToggle").checked;
+  $("buyerSigBox").style.display=buyerSig?"":"none";
+  $("pSignBuyerWrap").style.display=buyerSig?"":"none";
+  $("pSigns").classList.toggle("only-seller",!buyerSig);
+  validateSerials();
+
+  $("pNum").textContent=$("docNum").value.trim()||"—";
+  var wmText="SR.LUGO SERVICES"+($("docNum").value.trim()?" · "+$("docNum").value.trim():"");
+  document.querySelectorAll(".wm-line").forEach(function(s){s.textContent=wmText});
+  var place=$("docPlace").value.trim(),date=fmtDate($("docDate").value);
+  $("pDatePlace").textContent=(place?place+", ":"")+(date||"—");
+  $("pTitle").textContent=doc.title;
+  $("pIntro").textContent=doc.intro;
+  $("pSellerHead").textContent=doc.seller;$("pBuyerHead").textContent=doc.buyer;
+  $("pColItem").textContent=doc.col;
+  $("pSeller").innerHTML=partyHTML($("sellerName").value.trim(),$("sellerId").value.trim(),$("sellerPhone").value.trim(),$("sellerAddr").value.trim(),"Sin rellenar");
+  $("pBuyer").innerHTML=partyHTML($("buyerName").value.trim(),$("buyerId").value.trim(),$("buyerPhone").value.trim(),$("buyerAddr").value.trim(),"Sin rellenar");
+
+  var rows="";
+  t.items.forEach(function(i){
+    var detail=[];
+    if(i.brand||i.model)detail.push([i.brand,i.model].filter(Boolean).join(" "));
+    if(i.variant)detail.push(i.variant);
+    if(i.state&&i.state.indexOf("No aplica")!==0)detail.push("Estado: "+i.state);
+    if(i.serial)detail.push((isIMEI(i.serial)?"IMEI: ":"Identificación: ")+i.serial);
+    if(i.includes)detail.push("Incluye: "+i.includes);
+    rows+="<tr><td><span class=\"p-item-name\">"+esc(i.name||"Sin descripción")+"</span>"+
+      (detail.length?'<div class="p-item-detail">'+esc(detail.join(" · "))+"</div>":"")+
+      '</td><td class="r">'+i.qty+'</td><td class="r">'+eur(i.price)+'</td><td class="r"><b>'+eur(i.qty*i.price)+"</b></td></tr>";
+  });
+  $("pItems").innerHTML=rows;
+
+  var th='<div class="row"><span>Subtotal</span><span>'+eur(t.sub)+"</span></div>";
+  if(t.disc>0)th+='<div class="row"><span>Descuento</span><span>−'+eur(t.disc)+"</span></div>";
+  if(t.ship>0)th+='<div class="row"><span>Envío / otros</span><span>'+eur(t.ship)+"</span></div>";
+  th+='<div class="row grand"><span>Total</span><span>'+eur(t.total)+"</span></div>";
+  var paid=status==="pagado"?t.total:Math.min(t.total,num($("paidAmount").value));
+  if(status!=="pagado"&&type!=="presupuesto"){
+    th+='<div class="row"><span>Entregado a cuenta</span><span>'+eur(paid)+"</span></div>";
+    th+='<div class="row"><span><b>Resto pendiente</b></span><span><b>'+eur(t.total-paid)+"</b></span></div>";
+  }
+  $("pTotals").innerHTML=th;
+  $("pWords").innerHTML=t.total>0?"Importe total: <b>"+esc(importeLetras(t.total))+"</b> ("+eur(t.total)+").":"";
+
+  var conds=[];
+  if(type==="venta"&&buyerSig)conds.push("El comprador declara haber comprobado el artículo y su estado en el momento de la entrega, y lo acepta tal como se describe en este documento.");
+  if(type==="venta"&&!buyerSig)conds.push("Compra online: al continuar y completar el proceso de compra por internet (Wallapop u otro canal online), el comprador acepta el artículo tal como se describe en este documento —estado, accesorios incluidos, precio y garantía indicada— y las condiciones de este justificante, sin necesidad de firma manuscrita.");
+  if(type==="servicio"&&buyerSig)conds.push("El cliente declara haber recibido el servicio descrito y estar conforme con el resultado en el momento de la firma.");
+  if(type==="servicio"&&!buyerSig)conds.push("Contratación online: al continuar y completar el proceso de contratación por internet, el cliente acepta el servicio tal como se describe en este documento —alcance, precio y garantía indicada— y las condiciones de este justificante, sin necesidad de firma manuscrita.");
+  if(type==="entrega"&&buyerSig)conds.push("La parte receptora declara haber recibido y comprobado los artículos descritos, en el estado indicado.");
+  if(type==="entrega"&&!buyerSig)conds.push("Entrega por envío: al completar la compra online y recibir el envío, la parte receptora acepta los artículos tal como se describen en este documento —estado y accesorios incluidos— y las condiciones de este recibo.");
+  if(type==="presupuesto")conds.push("Este presupuesto tiene una validez de 15 días desde su fecha. No se realizará ningún trabajo ni entrega sin la aceptación expresa del cliente.");
+  if(type!=="presupuesto"){
+    if(status==="pagado")conds.push("Importe abonado en su totalidad mediante "+pay.toLowerCase()+".");
+    else if(status==="senal")conds.push("Se entrega a cuenta "+eur(paid)+" mediante "+pay.toLowerCase()+"; quedan pendientes "+eur(t.total-paid)+( $("dueDate").value?" a abonar antes del "+fmtDate($("dueDate").value):"")+"." );
+    else conds.push("Importe pendiente de abono mediante "+pay.toLowerCase()+( $("dueDate").value?", antes del "+fmtDate($("dueDate").value):"")+".");
+  }
+  if(warr==="Sin garantía")conds.push("Sin garantía: la operación se realiza en el estado descrito, sin cobertura posterior salvo lo que marque la ley.");
+  else if(warr==="La del fabricante")conds.push("Garantía: la oficial del fabricante, según sus condiciones y plazos.");
+  else conds.push("Garantía de "+warr+" desde la fecha de este documento, frente a defectos de funcionamiento no derivados de mal uso, golpes, líquidos o manipulación por terceros.");
+  var notes=$("notes").value.trim();
+  if(notes)conds.push(notes);
+  if(buyerSig)conds.push("Ambas partes firman este documento en señal de conformidad, quedándose cada una con una copia.");
+  else if(type==="presupuesto")conds.push("Documento firmado por SR.LUGO SERVICES; se entrega una copia al cliente. La aceptación del presupuesto se produce al confirmarlo el cliente, también por medios online.");
+  else conds.push("Documento firmado por SR.LUGO SERVICES en señal de conformidad. En compras online, la aceptación de la otra parte se produce al completar el proceso de compra; se le entrega una copia de este justificante.");
+  $("pConds").innerHTML=conds.map(function(c){return"<li>"+esc(c)+"</li>"}).join("");
+
+  $("pSigSeller").innerHTML=sigData.sigSeller?'<img alt="Firma" src="'+sigData.sigSeller+'">':"";
+  $("pSigBuyer").innerHTML=sigData.sigBuyer?'<img alt="Firma" src="'+sigData.sigBuyer+'">':"";
+  $("pSignSellerName").textContent=$("sellerName").value.trim()||"—";
+  $("pSignBuyerName").textContent=$("buyerName").value.trim()||"—";
+  $("pSignSellerRole").textContent=doc.seller;
+  $("pSignBuyerRole").textContent=doc.buyer;
+}
+document.addEventListener("input",render);
+document.addEventListener("change",render);
+
+/* ---- acciones ---- */
+function summaryText(){
+  var doc=DOCS[pillValue("docType")]||DOCS.venta,t=totals();
+  var lines=["SR.LUGO SERVICES — "+doc.title,"N.º "+($("docNum").value.trim()||"—")+" · "+($("docPlace").value.trim()?$("docPlace").value.trim()+", ":"")+fmtDate($("docDate").value),""];
+  lines.push(doc.seller+": "+($("sellerName").value.trim()||"—"));
+  lines.push(doc.buyer+": "+($("buyerName").value.trim()||"—"));
+  lines.push("");
+  t.items.forEach(function(i){
+    lines.push("• "+(i.name||"Sin descripción")+(i.qty>1?" x"+i.qty:"")+" — "+eur(i.qty*i.price));
+    var d=[i.brand,i.model,i.variant,i.state,i.serial?"ID: "+i.serial:"",i.includes?"Incluye: "+i.includes:""].filter(Boolean).join(" · ");
+    if(d)lines.push("  "+d);
+  });
+  lines.push("");
+  if(t.disc>0)lines.push("Descuento: −"+eur(t.disc));
+  if(t.ship>0)lines.push("Envío/otros: "+eur(t.ship));
+  lines.push("TOTAL: "+eur(t.total)+" ("+importeLetras(t.total)+")");
+  lines.push("Pago: "+pillValue("payMethod")+" · "+({pagado:"Pagado completo",senal:"Señal a cuenta",pendiente:"Pendiente"})[pillValue("payStatus")]);
+  lines.push("Garantía: "+pillValue("warranty"));
+  if($("notes").value.trim())lines.push("Observaciones: "+$("notes").value.trim());
+  if(!$("buyerSigToggle").checked&&pillValue("docType")==="venta")
+    lines.push("Al completar la compra online aceptas el artículo tal como se describe y las condiciones del justificante.");
+  return lines.join("\n");
+}
+function copySummary(){
+  var txt=summaryText();
+  function done(){toast("Resumen copiado. Pégalo donde quieras.")}
+  if(navigator.clipboard&&navigator.clipboard.writeText){
+    navigator.clipboard.writeText(txt).then(done,function(){fallback()});
+  }else fallback();
+  function fallback(){
+    var ta=document.createElement("textarea");ta.value=txt;ta.style.position="fixed";ta.style.opacity="0";
+    document.body.appendChild(ta);ta.select();
+    try{document.execCommand("copy");done()}catch(e){toast("No se pudo copiar en este navegador.")}
+    ta.remove();
+  }
+}
+function downloadDoc(){
+  var styles="";
+  document.querySelectorAll("style").forEach(function(s){styles+=s.textContent+"\n"});
+  var html="<!doctype html><html lang=\"es\"><head><meta charset=\"utf-8\">"+
+    "<meta name=\"viewport\" content=\"width=device-width,initial-scale=1\">"+
+    "<title>SR.LUGO SERVICES — "+esc($("docNum").value.trim()||"documento")+"</title>"+
+    "<link href=\"https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700;800;900&family=IBM+Plex+Mono:wght@400;500;600&display=swap\" rel=\"stylesheet\">"+
+    "<style>"+styles+"body{background:#e8eaf0;padding:24px}.paper{max-width:820px;margin:0 auto;font-size:14px}@media print{body{background:#fff;padding:0}.paper{box-shadow:none;max-width:none}}</style></head>"+
+    "<body>"+$("paper").outerHTML+"</body></html>";
+  var blob=new Blob([html],{type:"text/html;charset=utf-8"});
+  var a=document.createElement("a");
+  a.href=URL.createObjectURL(blob);
+  a.download="SR.LUGO-SERVICES-"+($("docNum").value.trim()||"documento").replace(/[^\w-]+/g,"-")+".html";
+  document.body.appendChild(a);a.click();a.remove();
+  setTimeout(function(){URL.revokeObjectURL(a.href)},4000);
+  toast("Documento descargado. Ábrelo para imprimirlo o guardarlo en PDF.");
+}
+/* ---- WhatsApp ---- */
+function whatsappText(){
+  var doc=DOCS[pillValue("docType")]||DOCS.venta,t=totals();
+  var buyer=$("buyerName").value.trim();
+  var lines=["Hola"+(buyer?" "+buyer.split(" ")[0]:"")+", soy SR.LUGO SERVICES. Aquí tienes el resumen de tu "+doc.title.toLowerCase()+":"];
+  lines.push("Referencia: "+($("docNum").value.trim()||"—")+" · "+fmtDate($("docDate").value));
+  lines.push("");
+  t.items.forEach(function(i){
+    lines.push("• "+(i.name||"Sin descripción")+(i.qty>1?" x"+i.qty:"")+" — "+eur(i.qty*i.price));
+    var d=[i.brand,i.model,i.variant,i.state,i.serial?"ID: "+i.serial:"",i.includes?"Incluye: "+i.includes:""].filter(Boolean).join(" · ");
+    if(d)lines.push("  "+d);
+  });
+  lines.push("");
+  lines.push("TOTAL: "+eur(t.total));
+  lines.push("Pago: "+pillValue("payMethod")+" · "+({pagado:"Pagado completo",senal:"Señal a cuenta",pendiente:"Pendiente"})[pillValue("payStatus")]);
+  lines.push("Garantía: "+pillValue("warranty"));
+  if(!$("buyerSigToggle").checked&&pillValue("docType")==="venta")
+    lines.push("Al completar la compra online aceptas el artículo tal como se describe y las condiciones del justificante.");
+  lines.push("");
+  lines.push("Te adjunto en esta conversación el documento completo. ¡Gracias por tu confianza!");
+  return lines.join("\n");
+}
+function sendWhatsApp(){
+  var phone=$("buyerPhone").value.replace(/[^\d]/g,"");
+  if(phone.indexOf("0034")===0)phone=phone.slice(2);
+  if(phone.length===9)phone="34"+phone;
+  var url=phone.length>=11
+    ?"https://wa.me/"+phone+"?text="+encodeURIComponent(whatsappText())
+    :"https://api.whatsapp.com/send?text="+encodeURIComponent(whatsappText());
+  window.open(url,"_blank","noopener");
+  toast("WhatsApp abierto con el resumen listo. Adjunta el documento descargado en el chat.");
+}
+
+/* ---- historial (guardado local en este dispositivo) ---- */
+var currentHistoryId=null;
+function setPill(id,value){
+  var found=false;
+  $(id).querySelectorAll(".pill").forEach(function(p){
+    var on=p.getAttribute("data-v")===value;
+    p.setAttribute("aria-pressed",on?"true":"false");
+    if(on)found=true;
+  });
+  if(!found){var first=$(id).querySelector(".pill");if(first)first.setAttribute("aria-pressed","true")}
+}
+function collectState(){
+  var t=totals();
+  return{
+    id:currentHistoryId||("h"+Date.now().toString(36)+Math.random().toString(36).slice(2,7)),
+    savedAt:new Date().toISOString(),
+    docType:pillValue("docType"),docNum:$("docNum").value.trim(),docDate:$("docDate").value,docPlace:$("docPlace").value.trim(),
+    sellerName:$("sellerName").value.trim(),sellerId:$("sellerId").value.trim(),sellerPhone:$("sellerPhone").value.trim(),sellerAddr:$("sellerAddr").value.trim(),
+    buyerName:$("buyerName").value.trim(),buyerId:$("buyerId").value.trim(),buyerPhone:$("buyerPhone").value.trim(),buyerAddr:$("buyerAddr").value.trim(),
+    items:t.items,discount:$("discount").value,shipping:$("shipping").value,
+    payMethod:pillValue("payMethod"),payStatus:pillValue("payStatus"),paidAmount:$("paidAmount").value,dueDate:$("dueDate").value,
+    warranty:pillValue("warranty"),notes:$("notes").value,
+    buyerSig:$("buyerSigToggle").checked,sigSeller:sigData.sigSeller,sigBuyer:sigData.sigBuyer,
+    total:t.total
+  };
+}
+function applyState(s){
+  currentHistoryId=s.id||null;
+  setPill("docType",s.docType);setPill("payMethod",s.payMethod);setPill("payStatus",s.payStatus);setPill("warranty",s.warranty);
+  $("docNum").value=s.docNum||"";$("docDate").value=s.docDate||"";$("docPlace").value=s.docPlace||"";
+  $("sellerName").value=s.sellerName||"";$("sellerId").value=s.sellerId||"";$("sellerPhone").value=s.sellerPhone||"";$("sellerAddr").value=s.sellerAddr||"";
+  $("buyerName").value=s.buyerName||"";$("buyerId").value=s.buyerId||"";$("buyerPhone").value=s.buyerPhone||"";$("buyerAddr").value=s.buyerAddr||"";
+  $("discount").value=s.discount||"";$("shipping").value=s.shipping||"";
+  $("paidAmount").value=s.paidAmount||"";$("dueDate").value=s.dueDate||"";$("notes").value=s.notes||"";
+  $("buyerSigToggle").checked=!!s.buyerSig;
+  $("items").innerHTML="";itemSeq=0;
+  var items=(s.items&&s.items.length)?s.items:[{}];
+  items.forEach(function(){addItem()});
+  document.querySelectorAll(".item").forEach(function(it,i){
+    var d=items[i]||{};
+    var set=function(cls,v){var el=it.querySelector(cls);if(el)el.value=v==null?"":v};
+    set(".f-name",d.name);set(".f-brand",d.brand);set(".f-model",d.model);set(".f-state",d.state||"Usado — buen estado");
+    set(".f-variant",d.variant);set(".f-serial",d.serial);set(".f-includes",d.includes);
+    set(".f-qty",d.qty||1);set(".f-price",d.price||"");
+  });
+  sigData.sigSeller=s.sigSeller||lsGet(LS_SIG)||"";
+  drawSigToCanvas("sigSeller",sigData.sigSeller);
+  sigData.sigBuyer=s.sigBuyer||"";
+  drawSigToCanvas("sigBuyer",sigData.sigBuyer);
+  render();
+}
+function loadHistory(){
+  try{var arr=JSON.parse(lsGet(LS_HIST)||"[]");return Array.isArray(arr)?arr:[]}catch(e){return[]}
+}
+function storeHistory(arr){return lsSet(LS_HIST,JSON.stringify(arr))}
+function saveToHistory(){
+  var state=collectState();
+  var hasContent=state.buyerName||state.items.some(function(i){return i.name});
+  if(!hasContent){toast("Rellena al menos el comprador o un artículo antes de guardar.");return}
+  var arr=loadHistory(),idx=-1;
+  arr.forEach(function(x,i){if(x.id===state.id)idx=i});
+  if(idx>=0)arr[idx]=state;else arr.unshift(state);
+  if(!storeHistory(arr)){toast("No se pudo guardar en este navegador (almacenamiento no disponible o lleno).");return}
+  currentHistoryId=state.id;
+  renderHistory();
+  toast(idx>=0?"Justificante actualizado en el historial.":"Guardado en el historial.");
+}
+function renderHistory(){
+  var arr=loadHistory();
+  $("histCount").textContent="Historial"+(arr.length?" ("+arr.length+")":"");
+  var q=($("historySearch").value||"").trim().toLowerCase();
+  var shown=arr.filter(function(s){
+    if(!q)return true;
+    var hay=[s.buyerName,s.docNum,(DOCS[s.docType]||{}).title].concat((s.items||[]).map(function(i){return i.name+" "+i.brand+" "+i.model})).join(" ").toLowerCase();
+    return hay.indexOf(q)>=0;
+  });
+  if(!arr.length){
+    $("historyList").innerHTML='<div class="history-empty">Todavía no hay justificantes guardados.<br>Rellena uno y pulsa «Guardar en historial» para verlo aquí.</div>';
+    return;
+  }
+  if(!shown.length){
+    $("historyList").innerHTML='<div class="history-empty">Ningún justificante coincide con esa búsqueda.</div>';
+    return;
+  }
+  $("historyList").innerHTML=shown.map(function(s){
+    var doc=DOCS[s.docType]||DOCS.venta;
+    var first=(s.items&&s.items[0]&&s.items[0].name)||"Sin descripción";
+    var extra=s.items&&s.items.length>1?" +"+(s.items.length-1)+" más":"";
+    return '<div class="history-item" data-id="'+esc(s.id)+'">'+
+      '<div class="history-info"><div class="history-title">'+esc(first+extra)+'</div>'+
+      '<div class="history-meta">'+esc(doc.title)+" · N.º "+esc(s.docNum||"—")+" · "+esc(fmtDate(s.docDate)||"")+"<br>"+
+      esc(doc.buyer)+": "+esc(s.buyerName||"—")+'</div></div>'+
+      '<div class="history-total">'+eur(s.total||0)+'</div>'+
+      '<div class="history-actions">'+
+      '<button type="button" data-act="open">Abrir / editar</button>'+
+      '<button type="button" data-act="download">Descargar</button>'+
+      '<button type="button" data-act="duplicate">Duplicar</button>'+
+      '<button type="button" data-act="delete" class="danger">Eliminar</button>'+
+      '</div></div>';
+  }).join("");
+}
+$("historyList").addEventListener("click",function(e){
+  var btn=e.target.closest("button[data-act]");if(!btn)return;
+  var wrap=btn.closest(".history-item"),id=wrap.getAttribute("data-id");
+  var arr=loadHistory(),state=null;
+  arr.forEach(function(x){if(x.id===id)state=x});
+  if(!state)return;
+  var act=btn.getAttribute("data-act");
+  if(act==="open"){
+    applyState(state);
+    $("historyPanel").hidden=true;$("btnHistory").setAttribute("aria-expanded","false");
+    setView("form");
+    toast("Justificante cargado. Edítalo y pulsa «Guardar en historial» para actualizarlo.");
+  }else if(act==="download"){
+    applyState(state);downloadDoc();
+  }else if(act==="duplicate"){
+    var copy=JSON.parse(JSON.stringify(state));
+    copy.id="h"+Date.now().toString(36)+Math.random().toString(36).slice(2,7);
+    copy.savedAt=new Date().toISOString();
+    copy.docNum=makeDocNum()+"-C";
+    arr.unshift(copy);
+    if(storeHistory(arr)){renderHistory();toast("Justificante duplicado con un número nuevo.")}
+    else toast("No se pudo duplicar en este navegador.");
+  }else if(act==="delete"){
+    if(btn.getAttribute("data-confirm")!=="1"){
+      btn.setAttribute("data-confirm","1");btn.classList.add("confirm");btn.textContent="¿Seguro? Pulsa otra vez";
+      setTimeout(function(){btn.removeAttribute("data-confirm");btn.classList.remove("confirm");btn.textContent="Eliminar"},3500);
+      return;
+    }
+    arr=arr.filter(function(x){return x.id!==id});
+    if(currentHistoryId===id)currentHistoryId=null;
+    if(storeHistory(arr)){renderHistory();toast("Justificante eliminado del historial.")}
+  }
+});
+$("historySearch").addEventListener("input",renderHistory);
+$("btnHistory").addEventListener("click",function(){
+  var panel=$("historyPanel"),open=panel.hidden;
+  panel.hidden=!open;
+  $("btnHistory").setAttribute("aria-expanded",open?"true":"false");
+  if(open){renderHistory();panel.scrollIntoView({behavior:"smooth",block:"start"})}
+});
+
+$("btnCopy").addEventListener("click",copySummary);
+$("btnSaveHist").addEventListener("click",saveToHistory);
+$("mSaveHist").addEventListener("click",saveToHistory);
+$("btnWhats").addEventListener("click",sendWhatsApp);
+$("mWhats").addEventListener("click",sendWhatsApp);
+$("btnDownload").addEventListener("click",downloadDoc);
+$("mDownload").addEventListener("click",downloadDoc);
+$("btnClear").addEventListener("click",function(){
+  ["buyerName","buyerId","buyerPhone","buyerAddr","sellerId","sellerPhone","sellerAddr","discount","shipping","paidAmount","dueDate","notes"].forEach(function(id){$(id).value=""});
+  $("items").innerHTML="";itemSeq=0;addItem();
+  var cvB=$("sigBuyer");cvB.getContext("2d").clearRect(0,0,cvB.width,cvB.height);sigData.sigBuyer="";
+  $("buyerSigToggle").checked=false;
+  currentHistoryId=null;
+  restoreDefaultSignature();
+  newDocNum();render();
+  toast(sigData.sigSeller?"Formulario limpio, listo para el siguiente. Tu firma predeterminada ya está puesta.":"Formulario limpio, listo para el siguiente.");
+});
+
+/* ---- pestañas móvil ---- */
+function setView(v){
+  document.body.setAttribute("data-view",v);
+  $("tabForm").setAttribute("aria-pressed",v==="form"?"true":"false");
+  $("tabPreview").setAttribute("aria-pressed",v==="preview"?"true":"false");
+  window.scrollTo({top:0,behavior:"smooth"});
+}
+$("tabForm").addEventListener("click",function(){setView("form")});
+$("tabPreview").addEventListener("click",function(){setView("preview")});
+
+/* ---- inicio ---- */
+function makeDocNum(){
+  var d=new Date(),pad=function(n){return String(n).padStart(2,"0")};
+  return "SL-"+d.getFullYear()+pad(d.getMonth()+1)+pad(d.getDate())+"-"+pad(d.getHours())+pad(d.getMinutes());
+}
+function newDocNum(){$("docNum").value=makeDocNum()}
+(function init(){
+  var d=new Date(),pad=function(n){return String(n).padStart(2,"0")};
+  $("docDate").value=d.getFullYear()+"-"+pad(d.getMonth()+1)+"-"+pad(d.getDate());
+  newDocNum();
+  restoreDefaultSignature();
+  addItem();
+  renderHistory();
+  render();
+})();
+})();
+</script>
+</body>
+</html>
