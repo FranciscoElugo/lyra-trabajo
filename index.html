@@ -174,6 +174,7 @@ table.p-items .r,table.p-items th.r{text-align:right;white-space:nowrap}
 .p-conds h4{margin:0 0 .5em;font-size:.72em;letter-spacing:.18em;text-transform:uppercase;color:#8a90a0}
 .p-conds ul{margin:0;padding-left:1.25em;color:#454b58;font-size:.92em}
 .p-conds li{margin:.3em 0}
+.p-conds li b{color:#191b21}
 .p-signs{margin-top:auto;padding-top:2em;display:grid;grid-template-columns:1fr 1fr;gap:2.2em}
 .p-sign .sigimg{height:3.4em;display:flex;align-items:flex-end}
 .p-sign .sigimg img{max-height:3.4em;max-width:100%}
@@ -746,28 +747,52 @@ function render(){
   $("pTotals").innerHTML=th;
   $("pWords").innerHTML=t.total>0?"Importe total: <b>"+esc(importeLetras(t.total))+"</b> ("+eur(t.total)+").":"";
 
-  var conds=[];
-  if(type==="venta"&&buyerSig)conds.push("El comprador declara haber comprobado el artículo y su estado en el momento de la entrega, y lo acepta tal como se describe en este documento.");
-  if(type==="venta"&&!buyerSig)conds.push("Compra online: al continuar y completar el proceso de compra por internet (Wallapop u otro canal online), el comprador acepta el artículo tal como se describe en este documento —estado, accesorios incluidos, precio y garantía indicada— y las condiciones de este justificante, sin necesidad de firma manuscrita.");
-  if(type==="servicio"&&buyerSig)conds.push("El cliente declara haber recibido el servicio descrito y estar conforme con el resultado en el momento de la firma.");
-  if(type==="servicio"&&!buyerSig)conds.push("Contratación online: al continuar y completar el proceso de contratación por internet, el cliente acepta el servicio tal como se describe en este documento —alcance, precio y garantía indicada— y las condiciones de este justificante, sin necesidad de firma manuscrita.");
-  if(type==="entrega"&&buyerSig)conds.push("La parte receptora declara haber recibido y comprobado los artículos descritos, en el estado indicado.");
-  if(type==="entrega"&&!buyerSig)conds.push("Entrega por envío: al completar la compra online y recibir el envío, la parte receptora acepta los artículos tal como se describen en este documento —estado y accesorios incluidos— y las condiciones de este recibo.");
-  if(type==="presupuesto")conds.push("Este presupuesto tiene una validez de 15 días desde su fecha. No se realizará ningún trabajo ni entrega sin la aceptación expresa del cliente.");
-  if(type!=="presupuesto"){
-    if(status==="pagado")conds.push("Importe abonado en su totalidad mediante "+pay.toLowerCase()+".");
-    else if(status==="senal")conds.push("Se entrega a cuenta "+eur(paid)+" mediante "+pay.toLowerCase()+"; quedan pendientes "+eur(t.total-paid)+( $("dueDate").value?" a abonar antes del "+fmtDate($("dueDate").value):"")+"." );
-    else conds.push("Importe pendiente de abono mediante "+pay.toLowerCase()+( $("dueDate").value?", antes del "+fmtDate($("dueDate").value):"")+".");
-  }
-  if(warr==="Sin garantía")conds.push("Sin garantía: la operación se realiza en el estado descrito, sin cobertura posterior salvo lo que marque la ley.");
-  else if(warr==="La del fabricante")conds.push("Garantía: la oficial del fabricante, según sus condiciones y plazos.");
-  else conds.push("Garantía de "+warr+" desde la fecha de este documento, frente a defectos de funcionamiento no derivados de mal uso, golpes, líquidos o manipulación por terceros.");
+  /* Condiciones: las cuatro cláusulas de Sr. Lugo Phone, adaptadas a
+     cualquier artículo/servicio y a la compra online. El detalle de pago,
+     garantía y observaciones se integra en su cláusula, sin añadir más. */
+  var garantiaTxt;
+  if(warr==="Sin garantía")garantiaTxt="Sin garantía: la operación se realiza en el estado descrito, sin cobertura posterior salvo lo que marque la ley.";
+  else if(warr==="La del fabricante")garantiaTxt="Garantía: la oficial del fabricante, según sus condiciones y plazos.";
+  else garantiaTxt="Garantía de "+warr+" desde la fecha de este documento, frente a defectos de funcionamiento no derivados de mal uso, golpes, líquidos o manipulación por terceros.";
   var notes=$("notes").value.trim();
-  if(notes)conds.push(notes);
-  if(buyerSig)conds.push("Ambas partes firman este documento en señal de conformidad, quedándose cada una con una copia.");
-  else if(type==="presupuesto")conds.push("Documento firmado por SR.LUGO SERVICES; se entrega una copia al cliente. La aceptación del presupuesto se produce al confirmarlo el cliente, también por medios online.");
-  else conds.push("Documento firmado por SR.LUGO SERVICES en señal de conformidad. En compras online, la aceptación de la otra parte se produce al completar el proceso de compra; se le entrega una copia de este justificante.");
-  $("pConds").innerHTML=conds.map(function(c){return"<li>"+esc(c)+"</li>"}).join("");
+  var estadoExtra=" "+garantiaTxt+(notes?" Observaciones: "+notes:"");
+  var pagoTxt="";
+  if(type==="presupuesto")pagoTxt=" Este presupuesto tiene una validez de 15 días desde su fecha y no se realizará ningún trabajo ni entrega sin la aceptación expresa del cliente.";
+  else if(status==="pagado")pagoTxt=" Importe abonado en su totalidad mediante "+pay.toLowerCase()+".";
+  else if(status==="senal")pagoTxt=" Se entrega a cuenta "+eur(paid)+" mediante "+pay.toLowerCase()+"; quedan pendientes "+eur(t.total-paid)+($("dueDate").value?" a abonar antes del "+fmtDate($("dueDate").value):"")+".";
+  else pagoTxt=" Importe pendiente de abono mediante "+pay.toLowerCase()+($("dueDate").value?", antes del "+fmtDate($("dueDate").value):"")+".";
+
+  var conds;
+  if(type==="servicio"){
+    conds=[
+      ["Objeto","El prestador realiza para el cliente el servicio descrito en este documento, sobre el artículo identificado, en su caso, por su número de IMEI o de serie."],
+      ["Titularidad","El cliente declara ser propietario legítimo del artículo sobre el que se realiza el servicio, que se entrega libre de cargas y sin reserva de dominio, y no tener conocimiento de que figure como perdido o robado."],
+      ["Estado","El cliente declara haber revisado el servicio —o, en la contratación por internet, haber aceptado su descripción y alcance al completar la contratación— y recibirlo conforme a lo indicado, aceptando la operación."+estadoExtra],
+      ["Precio","El precio y la forma de pago son los reflejados en este documento."+pagoTxt]
+    ];
+  }else if(type==="entrega"){
+    conds=[
+      ["Objeto","La parte que entrega transmite a la parte receptora el artículo descrito en este documento, identificado, en su caso, por su número de IMEI o de serie."],
+      ["Titularidad","La parte que entrega declara ser propietaria legítima del artículo, que se entrega libre de cargas y sin reserva de dominio, y no tener conocimiento de que figure como perdido o robado."],
+      ["Estado","La parte receptora declara haber revisado el artículo —o, en la compra por internet, haber aceptado su descripción y estado al completar la compra— y recibirlo conforme al estado indicado, aceptando la operación."+estadoExtra],
+      ["Precio","El precio y la forma de pago, en su caso, son los reflejados en este documento."+pagoTxt]
+    ];
+  }else if(type==="presupuesto"){
+    conds=[
+      ["Objeto","El presente presupuesto se refiere al artículo o servicio descrito en este documento, identificado, en su caso, por su número de IMEI o de serie."],
+      ["Titularidad","En caso de venta, el vendedor declara ser propietario legítimo del artículo, que se entregará libre de cargas y sin reserva de dominio, y no tener conocimiento de que figure como perdido o robado."],
+      ["Estado","El cliente declara haber revisado la descripción y el estado indicados —o, por internet, aceptarlos al confirmar el presupuesto— y, de aceptarlo, recibir el artículo o servicio conforme a lo indicado, aceptando la operación."+estadoExtra],
+      ["Precio","El precio y la forma de pago son los reflejados en este documento."+pagoTxt]
+    ];
+  }else{
+    conds=[
+      ["Objeto","El vendedor transmite al comprador el artículo descrito en este documento, identificado, en su caso, por su número de IMEI o de serie."],
+      ["Titularidad","El vendedor declara ser propietario legítimo del artículo, que se entrega libre de cargas y sin reserva de dominio, y no tener conocimiento de que figure como perdido o robado."],
+      ["Estado","El comprador declara haber revisado el artículo —o, en la compra por internet, haber aceptado su descripción y estado al completar la compra— y recibirlo conforme al estado indicado, aceptando la operación."+estadoExtra],
+      ["Precio","El precio y la forma de pago son los reflejados en este documento."+pagoTxt]
+    ];
+  }
+  $("pConds").innerHTML=conds.map(function(c){return"<li><b>"+esc(c[0])+".</b> "+esc(c[1])+"</li>"}).join("");
 
   $("pSigSeller").innerHTML=sigData.sigSeller?'<img alt="Firma" src="'+sigData.sigSeller+'">':"";
   $("pSigBuyer").innerHTML=sigData.sigBuyer?'<img alt="Firma" src="'+sigData.sigBuyer+'">':"";
