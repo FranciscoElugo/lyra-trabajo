@@ -145,6 +145,20 @@ input.is-warn{border-color:#d97706}
 .history-actions button:hover{border-color:var(--gold)}
 .history-actions .danger{color:var(--danger)}
 .history-actions .danger.confirm{background:var(--danger);border-color:var(--danger);color:#fff}
+.backup-bar{display:flex;align-items:center;gap:12px;flex-wrap:wrap;border:1px solid var(--line);border-radius:13px;padding:14px 16px;background:var(--panel2);margin-bottom:14px}
+.backup-text{flex:1;min-width:min(300px,100%)}
+.backup-text strong{font-size:14.5px}
+.backup-text p{margin:3px 0 0;color:var(--muted);font-size:13px;line-height:1.5}
+.backup-actions{display:flex;gap:8px;flex-wrap:wrap}
+.backup-actions .btn{min-height:42px;font-size:13.5px}
+.import-box{border:1.5px solid var(--gold);border-radius:13px;padding:16px;background:var(--gold-soft);margin-bottom:14px}
+.import-box[hidden]{display:none}
+.import-box p{margin:0 0 12px;font-size:14px;line-height:1.55}
+.import-box .backup-actions .btn{background:var(--panel)}
+.import-box .backup-actions .btn.gold{background:var(--gold)}
+.import-box .btn.danger{color:var(--danger)}
+.import-box .btn.danger.confirm{background:var(--danger);border-color:var(--danger);color:#fff}
+.docnum-note{font-size:12.5px;color:var(--muted);line-height:1.45;margin-top:2px}
 @media (max-width:980px){.history-wrap{padding:14px 14px 0}.history-search{margin-left:0;width:100%}.actions .hide-mobile{display:none}}
 .p-head{display:flex;justify-content:space-between;gap:18px;border-bottom:3px solid #161a26;padding-bottom:1.1em}
 .p-brand{font-weight:900;letter-spacing:.07em;font-size:1.55em;line-height:1.05;color:#161a26}
@@ -358,10 +372,22 @@ table.p-items td{padding:.65em .55em}
     <div class="history-head">
       <div>
         <h2>Historial</h2>
-        <p>Tus justificantes guardados, como en Sr. Lugo Phone: ábrelos para editarlos, descárgalos de nuevo para imprimirlos, duplícalos o elimínalos. Se guardan solo en este navegador y dispositivo.</p>
+        <p>Tus justificantes guardados, como en Sr. Lugo Phone: ábrelos para editarlos, descárgalos de nuevo para imprimirlos, duplícalos o elimínalos. Se guardan solo en este navegador y dispositivo, así que exporta una copia de seguridad de vez en cuando.</p>
       </div>
       <input class="history-search" id="historySearch" type="search" placeholder="Buscar por comprador, artículo o n.º…" aria-label="Buscar en el historial">
     </div>
+    <div class="backup-bar">
+      <div class="backup-text">
+        <strong>Copia de seguridad</strong>
+        <p>Exporta todo tu historial (con tu firma predeterminada y el contador de numeración) a un archivo, y vuelve a importarlo aquí si cambias de navegador o de dispositivo. Guarda el archivo donde guardes tus cosas importantes: contiene tus documentos y tu firma.</p>
+      </div>
+      <div class="backup-actions">
+        <button class="btn" id="btnExportBackup" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 3v12m0 0 4-4m-4 4-4-4M4 21h16"/></svg><span>Exportar copia</span></button>
+        <button class="btn" id="btnImportBackup" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 15V3m0 0 4 4m-4-4L8 7M4 21h16"/></svg><span>Importar copia</span></button>
+        <input type="file" id="backupFile" accept=".json,application/json" hidden aria-label="Archivo de copia de seguridad">
+      </div>
+    </div>
+    <div class="import-box" id="importBox" hidden aria-live="polite"></div>
     <div class="history-list" id="historyList"></div>
   </div>
 </section>
@@ -385,7 +411,7 @@ table.p-items td{padding:.65em .55em}
           <button type="button" class="pill" data-v="presupuesto" aria-pressed="false">Presupuesto</button>
         </div>
         <div class="grid" style="margin-top:16px">
-          <label class="field"><span>N.º de documento</span><input id="docNum" class="money" autocomplete="off"></label>
+          <label class="field"><span>N.º de documento</span><input id="docNum" class="money" autocomplete="off"><small class="feedback" id="docNumFeedback" aria-live="polite"></small><small class="docnum-note">Automático y correlativo (2026-001, 2026-002…). Puedes cambiarlo a mano; al guardar, descargar, imprimir o enviar por WhatsApp queda reservado y el siguiente documento salta al próximo número.</small></label>
           <label class="field"><span>Fecha</span><input id="docDate" type="date"></label>
           <label class="field full"><span>Lugar</span><input id="docPlace" value="Avilés" autocomplete="off"></label>
         </div>
@@ -742,7 +768,7 @@ function totals(){
 }
 
 /* ---- guardado local (solo en este navegador/dispositivo) ---- */
-var LS_SIG="srlugo_mi_firma_v1",LS_HIST="srlugo_historial_v1";
+var LS_SIG="srlugo_mi_firma_v1",LS_HIST="srlugo_historial_v1",LS_NUM="srlugo_numeracion_v1";
 function lsGet(k){try{return localStorage.getItem(k)}catch(e){return null}}
 function lsSet(k,v){try{localStorage.setItem(k,v);return true}catch(e){return false}}
 function lsRemove(k){try{localStorage.removeItem(k)}catch(e){}}
@@ -753,6 +779,15 @@ function sigStatusUpdate(){
   var el=$("sigStatus");if(!el)return;
   if(lsGet(LS_SIG))el.innerHTML="<b>✓ Firma guardada como predeterminada</b> en este dispositivo: se aplica sola a cada documento nuevo.";
   else el.textContent="Aún no tienes firma guardada: dibújala con el dedo o el ratón, o sube una imagen, y quedará como predeterminada en este dispositivo.";
+}
+/* La firma se pinta creando el <img> y asignando src como propiedad,
+   nunca interpolándola en HTML. */
+function setSigImg(elId,dataUrl){
+  var el=$(elId);el.innerHTML="";
+  if(!dataUrl)return;
+  var img=document.createElement("img");
+  img.alt="Firma";img.src=dataUrl;
+  el.appendChild(img);
 }
 function drawSigToCanvas(id,dataUrl){
   var cv=$(id),ctx=cv.getContext("2d");
@@ -853,6 +888,7 @@ function render(){
   $("pSignBuyerWrap").style.display=buyerSig?"":"none";
   $("pSigns").classList.toggle("only-seller",!buyerSig);
   validateSerials();
+  updateDocNumFeedback();
 
   $("pNum").textContent=$("docNum").value.trim()||"—";
   document.querySelectorAll(".wm-line").forEach(function(s){s.textContent="SR.LUGO SERVICES"});
@@ -957,8 +993,8 @@ function render(){
   $("pClausulas").innerHTML=conds.slice(0,4).map(clauseHTML).join("");
   $("pCondiciones").innerHTML=conds.slice(4).map(function(c,i){return clauseHTML(c,i+4)}).join("");
 
-  $("pSigSeller").innerHTML=sigData.sigSeller?'<img alt="Firma" src="'+sigData.sigSeller+'">':"";
-  $("pSigBuyer").innerHTML=sigData.sigBuyer?'<img alt="Firma" src="'+sigData.sigBuyer+'">':"";
+  setSigImg("pSigSeller",sigData.sigSeller);
+  setSigImg("pSigBuyer",sigData.sigBuyer);
   $("pSignSellerName").textContent=$("sellerName").value.trim()||"—";
   $("pSignBuyerName").textContent=$("buyerName").value.trim()||"—";
   $("pSignSellerRole").textContent=doc.seller;
@@ -991,6 +1027,7 @@ function summaryText(){
   return lines.join("\n");
 }
 function copySummary(){
+  ensureDocNum();render();
   var txt=summaryText();
   function done(){toast("Resumen copiado. Pégalo donde quieras.")}
   if(navigator.clipboard&&navigator.clipboard.writeText){
@@ -1004,6 +1041,7 @@ function copySummary(){
   }
 }
 function downloadDoc(){
+  ensureDocNum();render();
   var styles="";
   document.querySelectorAll("style").forEach(function(s){styles+=s.textContent+"\n"});
   var html="<!doctype html><html lang=\"es\"><head><meta charset=\"utf-8\">"+
@@ -1018,6 +1056,7 @@ function downloadDoc(){
   a.download="SR.LUGO-SERVICES-"+($("docNum").value.trim()||"documento").replace(/[^\w-]+/g,"-")+".html";
   document.body.appendChild(a);a.click();a.remove();
   setTimeout(function(){URL.revokeObjectURL(a.href)},4000);
+  markDocNumUsed($("docNum").value,true);updateDocNumFeedback();
   toast("Documento descargado. Ábrelo para imprimirlo o guardarlo en PDF.");
 }
 /* ---- WhatsApp ---- */
@@ -1043,6 +1082,7 @@ function whatsappText(){
   return lines.join("\n");
 }
 function sendWhatsApp(){
+  ensureDocNum();render();
   var phone=$("buyerPhone").value.replace(/[^\d]/g,"");
   if(phone.indexOf("0034")===0)phone=phone.slice(2);
   if(phone.length===9)phone="34"+phone;
@@ -1050,6 +1090,7 @@ function sendWhatsApp(){
     ?"https://wa.me/"+phone+"?text="+encodeURIComponent(whatsappText())
     :"https://api.whatsapp.com/send?text="+encodeURIComponent(whatsappText());
   window.open(url,"_blank","noopener");
+  markDocNumUsed($("docNum").value,true);updateDocNumFeedback();
   toast("WhatsApp abierto con el resumen listo. Adjunta el documento descargado en el chat.");
 }
 
@@ -1081,6 +1122,7 @@ function collectState(){
 }
 function applyState(s){
   currentHistoryId=s.id||null;
+  issuedDocNum=s.docNum||"";
   setPill("docType",s.docType);setPill("payMethod",s.payMethod);setPill("payStatus",s.payStatus);setPill("warranty",s.warranty);
   $("docNum").value=s.docNum||"";$("docDate").value=s.docDate||"";$("docPlace").value=s.docPlace||"";
   $("sellerName").value=s.sellerName||"";$("sellerId").value=s.sellerId||"";$("sellerPhone").value=s.sellerPhone||"";$("sellerAddr").value=s.sellerAddr||"";
@@ -1109,6 +1151,7 @@ function loadHistory(){
 }
 function storeHistory(arr){return lsSet(LS_HIST,JSON.stringify(arr))}
 function saveToHistory(){
+  ensureDocNum();
   var state=collectState();
   var hasContent=state.buyerName||state.items.some(function(i){return i.name});
   if(!hasContent){toast("Rellena al menos el comprador o un artículo antes de guardar.");return}
@@ -1117,11 +1160,15 @@ function saveToHistory(){
   if(idx>=0)arr[idx]=state;else arr.unshift(state);
   if(!storeHistory(arr)){toast("No se pudo guardar en este navegador (almacenamiento no disponible o lleno).");return}
   currentHistoryId=state.id;
-  renderHistory();
+  markDocNumUsed(state.docNum,true);
+  renderHistory();render();
   toast(idx>=0?"Justificante actualizado en el historial.":"Guardado en el historial.");
 }
 function renderHistory(){
   var arr=loadHistory();
+  syncCountersFromHistory(arr);
+  docNumTaken={};
+  arr.forEach(function(s){if(s.docNum)docNumTaken[s.docNum]={id:s.id,buyerName:s.buyerName||""}});
   $("histCount").textContent="Historial"+(arr.length?" ("+arr.length+")":"");
   var q=($("historySearch").value||"").trim().toLowerCase();
   var shown=arr.filter(function(s){
@@ -1130,7 +1177,7 @@ function renderHistory(){
     return hay.indexOf(q)>=0;
   });
   if(!arr.length){
-    $("historyList").innerHTML='<div class="history-empty">Todavía no hay justificantes guardados.<br>Rellena uno y pulsa «Guardar en historial» para verlo aquí.</div>';
+    $("historyList").innerHTML='<div class="history-empty">Todavía no hay justificantes guardados.<br>Rellena uno y pulsa «Guardar en historial» para verlo aquí, o importa una copia de seguridad si vienes de otro navegador o dispositivo.</div>';
     return;
   }
   if(!shown.length){
@@ -1172,9 +1219,9 @@ $("historyList").addEventListener("click",function(e){
     var copy=JSON.parse(JSON.stringify(state));
     copy.id="h"+Date.now().toString(36)+Math.random().toString(36).slice(2,7);
     copy.savedAt=new Date().toISOString();
-    copy.docNum=makeDocNum()+"-C";
+    copy.docNum=nextDocNum(/^\d{4}-/.test(copy.docDate||"")?copy.docDate.slice(0,4):undefined);
     arr.unshift(copy);
-    if(storeHistory(arr)){renderHistory();toast("Justificante duplicado con un número nuevo.")}
+    if(storeHistory(arr)){markDocNumUsed(copy.docNum);renderHistory();render();toast("Justificante duplicado con el número "+copy.docNum+".")}
     else toast("No se pudo duplicar en este navegador.");
   }else if(act==="delete"){
     if(btn.getAttribute("data-confirm")!=="1"){
@@ -1184,7 +1231,7 @@ $("historyList").addEventListener("click",function(e){
     }
     arr=arr.filter(function(x){return x.id!==id});
     if(currentHistoryId===id)currentHistoryId=null;
-    if(storeHistory(arr)){renderHistory();toast("Justificante eliminado del historial.")}
+    if(storeHistory(arr)){renderHistory();render();toast("Justificante eliminado del historial. Su número no se reutilizará.")}
   }
 });
 $("historySearch").addEventListener("input",renderHistory);
@@ -1200,7 +1247,7 @@ $("btnSaveHist").addEventListener("click",saveToHistory);
 $("mSaveHist").addEventListener("click",saveToHistory);
 $("btnWhats").addEventListener("click",sendWhatsApp);
 $("mWhats").addEventListener("click",sendWhatsApp);
-function printDoc(){render();window.print()}
+function printDoc(){ensureDocNum();render();markDocNumUsed($("docNum").value,true);updateDocNumFeedback();window.print()}
 $("btnPrint").addEventListener("click",printDoc);
 $("mPrint").addEventListener("click",printDoc);
 $("btnDownload").addEventListener("click",downloadDoc);
@@ -1211,6 +1258,7 @@ $("btnClear").addEventListener("click",function(){
   var cvB=$("sigBuyer");cvB.getContext("2d").clearRect(0,0,cvB.width,cvB.height);sigData.sigBuyer="";
   $("buyerSigToggle").checked=false;
   currentHistoryId=null;
+  issuedDocNum="";
   restoreDefaultSignature();
   newDocNum();render();
   toast(sigData.sigSeller?"Formulario limpio, listo para el siguiente. Tu firma predeterminada ya está puesta.":"Formulario limpio, listo para el siguiente.");
@@ -1226,12 +1274,274 @@ function setView(v){
 $("tabForm").addEventListener("click",function(){setView("form")});
 $("tabPreview").addEventListener("click",function(){setView("preview")});
 
-/* ---- inicio ---- */
-function makeDocNum(){
-  var d=new Date(),pad=function(n){return String(n).padStart(2,"0")};
-  return "SL-"+d.getFullYear()+pad(d.getMonth()+1)+pad(d.getDate())+"-"+pad(d.getHours())+pad(d.getMinutes());
+/* ---- numeración automática correlativa (año-001, año-002…) ----
+   El número propuesto es el siguiente libre. Queda reservado al guardar,
+   descargar, imprimir o enviar por WhatsApp, y nunca se reutiliza, ni
+   siquiera si se elimina el documento: el contador por año se guarda en
+   este navegador y viaja dentro de la copia de seguridad. Los documentos
+   antiguos con el formato anterior (SL-fecha-hora) conservan su número. */
+var docNumTaken={},issuedDocNum="";
+function parseDocNum(v){
+  var m=/^(\d{4})-(\d{1,6})$/.exec(String(v||"").trim());
+  return m?{year:m[1],seq:parseInt(m[2],10)}:null;
 }
-function newDocNum(){$("docNum").value=makeDocNum()}
+function formatDocNum(year,seq){return year+"-"+String(seq).padStart(3,"0")}
+function loadCounters(){
+  try{var o=JSON.parse(lsGet(LS_NUM)||"{}");return o&&typeof o==="object"&&!Array.isArray(o)?o:{}}catch(e){return{}}
+}
+function storeCounters(c){lsSet(LS_NUM,JSON.stringify(c))}
+function syncCountersFromHistory(arr){
+  var c=loadCounters(),changed=false;
+  (arr||[]).forEach(function(s){
+    var p=parseDocNum(s&&s.docNum);
+    if(p&&p.seq>(c[p.year]||0)){c[p.year]=p.seq;changed=true}
+  });
+  if(changed)storeCounters(c);
+  return c;
+}
+function docYear(){
+  var m=/^(\d{4})-/.exec($("docDate").value||"");
+  return m?m[1]:String(new Date().getFullYear());
+}
+function nextDocNum(year){
+  year=year||docYear();
+  var c=syncCountersFromHistory(loadHistory());
+  return formatDocNum(year,(c[year]||0)+1);
+}
+function markDocNumUsed(v,isCurrent){
+  var p=parseDocNum(v);
+  if(p){
+    var c=loadCounters();
+    if(p.seq>(c[p.year]||0)){c[p.year]=p.seq;storeCounters(c)}
+  }
+  if(isCurrent)issuedDocNum=String(v||"").trim();
+}
+function ensureDocNum(){
+  if(!$("docNum").value.trim()){$("docNum").value=nextDocNum();render()}
+  return $("docNum").value.trim();
+}
+function newDocNum(){$("docNum").value=nextDocNum()}
+function updateDocNumFeedback(){
+  var el=$("docNumFeedback");if(!el)return;
+  var v=$("docNum").value.trim(),msg="";
+  var taken=docNumTaken[v];
+  if(v&&taken&&taken.id!==currentHistoryId){
+    var dupYear=parseDocNum(v)?parseDocNum(v).year:docYear();
+    msg="⚠ Ese número ya está en el historial"+(taken.buyerName?" ("+taken.buyerName+")":"")+". Si es otro documento, usa el siguiente libre: "+formatDocNum(dupYear,(loadCounters()[dupYear]||0)+1)+".";
+  }else{
+    var p=parseDocNum(v);
+    if(p&&v!==issuedDocNum&&!(taken&&taken.id===currentHistoryId)){
+      var c=loadCounters();
+      if(p.seq<=(c[p.year]||0))
+        msg="⚠ Ese número ya se utilizó y no se reutiliza. El siguiente libre es "+formatDocNum(p.year,(c[p.year]||0)+1)+".";
+    }
+  }
+  el.textContent=msg;
+  el.className="feedback"+(msg?" warn":"");
+  $("docNum").classList.toggle("is-warn",!!msg);
+}
+
+/* ---- copia de seguridad: exportar / importar el historial completo ---- */
+var pendingImport=null;
+function isBlankDoc(){
+  return !$("buyerName").value.trim()&&readItems().every(function(i){return !i.name});
+}
+function exportBackup(){
+  var arr=loadHistory(),sig=lsGet(LS_SIG)||"";
+  if(!arr.length&&!sig){toast("Todavía no hay documentos guardados para exportar. Guarda uno en el historial y vuelve a intentarlo.");return}
+  var data={
+    app:"SR.LUGO SERVICES",kind:"copia-de-seguridad",version:1,
+    exportedAt:new Date().toISOString(),
+    counters:syncCountersFromHistory(arr),
+    signature:sig,
+    history:arr
+  };
+  var d=new Date(),pad=function(n){return String(n).padStart(2,"0")};
+  var blob=new Blob([JSON.stringify(data,null,2)],{type:"application/json;charset=utf-8"});
+  var a=document.createElement("a");
+  a.href=URL.createObjectURL(blob);
+  a.download="SR-LUGO-SERVICES-copia-"+d.getFullYear()+"-"+pad(d.getMonth()+1)+"-"+pad(d.getDate())+".json";
+  document.body.appendChild(a);a.click();a.remove();
+  setTimeout(function(){URL.revokeObjectURL(a.href)},4000);
+  toast("Copia exportada: "+arr.length+" documento(s). Guárdala en un sitio seguro.");
+}
+function importStr(v){return typeof v==="string"?v:(v==null?"":String(v))}
+/* Una firma importada solo se acepta si es una imagen data: legítima;
+   cualquier otra cosa se descarta, para que un archivo de copia manipulado
+   no pueda inyectar código en la página al abrir un documento. */
+function validSig(v){
+  return (typeof v==="string"&&v.length<=2000000&&/^data:image\/(png|jpeg|webp);base64,[A-Za-z0-9+/=]+$/.test(v))?v:"";
+}
+function cleanImportedDoc(s){
+  if(!s||typeof s!=="object"||Array.isArray(s))return null;
+  var items=(Array.isArray(s.items)?s.items:[])
+    .filter(function(i){return i&&typeof i==="object"&&!Array.isArray(i)})
+    .map(function(i){
+      return{name:importStr(i.name),brand:importStr(i.brand),model:importStr(i.model),
+        state:importStr(i.state)||"Usado — buen estado",variant:importStr(i.variant),
+        serial:importStr(i.serial),includes:importStr(i.includes),
+        qty:Math.max(1,num(i.qty)||1),price:num(i.price)};
+    });
+  var total=(typeof s.total==="number"&&isFinite(s.total))?s.total:null;
+  if(total===null){
+    var sub=0;items.forEach(function(i){sub+=i.qty*i.price});
+    total=Math.max(0,sub-num(s.discount)+num(s.shipping));
+  }
+  return{
+    id:(typeof s.id==="string"&&s.id)?s.id:("h"+Date.now().toString(36)+Math.random().toString(36).slice(2,7)),
+    savedAt:importStr(s.savedAt),
+    docType:DOCS[s.docType]?s.docType:"venta",
+    docNum:importStr(s.docNum),docDate:importStr(s.docDate),docPlace:importStr(s.docPlace),
+    sellerName:importStr(s.sellerName),sellerId:importStr(s.sellerId),sellerPhone:importStr(s.sellerPhone),sellerAddr:importStr(s.sellerAddr),
+    buyerName:importStr(s.buyerName),buyerId:importStr(s.buyerId),buyerPhone:importStr(s.buyerPhone),buyerAddr:importStr(s.buyerAddr),
+    items:items,discount:importStr(s.discount),shipping:importStr(s.shipping),
+    payMethod:importStr(s.payMethod)||"Efectivo",payStatus:importStr(s.payStatus)||"pagado",
+    paidAmount:importStr(s.paidAmount),dueDate:importStr(s.dueDate),
+    warranty:importStr(s.warranty)||"12 meses",notes:importStr(s.notes),
+    buyerSig:!!s.buyerSig,sigSeller:validSig(s.sigSeller),sigBuyer:validSig(s.sigBuyer),
+    total:total
+  };
+}
+function showImportBox(html){
+  var box=$("importBox");
+  box.innerHTML=html;box.hidden=false;
+  box.scrollIntoView({behavior:"smooth",block:"nearest"});
+}
+function hideImportBox(){$("importBox").hidden=true;$("importBox").innerHTML=""}
+function showImportPrompt(){
+  var current=loadHistory(),ids={};
+  current.forEach(function(s){ids[s.id]=true});
+  var nuevos=pendingImport.history.filter(function(s){return !ids[s.id]}).length;
+  var existentes=pendingImport.history.length-nuevos;
+  var fecha=pendingImport.exportedAt?fmtDate(pendingImport.exportedAt.slice(0,10)):"";
+  showImportBox(
+    "<p><strong>Copia lista para importar:</strong> "+pendingImport.history.length+" documento(s)"+
+    (fecha?", exportada el "+esc(fecha):"")+
+    ". De ellos, "+nuevos+" son nuevos y "+existentes+" ya están en tu historial"+
+    (pendingImport.signature?". Incluye tu firma predeterminada":"")+
+    ".<br>«Añadir los nuevos» conserva todo lo que tienes y suma lo que falte (si un documento está en ambos sitios, se queda la versión guardada más tarde). «Sustituir todo» reemplaza tu historial actual por el de la copia.</p>"+
+    '<div class="backup-actions">'+
+    '<button type="button" class="btn gold" id="importMerge">Añadir los nuevos</button>'+
+    '<button type="button" class="btn danger" id="importReplace">Sustituir todo</button>'+
+    '<button type="button" class="btn" id="importCancel">Cancelar</button>'+
+    "</div>");
+  $("importMerge").addEventListener("click",function(){doImport("merge")});
+  $("importCancel").addEventListener("click",function(){pendingImport=null;hideImportBox()});
+  $("importReplace").addEventListener("click",function(){
+    var btn=this;
+    if(btn.getAttribute("data-confirm")!=="1"){
+      btn.setAttribute("data-confirm","1");btn.classList.add("confirm");
+      btn.textContent="¿Seguro? Se pierde el historial actual. Pulsa otra vez";
+      setTimeout(function(){
+        if(btn.isConnected){btn.removeAttribute("data-confirm");btn.classList.remove("confirm");btn.textContent="Sustituir todo"}
+      },4000);
+      return;
+    }
+    doImport("replace");
+  });
+}
+function doImport(mode){
+  if(!pendingImport)return;
+  var current=loadHistory(),finalArr,added=0,updated=0,kept=0;
+  if(mode==="replace"){
+    finalArr=pendingImport.history.slice();
+    added=finalArr.length;
+  }else{
+    finalArr=current.slice();
+    var indexById={};
+    finalArr.forEach(function(s,i){indexById[s.id]=i});
+    pendingImport.history.slice().reverse().forEach(function(s){
+      if(!(s.id in indexById)){
+        finalArr.unshift(s);added++;
+        indexById={};finalArr.forEach(function(x,i){indexById[x.id]=i});
+      }else if((s.savedAt||"")>(finalArr[indexById[s.id]].savedAt||"")){
+        finalArr[indexById[s.id]]=s;updated++;
+      }else kept++;
+    });
+  }
+  if(!storeHistory(finalArr)){
+    toast("No se pudo importar: el almacenamiento de este navegador no está disponible o está lleno.");
+    return;
+  }
+  /* El contador de numeración nunca retrocede: se queda el mayor entre
+     el de este dispositivo, el de la copia y los números importados. */
+  var counters=loadCounters();
+  Object.keys(pendingImport.counters||{}).forEach(function(year){
+    var seq=parseInt(pendingImport.counters[year],10);
+    if(/^\d{4}$/.test(year)&&isFinite(seq)&&seq>(counters[year]||0))counters[year]=seq;
+  });
+  storeCounters(counters);
+  syncCountersFromHistory(finalArr);
+  var sigNote="";
+  if(pendingImport.signature&&(mode==="replace"||!lsGet(LS_SIG))){
+    if(lsSet(LS_SIG,pendingImport.signature)){
+      if(!currentHistoryId){sigData.sigSeller=pendingImport.signature;drawSigToCanvas("sigSeller",sigData.sigSeller)}
+      sigStatusUpdate();
+      sigNote=" Tu firma predeterminada también se ha importado.";
+    }
+  }else if(pendingImport.signature){
+    sigNote=" Se ha conservado tu firma actual de este dispositivo.";
+  }
+  var openRemoved=false;
+  if(currentHistoryId&&!finalArr.some(function(s){return s.id===currentHistoryId})){
+    currentHistoryId=null;openRemoved=true;
+  }
+  pendingImport=null;
+  renderHistory();
+  var renumbered="";
+  if(!currentHistoryId&&isBlankDoc()&&docNumTaken[$("docNum").value.trim()]){
+    issuedDocNum="";newDocNum();
+    renumbered=" El documento nuevo que tienes en pantalla pasa al número "+$("docNum").value+".";
+  }
+  render();
+  var resumen=mode==="replace"
+    ?"Historial sustituido por el de la copia: "+finalArr.length+" documento(s)."
+    :"Copia importada: "+added+" documento(s) añadidos"+(updated?", "+updated+" actualizados":"")+(kept?", "+kept+" ya estaban igual":"")+". Tu historial tiene ahora "+finalArr.length+" documento(s).";
+  if(openRemoved)resumen+=" El documento que tienes abierto ya no está en el historial; si lo guardas, se añadirá de nuevo.";
+  showImportBox("<p><strong>✓ "+esc(resumen)+"</strong>"+esc(sigNote+renumbered)+"</p>"+
+    '<div class="backup-actions"><button type="button" class="btn" id="importClose">Cerrar</button></div>');
+  $("importClose").addEventListener("click",hideImportBox);
+  toast("Copia de seguridad importada.");
+}
+$("btnExportBackup").addEventListener("click",exportBackup);
+$("btnImportBackup").addEventListener("click",function(){$("backupFile").click()});
+$("backupFile").addEventListener("change",function(e){
+  var file=e.target.files&&e.target.files[0];e.target.value="";
+  if(!file)return;
+  var reader=new FileReader();
+  reader.onload=function(){
+    try{
+      var data=JSON.parse(String(reader.result||""));
+      var rawHistory,signature="",counters={},exportedAt="";
+      if(Array.isArray(data)){
+        rawHistory=data;
+      }else if(data&&Array.isArray(data.history)){
+        if(data.app&&data.app!=="SR.LUGO SERVICES")throw new Error("otra-app");
+        rawHistory=data.history;
+        signature=validSig(data.signature);
+        counters=(data.counters&&typeof data.counters==="object"&&!Array.isArray(data.counters))?data.counters:{};
+        exportedAt=importStr(data.exportedAt);
+      }else throw new Error("formato");
+      var seen={},cleaned=[];
+      rawHistory.forEach(function(s){
+        var c=cleanImportedDoc(s);
+        if(c&&!seen[c.id]){seen[c.id]=true;cleaned.push(c)}
+      });
+      if(!cleaned.length&&!signature)throw new Error("vacia");
+      pendingImport={history:cleaned,signature:signature,counters:counters,exportedAt:exportedAt};
+      showImportPrompt();
+    }catch(err){
+      pendingImport=null;
+      showImportBox("<p><strong>✕ Ese archivo no se pudo importar.</strong> Tiene que ser una copia exportada desde SR.LUGO SERVICES (un archivo .json). Tu historial no ha cambiado.</p>"+
+        '<div class="backup-actions"><button type="button" class="btn" id="importClose">Cerrar</button></div>');
+      $("importClose").addEventListener("click",hideImportBox);
+    }
+  };
+  reader.onerror=function(){toast("No se pudo leer ese archivo. Prueba otra vez.")};
+  reader.readAsText(file);
+});
+
+/* ---- inicio ---- */
 (function init(){
   var d=new Date(),pad=function(n){return String(n).padStart(2,"0")};
   $("docDate").value=d.getFullYear()+"-"+pad(d.getMonth()+1)+"-"+pad(d.getDate());
