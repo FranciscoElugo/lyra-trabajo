@@ -183,6 +183,50 @@ table.p-items .r,table.p-items th.r{text-align:right;white-space:nowrap}
 .p-sign .line{border-top:1.5px solid #161a26;padding-top:.45em;font-size:.85em;color:#454b58}
 .p-sign .line b{color:#191b21;display:block;font-size:1.02em}
 .p-foot{margin-top:auto;padding-top:3.4em;text-align:center;font-size:.72em;letter-spacing:.22em;text-transform:uppercase;color:#a3a9b6}
+
+/* ---------- Estructura formal del justificante ----------
+   Secciones numeradas: 1 Partes · 2 Detalle e importe · 3 Cláusulas ·
+   4 Condiciones · 5 Conformidad y firmas. El texto de las cláusulas
+   y condiciones no cambia; solo cambia su presentación. */
+.p-brandwrap{display:flex;align-items:center;gap:.75em}
+.p-mark{width:2.6em;height:2.6em;border-radius:.55em;background:#161a26;color:#e8c877;display:grid;place-items:center;font-weight:900;font-size:.95em;letter-spacing:.02em;flex:none}
+.p-meta{border:1px solid #e3e6ee;border-radius:.6em;padding:.5em .75em;background:#fafbfc}
+.p-title-wrap{text-align:center;margin:1.35em 0 .9em}
+.p-title{margin:0;text-transform:uppercase;letter-spacing:.045em;font-size:1.42em}
+.p-title-rule{display:flex;align-items:center;gap:.55em;max-width:340px;margin:.65em auto 0}
+.p-title-rule::before,.p-title-rule::after{content:"";flex:1;border-top:1.5px solid #c39a3b}
+.p-title-rule span{width:.5em;height:.5em;background:#c39a3b;transform:rotate(45deg);flex:none}
+.p-intro{text-align:justify;margin:0}
+.p-sec{margin-top:1.2em}
+.p-sec-head{display:flex;align-items:center;gap:.65em;margin-bottom:.75em}
+.p-sec-num{width:1.7em;height:1.7em;border-radius:.4em;background:#161a26;color:#e8c877;display:grid;place-items:center;font-family:"IBM Plex Mono",monospace;font-size:.8em;font-weight:600;flex:none}
+.p-sec-head h3{margin:0;font-size:.83em;font-weight:800;letter-spacing:.16em;text-transform:uppercase;color:#161a26;white-space:nowrap}
+.p-sec-head::after{content:"";flex:1;border-top:1px solid #d8dce6}
+.p-parties{margin-bottom:0}
+.p-party{border-top:3px solid #161a26}
+.p-party:last-child{border-top-color:#c39a3b}
+.p-party .p-side{font-size:.64em;letter-spacing:.18em;text-transform:uppercase;color:#8a90a0;margin-bottom:.35em}
+table.p-items{margin-bottom:0}
+table.p-items th{background:#161a26;color:#fff;border-bottom:none;padding:.6em .55em}
+table.p-items td{padding:.65em .55em}
+.p-totals{margin-top:.9em;border:1px solid #e3e6ee;border-radius:.65em;padding:.55em .85em;background:#fafbfc;width:min(66%,320px)}
+.p-words{background:#faf6ea;border:1px solid #eadfbe;border-radius:.6em;padding:.55em .85em}
+.p-words:empty{display:none}
+.p-paysum{display:grid;grid-template-columns:repeat(3,1fr);gap:.6em;margin-top:.8em}
+.p-paysum .cell{border:1px solid #e3e6ee;border-radius:.6em;padding:.55em .75em;background:#fafbfc;min-width:0}
+.p-paysum .lab{font-size:.64em;letter-spacing:.16em;text-transform:uppercase;color:#8a90a0;font-weight:700;margin-bottom:.2em}
+.p-paysum .val{font-weight:800;font-size:.95em;color:#161a26;overflow-wrap:break-word}
+.p-conds{margin-top:0;border-top:none;padding-top:0}
+.p-clause-list{list-style:none;margin:0;padding:0;display:grid;gap:.45em}
+.p-clause{display:flex;gap:.7em;align-items:flex-start;border:1px solid #e8eaf0;border-radius:.6em;padding:.55em .7em;color:#454b58;font-size:.88em;line-height:1.45}
+.p-conds.clausulas .p-clause{background:#fcfbf7;border-color:#ece2c8}
+.p-clause-num{flex:none;min-width:2.15em;height:1.75em;padding:0 .35em;display:grid;place-items:center;border-radius:999px;background:#161a26;color:#e8c877;font-family:"IBM Plex Mono",monospace;font-size:.8em;font-weight:600;margin-top:.05em}
+.p-conds.condiciones .p-clause-num{background:#eef0f4;color:#161a26;border:1px solid #d8dce6}
+.p-clause b{color:#161a26}
+.p-closing{margin:0 0 .15em;color:#454b58;font-style:italic}
+.p-signs{margin-top:.35em;padding-top:0}
+.p-sec.firmas{margin-bottom:1.5em}
+.p-foot{border-top:1px solid #e3e6ee;padding-top:.85em}
 .print-hint{max-width:1440px;margin:0 auto;padding:10px 18px 0;text-align:right;font-size:12.5px;color:var(--muted);line-height:1.45}
 @media (max-width:980px){.print-hint{padding:10px 14px 0;text-align:left;font-size:12px}}
 
@@ -238,32 +282,46 @@ table.p-items .r,table.p-items th.r{text-align:right;white-space:nowrap}
      para que la impresora no lo reproduzca borroso como hacía con los
      grises claros y el dorado. */
   .paper *{color:#000!important;background:transparent!important;border-color:#000!important;box-shadow:none!important}
-  .p-party,table.p-items td,.p-conds{border-color:#555!important}
-  .p-brand small,.p-party h4,table.p-items th,.p-conds h4{color:#000!important}
-  .p-head{padding-bottom:.85em;break-inside:avoid;page-break-inside:avoid}
+  .p-party,table.p-items td,.p-clause,.p-paysum .cell,.p-totals,.p-words,.p-meta{border-color:#555!important}
+  .p-brand small,.p-party h4,.p-party .p-side{color:#000!important}
+  /* Cabecera de tabla, números de sección y de cláusula en negro sólido
+     con texto blanco, para que la estructura se lea también en papel. */
+  table.p-items th,.p-sec-num,.p-clause-num,.p-mark{background:#000!important;color:#fff!important}
+  .p-conds.condiciones .p-clause-num{background:#fff!important;color:#000!important;border:1px solid #000!important}
+  .p-title-rule::before,.p-title-rule::after{border-color:#000!important}
+  .p-title-rule span{background:#000!important}
+  .p-head{padding-bottom:.8em;break-inside:avoid;page-break-inside:avoid}
   .p-meta{font-size:.88em;font-weight:500;line-height:1.55}
-  .p-title{margin:.95em 0 .1em;line-height:1.2}
-  .p-intro{font-size:1.02em;margin-bottom:.95em}
-  .p-parties{margin-bottom:1em;break-inside:avoid;page-break-inside:avoid}
-  .p-party{padding:.7em .9em}
+  .p-title-wrap{margin:1em 0 .7em;break-inside:avoid;page-break-inside:avoid}
+  .p-title{margin:0;line-height:1.2}
+  .p-intro{font-size:1.02em;margin:0}
+  .p-sec{margin-top:.95em}
+  .p-sec-head{margin-bottom:.6em;break-inside:avoid;page-break-inside:avoid;break-after:avoid;page-break-after:avoid}
+  .p-sec-head::after{border-color:#000!important}
+  .p-parties{margin-bottom:0;break-inside:avoid;page-break-inside:avoid}
+  .p-party{padding:.65em .9em}
   .p-party div{font-size:.96em}
   .p-party .empty{color:#000!important}
-  table.p-items{margin-bottom:.85em}
-  table.p-items th{font-size:.76em}
-  table.p-items td{padding:.5em .4em}
+  table.p-items{margin-bottom:0}
+  table.p-items th{font-size:.76em;padding:.5em}
+  table.p-items td{padding:.5em}
   table.p-items tr{break-inside:avoid;page-break-inside:avoid}
   .p-item-detail{font-size:.94em}
-  .p-totals{break-inside:avoid;page-break-inside:avoid}
-  .p-totals .row{padding:.18em 0}
-  .p-totals .row.grand{margin-top:.25em;padding-top:.4em}
-  .p-words{font-size:.96em;margin-top:.65em}
+  .p-totals{margin-top:.7em;break-inside:avoid;page-break-inside:avoid}
+  .p-totals .row{padding:.16em 0}
+  .p-totals .row.grand{margin-top:.22em;padding-top:.38em}
+  .p-words{font-size:.96em;margin-top:.6em}
   .p-words:empty{display:none}
-  .p-conds{margin-top:1em;padding-top:.8em}
-  .p-conds ol{font-size:.94em;line-height:1.46;font-weight:500}
-  .p-conds li{margin:.2em 0;break-inside:avoid;page-break-inside:avoid}
-  .p-signs{margin-top:.9em;padding-top:.4em;break-inside:avoid;page-break-inside:avoid;break-after:avoid;page-break-after:avoid}
+  .p-paysum{margin-top:.65em;break-inside:avoid;page-break-inside:avoid}
+  .p-paysum .cell{padding:.45em .65em}
+  .p-paysum .lab{color:#000!important}
+  .p-clause-list{gap:.38em}
+  .p-clause{font-size:.93em;line-height:1.44;font-weight:500;padding:.45em .6em;break-inside:avoid;page-break-inside:avoid}
+  .p-closing{font-size:.98em}
+  .p-signs{margin-top:.3em;padding-top:0;break-inside:avoid;page-break-inside:avoid;break-after:avoid;page-break-after:avoid}
   .p-sign .line{font-size:.9em}
-  .p-foot{font-size:.76em;font-weight:700;padding-top:1.2em;break-inside:avoid;page-break-inside:avoid;break-before:avoid;page-break-before:avoid}
+  .p-sec.firmas{margin-bottom:1.1em;break-inside:avoid;page-break-inside:avoid}
+  .p-foot{font-size:.76em;font-weight:700;padding-top:.7em;border-color:#555!important;break-inside:avoid;page-break-inside:avoid;break-before:avoid;page-break-before:avoid}
   /* La marca de agua sigue muy difuminada, también en blanco y negro. */
   .p-watermark{opacity:.055;color:#000!important}
   .p-watermark span{color:#000!important}
@@ -441,29 +499,62 @@ table.p-items .r,table.p-items th.r{text-align:right;white-space:nowrap}
       <article class="paper" id="paper" aria-label="Vista previa del documento">
         <div class="p-watermark" aria-hidden="true"><span class="wm-line">SR.LUGO SERVICES</span><span class="wm-line">SR.LUGO SERVICES</span><span class="wm-line">SR.LUGO SERVICES</span><span class="wm-line">SR.LUGO SERVICES</span><span class="wm-line">SR.LUGO SERVICES</span></div>
         <div class="p-head">
-          <div class="p-brand">SR.LUGO SERVICES<small>Compra · Venta · Servicios</small></div>
+          <div class="p-brandwrap">
+            <div class="p-mark" aria-hidden="true">SL</div>
+            <div class="p-brand">SR.LUGO SERVICES<small>Compra · Venta · Servicios</small></div>
+          </div>
           <div class="p-meta">
             <div>N.º <b id="pNum">—</b></div>
             <div id="pDatePlace">—</div>
           </div>
         </div>
-        <h1 class="p-title" id="pTitle">Justificante de venta</h1>
+        <div class="p-title-wrap">
+          <h1 class="p-title" id="pTitle">Justificante de venta</h1>
+          <div class="p-title-rule" aria-hidden="true"><span></span></div>
+        </div>
         <p class="p-intro" id="pIntro"></p>
-        <div class="p-parties">
-          <div class="p-party"><h4 id="pSellerHead">Vendedor</h4><div id="pSeller"></div></div>
-          <div class="p-party"><h4 id="pBuyerHead">Comprador</h4><div id="pBuyer"></div></div>
-        </div>
-        <table class="p-items">
-          <thead><tr><th id="pColItem">Artículo</th><th class="r">Cant.</th><th class="r">Precio</th><th class="r">Importe</th></tr></thead>
-          <tbody id="pItems"></tbody>
-        </table>
-        <div class="p-totals" id="pTotals"></div>
-        <p class="p-words" id="pWords"></p>
-        <div class="p-conds"><h4>Condiciones</h4><ol id="pConds"></ol></div>
-        <div class="p-signs only-seller" id="pSigns">
-          <div class="p-sign"><div class="sigimg" id="pSigSeller"></div><div class="line"><b id="pSignSellerName">—</b><span id="pSignSellerRole">Vendedor</span></div></div>
-          <div class="p-sign" id="pSignBuyerWrap" style="display:none"><div class="sigimg" id="pSigBuyer"></div><div class="line"><b id="pSignBuyerName">—</b><span id="pSignBuyerRole">Comprador</span></div></div>
-        </div>
+
+        <section class="p-sec">
+          <div class="p-sec-head"><span class="p-sec-num">1</span><h3>Partes que intervienen</h3></div>
+          <div class="p-parties">
+            <div class="p-party"><div class="p-side">De una parte</div><h4 id="pSellerHead">Vendedor</h4><div id="pSeller"></div></div>
+            <div class="p-party"><div class="p-side">De otra parte</div><h4 id="pBuyerHead">Comprador</h4><div id="pBuyer"></div></div>
+          </div>
+        </section>
+
+        <section class="p-sec">
+          <div class="p-sec-head"><span class="p-sec-num">2</span><h3 id="pDetailHead">Artículos</h3></div>
+          <table class="p-items">
+            <thead><tr><th id="pColItem">Artículo</th><th class="r">Cant.</th><th class="r">Precio</th><th class="r">Importe</th></tr></thead>
+            <tbody id="pItems"></tbody>
+          </table>
+          <div class="p-totals" id="pTotals"></div>
+          <p class="p-words" id="pWords"></p>
+          <div class="p-paysum">
+            <div class="cell"><div class="lab">Forma de pago</div><div class="val" id="pPayMethod">—</div></div>
+            <div class="cell"><div class="lab">Estado del pago</div><div class="val" id="pPayStatus">—</div></div>
+            <div class="cell"><div class="lab">Garantía</div><div class="val" id="pWarranty">—</div></div>
+          </div>
+        </section>
+
+        <section class="p-sec">
+          <div class="p-sec-head"><span class="p-sec-num">3</span><h3>Cláusulas</h3></div>
+          <div class="p-conds clausulas"><ol class="p-clause-list" id="pClausulas"></ol></div>
+        </section>
+
+        <section class="p-sec">
+          <div class="p-sec-head"><span class="p-sec-num">4</span><h3>Condiciones</h3></div>
+          <div class="p-conds condiciones"><ol class="p-clause-list" id="pCondiciones"></ol></div>
+        </section>
+
+        <section class="p-sec firmas">
+          <div class="p-sec-head"><span class="p-sec-num">5</span><h3>Conformidad y firmas</h3></div>
+          <p class="p-closing" id="pClosing"></p>
+          <div class="p-signs only-seller" id="pSigns">
+            <div class="p-sign"><div class="sigimg" id="pSigSeller"></div><div class="line"><b id="pSignSellerName">—</b><span id="pSignSellerRole">Vendedor</span></div></div>
+            <div class="p-sign" id="pSignBuyerWrap" style="display:none"><div class="sigimg" id="pSigBuyer"></div><div class="line"><b id="pSignBuyerName">—</b><span id="pSignBuyerRole">Comprador</span></div></div>
+          </div>
+        </section>
         <div class="p-foot">SR.LUGO SERVICES · Gracias por su confianza</div>
       </article>
     </div>
@@ -771,6 +862,11 @@ function render(){
   $("pIntro").textContent=doc.intro;
   $("pSellerHead").textContent=doc.seller;$("pBuyerHead").textContent=doc.buyer;
   $("pColItem").textContent=doc.col;
+  $("pDetailHead").textContent=doc.items;
+  $("pPayMethod").textContent=pay;
+  $("pPayStatus").textContent=type==="presupuesto"?"A convenir":({pagado:"Pagado completo",senal:"Señal / a cuenta",pendiente:"Pendiente"})[status];
+  $("pWarranty").textContent=warr;
+  $("pClosing").textContent=(place&&date)?"En "+place+", a "+date+".":(date?"A "+date+".":"");
   $("pSeller").innerHTML=partyHTML($("sellerName").value.trim(),$("sellerId").value.trim(),$("sellerPhone").value.trim(),$("sellerAddr").value.trim(),"Sin rellenar");
   $("pBuyer").innerHTML=partyHTML($("buyerName").value.trim(),$("buyerId").value.trim(),$("buyerPhone").value.trim(),$("buyerAddr").value.trim(),"Sin rellenar");
 
@@ -852,7 +948,14 @@ function render(){
     ["Devoluciones","No se admiten devoluciones por cambio de opinión; solo cuando lo prevea la ley o lo entregado no coincida de forma relevante con lo descrito."]
   );
   if(notes)conds.push(["Observaciones",notes.replace(/\.*$/,".")]);
-  $("pConds").innerHTML=conds.map(function(c){return"<li><b>"+esc(c[0])+".</b> "+esc(c[1])+"</li>"}).join("");
+  /* Las cuatro primeras son las cláusulas (Objeto, Titularidad, Estado y
+     Precio) y van en su bloque; el resto son las condiciones. La numeración
+     es continua en todo el documento: 1.ª, 2.ª, 3.ª… */
+  function clauseHTML(c,i){
+    return '<li class="p-clause"><span class="p-clause-num">'+(i+1)+'.ª</span><div><b>'+esc(c[0])+'.</b> '+esc(c[1])+"</div></li>";
+  }
+  $("pClausulas").innerHTML=conds.slice(0,4).map(clauseHTML).join("");
+  $("pCondiciones").innerHTML=conds.slice(4).map(function(c,i){return clauseHTML(c,i+4)}).join("");
 
   $("pSigSeller").innerHTML=sigData.sigSeller?'<img alt="Firma" src="'+sigData.sigSeller+'">':"";
   $("pSigBuyer").innerHTML=sigData.sigBuyer?'<img alt="Firma" src="'+sigData.sigBuyer+'">':"";
