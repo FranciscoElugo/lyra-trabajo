@@ -245,7 +245,8 @@ table.p-items{margin-bottom:0}
 table.p-items th{background:transparent;color:#555;font-size:.68em;letter-spacing:.12em;text-transform:uppercase;border-bottom:1.5px solid #111;padding:.45em .4em}
 table.p-items td{padding:.55em .4em;border-bottom:1px solid #e2e2e2;color:#222}
 .p-item-name{font-weight:700;color:#111}
-.p-item-detail{color:#555;font-size:.86em;margin-top:.15em}
+.p-item-detail{color:#555;font-size:.86em;margin-top:.15em;line-height:1.42;overflow-wrap:anywhere}
+.p-item-detail.ids{font-family:"IBM Plex Mono",monospace;font-size:.8em}
 .p-totals{float:right;width:min(44%,280px);margin:.65em 0 0;border:none;background:transparent;border-radius:0;padding:0;font-size:.94em}
 .p-totals .row{padding:.16em .1em;color:#333}
 .p-totals .row.grand{border-top:2px solid #111;background:#f0f0f0;margin-top:.35em;padding:.45em .55em;font-weight:800;font-size:1.28em;color:#111}
@@ -702,7 +703,7 @@ table.p-items td{padding:.55em .4em;border-bottom:1px solid #e2e2e2;color:#222}
       <!-- 03 Artículos -->
       <section class="card">
         <h2><span class="num">03</span> <span id="itemsHead">Artículos</span></h2>
-        <p class="hint">Añade una línea por cada cosa. En «Marca» empieza a escribir y elige de la lista (hay de todo: móviles, informática, proyectores, consolas, electrodomésticos, calzado…), o escribe la tuya si no está. En «Identificación» pon el IMEI o n.º de serie: se comprueba al momento si es válido.</p>
+        <p class="hint">Añade una línea por cada cosa, como en Sr. Lugo Phone. En «Marca» se despliega una lista larga para elegir (o escribe la tuya), y en «Modelo» sale la lista de modelos de esa marca: por ejemplo, Marca «iPhone» → Modelo «17 Pro Max». RAM y almacenamiento también tienen sugerencias, y el IMEI 1 y el IMEI 2 se comprueban al momento (15 dígitos).</p>
         <div id="items"></div>
         <button type="button" class="additem" id="addItem">+ Añadir otra línea</button>
         <div class="grid" style="margin-top:16px">
@@ -865,6 +866,8 @@ table.p-items td{padding:.55em .4em;border-bottom:1px solid #e2e2e2;color:#222}
 </div>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 <datalist id="brandList"></datalist>
+<datalist id="ramList"><option value="2 GB"></option><option value="3 GB"></option><option value="4 GB"></option><option value="6 GB"></option><option value="8 GB"></option><option value="12 GB"></option><option value="16 GB"></option><option value="24 GB"></option><option value="32 GB"></option><option value="64 GB"></option></datalist>
+<datalist id="storageList"><option value="16 GB"></option><option value="32 GB"></option><option value="64 GB"></option><option value="128 GB"></option><option value="256 GB"></option><option value="512 GB"></option><option value="1 TB"></option><option value="2 TB"></option><option value="4 TB"></option></datalist>
 
 <script>
 (function(){
@@ -928,11 +931,11 @@ var DOCS={
 };
 
 /* ---- marcas (autocompletado; se puede escribir una libre) ---- */
-var BRANDS=("Apple|Samsung|Xiaomi|Redmi|POCO|Motorola|OPPO|realme|vivo|OnePlus|Google|Honor|Huawei|Sony|Nokia|LG|Nothing|ZTE|TCL|Alcatel|Tecno|Infinix|iQOO|Nubia|Meizu|Sharp|Wiko|HMD|Fairphone|Blackview|Doogee|Ulefone|Cubot|SPC|Denver|Prixton|"+
-"Lenovo|HP|Dell|ASUS|Acer|MSI|Microsoft|Razer|Gigabyte|Chuwi|Teclast|Dynabook|Fujitsu|Medion|Corsair|Logitech|Kingston|SanDisk|Western Digital|Seagate|Crucial|Intel|AMD|NVIDIA|Canon|Epson|Brother|TP-Link|Netgear|D-Link|Ubiquiti|Synology|QNAP|Wacom|BenQ|ViewSonic|AOC|Philips|"+
+var BRANDS=("iPhone|iPad|Apple|Samsung|Xiaomi|Redmi|POCO|Motorola|OPPO|realme|vivo|OnePlus|Google|Honor|Huawei|Sony|Nokia|LG|Nothing|ZTE|TCL|Alcatel|Tecno|Infinix|iQOO|Nubia|Meizu|Sharp|Wiko|HMD|Fairphone|Blackview|Doogee|Ulefone|Cubot|SPC|Denver|Prixton|"+
+"Lenovo|HP|Dell|ASUS|Acer|MSI|Microsoft|Razer|Gigabyte|Lian Li|Chuwi|Teclast|Dynabook|Fujitsu|Medion|Corsair|Logitech|Kingston|SanDisk|Western Digital|Seagate|Crucial|Intel|AMD|NVIDIA|Canon|Epson|Brother|TP-Link|Netgear|D-Link|Ubiquiti|Synology|QNAP|Wacom|BenQ|ViewSonic|AOC|Philips|"+
 "Panasonic|Hisense|Toshiba|Grundig|Thomson|JVC|Hitachi|XGIMI|Magcubic|Optoma|Anker|Nebula|Wanbo|BlitzWolf|Aurzen|Dangbei|Formovie|JBL|Bose|Marshall|Sonos|Sennheiser|Bang & Olufsen|Harman Kardon|Beats|Jabra|Poly|Skullcandy|Edifier|Yamaha|Denon|Marantz|Onkyo|Pioneer|Technics|Audio-Technica|Shure|Rode|GoPro|DJI|Insta360|Nikon|Fujifilm|OM System|Leica|Ricoh|Kodak|"+
 "Nintendo|PlayStation|Xbox|Valve|Sega|Atari|8BitDo|Anbernic|Retroid|AYN|Ayaneo|GPD|OneXPlayer|"+
-"Bosch|Siemens|Balay|Whirlpool|Indesit|Teka|Cecotec|Rowenta|Dyson|Miele|AEG|Electrolux|Zanussi|Beko|Haier|Candy|Hoover|Hotpoint|Smeg|Liebherr|Neff|Gaggenau|Fagor|Edesa|Saivod|Corberó|Infiniton|Taurus|Orbegozo|Ufesa|Jata|Solac|Moulinex|Tefal|Braun|De'Longhi|Nespresso|Kärcher|iRobot|Roborock|Dreame|Ecovacs|"+
+"Bosch|Siemens|Balay|Whirlpool|Indesit|Teka|Cecotec|Rowenta|Dyson|Miele|AEG|Electrolux|Zanussi|Beko|Haier|Candy|Hoover|Hotpoint|Smeg|Liebherr|Neff|Gaggenau|Fagor|Edesa|Saivod|Corberó|Infiniton|Taurus|Orbegozo|Ufesa|Jata|Solac|Moulinex|Tefal|Braun|De'Longhi|Nespresso|KitchenAid|Kärcher|iRobot|Roborock|Dreame|Ecovacs|"+
 "Nike|Adidas|Pikolinos|Coolway|New Balance|Puma|Skechers|Zara|Reebok|Converse|Vans|Levi's|Tommy Hilfiger|Calvin Klein|Ralph Lauren|Lacoste|Hugo Boss|Armani|Gucci|Prada|Louis Vuitton|Bershka|Pull&Bear|Stradivarius|Massimo Dutti|H&M|Uniqlo|Mango|Desigual|Camper|Panama Jack|Munich|Joma|Kelme|Asics|Mizuno|Salomon|The North Face|Columbia|Timberland|Dr. Martens|Birkenstock|Crocs|Havaianas|Geox|Clarks|Ecco|"+
 "Garmin|Fitbit|Amazfit|Polar|Suunto|Casio|Seiko|Citizen|Tissot|Swatch|Fossil|Michael Kors|"+
 "IKEA|Decathlon|Quechua|Domyos|BH|Orbea|Specialized|Trek|Giant|Cannondale|Scott|Cube|Segway-Ninebot|NIU|Kymco|Honda|Suzuki|Kawasaki|Piaggio|Vespa|BMW|Mercedes-Benz|Audi|Volkswagen|Seat|Cupra|Renault|Peugeot|Citroën|Ford|Toyota|Hyundai|Kia|Dacia|Opel|Fiat|Nissan|Mazda|Volvo|Tesla|MG|BYD|"+
@@ -942,6 +945,73 @@ var BRANDS=("Apple|Samsung|Xiaomi|Redmi|POCO|Motorola|OPPO|realme|vivo|OnePlus|G
   BRANDS.forEach(function(b){if(seen[b])return;seen[b]=1;html+='<option value="'+esc(b)+'"></option>'});
   $("brandList").innerHTML=html;
 })();
+
+/* ---- modelos por marca (autocompletado; se puede escribir uno libre) ----
+   Al elegir la marca, el campo «Modelo» despliega la lista larga de
+   modelos de esa marca, igual que «Marca» despliega la suya. Ejemplo:
+   Marca «iPhone» → Modelo «17 Pro Max». Gamas actuales y recientes de
+   las marcas que más vende, más consolas, proyectores y otros artículos
+   habituales. Si la marca no está en el catálogo, el modelo se escribe
+   a mano sin problema. */
+var MODELS={
+  iphone:"17 Pro Max|17 Pro|17|Air|16 Pro Max|16 Pro|16 Plus|16|16e|15 Pro Max|15 Pro|15 Plus|15|14 Pro Max|14 Pro|14 Plus|14|13 Pro Max|13 Pro|13|13 mini|12 Pro Max|12 Pro|12|12 mini|11 Pro Max|11 Pro|11|XS Max|XS|XR|X|SE (3.ª generación)|SE (2.ª generación)|8 Plus|8",
+  ipad:"Pro 13 (M4)|Pro 11 (M4)|Air 13 (M3)|Air 11 (M3)|11.ª generación (A16)|mini (A17 Pro)|Pro 12,9 (M2)|Pro 11 (M2)|Air (M2)|Air (M1)|10.ª generación|9.ª generación|mini 6",
+  apple:"iPhone 17 Pro Max|iPhone 17 Pro|iPhone 17|iPhone Air|iPhone 16 Pro Max|iPhone 16 Pro|iPhone 16|iPhone 16e|iPhone 15 Pro Max|iPhone 15 Pro|iPhone 15|iPhone 14 Pro|iPhone 14|iPhone 13|iPad Pro 13 (M4)|iPad Pro 11 (M4)|iPad Air 13 (M3)|iPad Air 11 (M3)|iPad (11.ª generación)|iPad mini (A17 Pro)|MacBook Air 13 (M4)|MacBook Air 15 (M4)|MacBook Pro 14 (M4)|MacBook Pro 16 (M4)|Apple Watch Series 11|Apple Watch Ultra 3|Apple Watch SE|AirPods Pro 3|AirPods 4|AirPods Max",
+  samsung:"Galaxy S25 Ultra|Galaxy S25+|Galaxy S25|Galaxy S25 Edge|Galaxy S24 Ultra|Galaxy S24+|Galaxy S24|Galaxy S24 FE|Galaxy S23 Ultra|Galaxy S23|Galaxy Z Fold7|Galaxy Z Flip7|Galaxy Z Flip7 FE|Galaxy Z Fold6|Galaxy Z Flip6|Galaxy Z Fold5|Galaxy Z Flip5|Galaxy A56 5G|Galaxy A36 5G|Galaxy A26 5G|Galaxy A16 5G|Galaxy A06|Galaxy A55 5G|Galaxy A35 5G|Galaxy A25 5G|Galaxy A15|Galaxy M55 5G|Galaxy M35 5G|Galaxy Tab S11 Ultra|Galaxy Tab S11|Galaxy Tab S10 Ultra|Galaxy Tab S10+|Galaxy Tab S10 FE+|Galaxy Tab S10 FE|Galaxy Tab A11+|Galaxy Tab A11|Galaxy Tab A9+|Galaxy Tab A9|Galaxy Watch8|Galaxy Watch Ultra|Galaxy Buds3 Pro|Galaxy Buds3",
+  xiaomi:"15 Ultra|15 Pro|15|15T Pro|15T|14 Ultra|14 Pro|14|14T Pro|14T|13 Pro|13|13T Pro|13T|Mix Flip|Mix Fold 4|Pad 7 Pro|Pad 7|Pad 6S Pro|Pad 6|Smart Projector L1 Pro|TV A Pro 55|Watch S4|Buds 5 Pro",
+  redmi:"Note 17 5G|Note 14 Pro+ 5G|Note 14 Pro 5G|Note 14 Pro|Note 14 5G|Note 14|Note 13 Pro+ 5G|Note 13 Pro|Note 13|17C 5G|15C|14C|13C|12C|A7 Pro|A5|A3|Pad Pro|Pad SE|Watch 5|Buds 6 Pro",
+  poco:"F7 Ultra|F7 Pro|F7|X7 Pro|X7|M7 Pro 5G|M7|C75|F6 Pro|F6|X6 Pro|X6|M6 Pro|C65",
+  motorola:"Moto G67 5G|Moto G37 5G|Moto G86 5G|Moto G85 5G|Moto G75 5G|Moto G56 5G|Moto G55 5G|Moto G35 5G|Moto G15|Moto G14|Moto G84|Moto G54|Edge 60 Pro|Edge 60|Edge 60 Fusion|Edge 50 Pro|Edge 50 Fusion|Edge 50 Neo|Razr 60 Ultra|Razr 60|Razr 50 Ultra|Razr 50|Moto Tab G85|Moto Buds+",
+  oppo:"Find X8 Ultra|Find X8 Pro|Find X8|Find N5|Reno14 Pro 5G|Reno14 5G|Reno13 Pro 5G|Reno13 5G|Reno13 F|A6x 5G|A5 Pro 5G|A5 5G|A3 Pro|A3x|A40|Pad 4 Pro|Pad 3|Enco Air4 Pro",
+  realme:"GT 7 Pro|GT 7|GT 6|14 Pro+ 5G|14 Pro 5G|14 5G|13 Pro+ 5G|13 Pro 5G|C75|C63|Note 60",
+  vivo:"X200 Pro|X200|X100 Pro|V50 5G|V40 5G|Y39 5G|Y29|Y19s",
+  oneplus:"13|13R|12|Nord 5|Nord CE5|Nord 4|Open|Pad 3|Pad 2|Watch 3|Buds Pro 3",
+  google:"Pixel 10 Pro XL|Pixel 10 Pro|Pixel 10|Pixel 10 Pro Fold|Pixel 9 Pro XL|Pixel 9 Pro|Pixel 9|Pixel 9a|Pixel 8 Pro|Pixel 8|Pixel 8a|Pixel Tablet|Pixel Watch 4|Pixel Buds Pro 2",
+  honor:"Magic7 Pro|Magic7|Magic V5|Magic V3|400 Pro|400|200 Pro|200|90|Pad 10|MagicPad 3",
+  huawei:"Pura 80 Ultra|Pura 80 Pro|Pura 80|Mate X6|Nova 13 Pro|Nova 13|MatePad Pro 13,2|MatePad 11,5|Watch GT 5 Pro|FreeBuds Pro 4",
+  sony:"Xperia 1 VII|Xperia 10 VII|Xperia 1 VI|Xperia 10 VI|Xperia 5 V|PlayStation 5 Pro|PlayStation 5 Slim|PlayStation 5|PlayStation Portal|WH-1000XM6|WH-1000XM5|WF-1000XM5",
+  nothing:"Phone (3)|Phone (3a) Pro|Phone (3a)|Phone (2a) Plus|Phone (2a)|Phone (2)|CMF Phone 2 Pro|CMF Phone 1|Ear (3)",
+  lenovo:"Idea Tab Pro|Idea Tab|Tab P12|Tab P11 Gen 2|Tab M11|Tab M10 Plus Gen 3|Tab M9|Yoga Tab Plus|Legion Tab Gen 3|Legion Go|Legion Go S|ThinkPad X1 Carbon|ThinkPad T14|IdeaPad Slim 5|Legion Pro 5|LOQ 15",
+  lg:"OLED evo C5 55|OLED evo G5 65|QNED 55|gram 16|UltraGear 27",
+  nokia:"G42 5G|G22|C32|XR21|105",
+  tcl:"60 SE|50 5G|40 SE|Tab 11|TV C7K 55|TV P7K 55",
+  zte:"nubia Z70 Ultra|Blade V70|Blade A75",
+  asus:"ROG Ally X|ROG Ally|Zenbook 14 OLED|Vivobook 15|TUF Gaming A15|ROG Strix G16",
+  hp:"Pavilion 15|Envy x360|Victus 15|Omen 16|EliteBook 840",
+  dell:"XPS 13|XPS 15|Inspiron 15|Latitude 5440|Alienware m16",
+  acer:"Swift Go 14|Aspire 5|Nitro V 15|Predator Helios Neo 16",
+  msi:"Katana 15|Thin 15|Claw 8 AI+|Claw A1M",
+  microsoft:"Surface Pro 11|Surface Laptop 7|Surface Go 4",
+  playstation:"5 Pro|5 Slim (lector)|5 Slim (digital)|5|Portal|VR2|DualSense Edge|DualSense",
+  nintendo:"Switch 2|Switch OLED|Switch|Switch Lite|3DS XL",
+  xbox:"Series X|Series S 1 TB|Series S|One X|One S|Mando Elite Series 2",
+  xgimi:"Vibe One|Halo+|Halo+ GTV|Horizon Pro|Horizon Ultra|Elfin|MoGo 3 Pro|MoGo 2 Pro|Aura 2",
+  magcubic:"HY350MAX|HY350|HY300 Pro|HY300|HY320|HY450",
+  kitchenaid:"Artisan 4,7 L|Artisan 4,8 L|Classic 4,3 L|Heavy Duty 6,9 L|Mini 3,3 L|Robot de cocina Artisan",
+  "lian li":"LANCOOL 205M Mesh|LANCOOL 207|O11 Dynamic EVO|O11 Vision|A3-mATX|DAN Cases A4-H2O",
+  coolway:"Goal"
+};
+var BRAND_ALIASES={"apple iphone":"iphone","iphone apple":"iphone","samsung galaxy":"samsung","galaxy":"samsung","motorola moto":"motorola","moto":"motorola","xiaomi redmi":"redmi","google pixel":"google","pixel":"google","sony playstation":"playstation","ps5":"playstation","ps4":"playstation"};
+function normBrand(v){
+  return String(v||"").trim().toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/\s+/g," ");
+}
+function modelsForBrand(brand){
+  var key=normBrand(brand);
+  if(BRAND_ALIASES[key])key=BRAND_ALIASES[key];
+  if(!MODELS[key]){
+    var first=key.split(" ")[0];
+    if(MODELS[first])key=first;
+  }
+  return MODELS[key]?MODELS[key].split("|"):[];
+}
+function updateModelList(itemEl){
+  if(!itemEl)return;
+  var brand=itemEl.querySelector(".f-brand"),list=itemEl.querySelector("datalist.model-list");
+  if(!brand||!list)return;
+  list.innerHTML=modelsForBrand(brand.value).map(function(m){
+    return '<option value="'+esc(m)+'"></option>';
+  }).join("");
+}
 
 /* ---- validación IMEI / n.º de serie (avisa, nunca bloquea) ---- */
 function luhnOk(d){
@@ -971,34 +1041,62 @@ function serialCheck(v){
   return{state:"valid",msg:"✓ Formato de n.º de serie correcto."};
 }
 function isIMEI(v){return /^\d{15}$/.test(String(v||"").replace(/[\s\-\/]/g,""))}
+/* IMEI 1 e IMEI 2: misma validación en vivo de 15 dígitos con dígito de
+   control. Avisan, nunca bloquean: el segundo IMEI es opcional. */
+function imeiCheck(v){
+  v=String(v||"").trim();
+  if(!v)return{state:"",msg:""};
+  var compact=v.replace(/[\s\-\/]/g,"");
+  if(!/^\d+$/.test(compact))
+    return{state:"invalid",msg:"✕ Un IMEI solo lleva dígitos; revisa lo escrito."};
+  if(compact.length===15)
+    return luhnOk(compact)
+      ?{state:"valid",msg:"✓ IMEI válido: el dígito de control cuadra."}
+      :{state:"invalid",msg:"✕ IMEI no válido: revisa los dígitos, el de control no cuadra."};
+  return{state:"warn",msg:"⚠ Tiene "+compact.length+" dígitos y un IMEI tiene 15."};
+}
 function validateSerials(){
   document.querySelectorAll(".item").forEach(function(it){
-    var input=it.querySelector(".f-serial"),fb=it.querySelector(".feedback");
-    if(!input||!fb)return;
-    var r=serialCheck(input.value);
-    fb.textContent=r.msg;
-    fb.className="feedback"+(r.state?" "+r.state:"");
-    input.classList.toggle("is-valid",r.state==="valid");
-    input.classList.toggle("is-invalid",r.state==="invalid");
-    input.classList.toggle("is-warn",r.state==="warn");
-    input.setAttribute("aria-invalid",r.state==="invalid"?"true":"false");
+    [[".f-imei1",imeiCheck],[".f-imei2",imeiCheck],[".f-serial",serialCheck]].forEach(function(pair){
+      var input=it.querySelector(pair[0]);
+      if(!input)return;
+      var fb=input.parentElement.querySelector(".feedback");
+      if(!fb)return;
+      var r=pair[1](input.value);
+      fb.textContent=r.msg;
+      fb.className="feedback"+(r.state?" "+r.state:"");
+      input.classList.toggle("is-valid",r.state==="valid");
+      input.classList.toggle("is-invalid",r.state==="invalid");
+      input.classList.toggle("is-warn",r.state==="warn");
+      input.setAttribute("aria-invalid",r.state==="invalid"?"true":"false");
+    });
   });
 }
 
-/* ---- líneas de artículo ---- */
-var itemSeq=0;
+/* ---- líneas de artículo ----
+   Campos copiados de Sr. Lugo Phone, en dos columnas como en su foto:
+   Marca | Modelo; Color | RAM; Almacenamiento | Estado;
+   IMEI 1 | IMEI 2; N.º serie | Accesorios. Marca y Modelo despliegan
+   su lista larga (la de modelos, según la marca elegida) y admiten
+   escritura libre; RAM y Almacenamiento tienen sugerencias. */
+var itemSeq=0,itemUid=0;
 function itemHTML(){
-  itemSeq++;
+  itemSeq++;itemUid++;
+  var modelListId="modelList-"+itemUid;
   return '<div class="item-top"><span class="tag">LÍNEA '+itemSeq+'</span><strong class="item-title">Artículo</strong>'+
     '<button type="button" class="remove">Quitar</button></div>'+
     '<div class="grid">'+
-    '<label class="field full"><span>Nombre / descripción <b>*</b></span><input class="f-name" autocomplete="off" placeholder="Ej.: Tablet Samsung Galaxy Tab A11+ 128 GB"></label>'+
+    '<label class="field full"><span>Nombre / descripción <b>*</b></span><input class="f-name" autocomplete="off" placeholder="Ej.: iPhone 17 Pro Max 256 GB"></label>'+
     '<label class="field"><span>Marca</span><input class="f-brand" list="brandList" autocomplete="off" placeholder="Escribe o elige una marca"></label>'+
-    '<label class="field"><span>Modelo</span><input class="f-model" autocomplete="off" placeholder="SM-X230"></label>'+
-    '<label class="field"><span>Estado</span><select class="f-state"><option>Nuevo precintado</option><option>Nuevo</option><option>Seminuevo</option><option selected>Usado — buen estado</option><option>Usado — con marcas de uso</option><option>Para piezas / no funciona</option><option>No aplica (servicio)</option></select></label>'+
-    '<label class="field"><span>Color / talla / medida</span><input class="f-variant" autocomplete="off" placeholder="Gris · Talla 42 · 55\""></label>'+
-    '<label class="field full"><span>Identificación (IMEI, n.º de serie, referencia…)</span><input class="f-serial money" autocomplete="off" placeholder="Opcional · el IMEI se valida al escribirlo"><small class="feedback" aria-live="polite"></small></label>'+
-    '<label class="field full"><span>Incluye / accesorios</span><input class="f-includes" autocomplete="off" placeholder="Ej.: caja, cargador, funda, Tab Pen"></label>'+
+    '<label class="field"><span>Modelo</span><input class="f-model" list="'+modelListId+'" autocomplete="off" placeholder="Elige de la lista o escríbelo"><datalist class="model-list" id="'+modelListId+'"></datalist></label>'+
+    '<label class="field"><span>Color</span><input class="f-color" autocomplete="off" placeholder="Negro, gris, talla 42…"></label>'+
+    '<label class="field"><span>RAM</span><input class="f-ram" list="ramList" autocomplete="off" placeholder="8 GB"></label>'+
+    '<label class="field"><span>Almacenamiento</span><input class="f-storage" list="storageList" autocomplete="off" placeholder="256 GB"></label>'+
+    '<label class="field"><span>Estado</span><select class="f-state"><option>Nuevo precintado</option><option>Nuevo</option><option>Seminuevo</option><option selected>Usado — buen estado</option><option>Usado — con marcas de uso</option><option>Reacondicionado</option><option>Para piezas / no funciona</option><option>No aplica (servicio)</option></select></label>'+
+    '<label class="field"><span>IMEI 1</span><input class="f-imei1 money" autocomplete="off" inputmode="numeric" placeholder="15 dígitos"><small class="feedback" aria-live="polite"></small></label>'+
+    '<label class="field"><span>IMEI 2</span><input class="f-imei2 money" autocomplete="off" inputmode="numeric" placeholder="15 dígitos (si tiene)"><small class="feedback" aria-live="polite"></small></label>'+
+    '<label class="field"><span>N.º serie</span><input class="f-serial money" autocomplete="off" placeholder="Opcional"><small class="feedback" aria-live="polite"></small></label>'+
+    '<label class="field"><span>Accesorios</span><input class="f-includes" autocomplete="off" placeholder="Caja, cargador, funda…"></label>'+
     '<label class="field"><span>Cantidad</span><input class="f-qty money" type="number" min="1" step="1" inputmode="numeric" value="1"></label>'+
     '<label class="field"><span>Precio unitario (€) <b>*</b></span><input class="f-price money" type="number" min="0" step="0.01" inputmode="decimal" placeholder="0,00"></label>'+
     '</div>';
@@ -1009,8 +1107,19 @@ function addItem(){
     if(document.querySelectorAll(".item").length<=1){toast("Tiene que quedar al menos una línea.");return}
     div.remove();renumber();render();
   });
-  $("items").appendChild(div);renumber();render();
+  $("items").appendChild(div);updateModelList(div);renumber();render();
 }
+/* Al escribir o elegir la marca se recarga la lista de modelos de esa
+   línea; al entrar en «Modelo» se refresca también, por si la marca se
+   cargó desde el historial. */
+$("items").addEventListener("input",function(e){
+  if(e.target.classList&&e.target.classList.contains("f-brand"))
+    updateModelList(e.target.closest(".item"));
+});
+$("items").addEventListener("focusin",function(e){
+  if(e.target.classList&&e.target.classList.contains("f-model"))
+    updateModelList(e.target.closest(".item"));
+});
 function renumber(){
   document.querySelectorAll(".item").forEach(function(it,i){
     it.querySelector(".tag").textContent="LÍNEA "+(i+1);
@@ -1022,12 +1131,50 @@ $("addItem").addEventListener("click",addItem);
 function readItems(){
   var out=[];
   document.querySelectorAll(".item").forEach(function(it){
-    var g=function(cls){return it.querySelector(cls).value.trim()};
-    out.push({name:g(".f-name"),brand:g(".f-brand"),model:g(".f-model"),state:g(".f-state"),
-      variant:g(".f-variant"),serial:g(".f-serial"),includes:g(".f-includes"),
+    var g=function(cls){var el=it.querySelector(cls);return el?el.value.trim():""};
+    out.push({name:g(".f-name"),brand:g(".f-brand"),model:g(".f-model"),
+      color:g(".f-color"),ram:g(".f-ram"),storage:g(".f-storage"),state:g(".f-state"),
+      imei1:g(".f-imei1"),imei2:g(".f-imei2"),serial:g(".f-serial"),includes:g(".f-includes"),
+      /* «variant» era el antiguo «Color / talla / medida»: se conserva
+         con el color para que copias e historiales anteriores lo lean. */
+      variant:g(".f-color"),
       qty:Math.max(1,num(g(".f-qty"))||1),price:num(g(".f-price"))});
   });
   return out;
+}
+/* Título y detalle compacto de una línea para el documento, el resumen
+   copiado y el WhatsApp: marca y modelo, color, RAM, almacenamiento y
+   estado en una línea; IMEI 1, IMEI 2, n.º de serie y accesorios en
+   otra. Así todo cabe sin apretar la hoja A4 única. */
+function itemTitle(i){
+  return i.name||[i.brand,i.model].filter(Boolean).join(" ")||"Sin descripción";
+}
+function specText(v,kind){
+  v=String(v||"").trim();
+  if(!v)return"";
+  if(/^\d+([.,]\d+)?$/.test(v))v+=" GB";
+  if(kind==="ram"&&!/ram/i.test(v))v+=" RAM";
+  return v;
+}
+function itemDetailLines(i){
+  var specs=[];
+  /* Sin nombre, el título ya es «Marca Modelo»: no se repite debajo. */
+  if(i.name&&(i.brand||i.model))specs.push([i.brand,i.model].filter(Boolean).join(" "));
+  var color=i.color||i.variant;
+  if(color)specs.push(color);
+  var ram=specText(i.ram,"ram"),storage=specText(i.storage,"storage");
+  if(ram)specs.push(ram);
+  if(storage)specs.push(storage);
+  if(i.state&&i.state.indexOf("No aplica")!==0)specs.push("Estado: "+i.state);
+  var ids=[];
+  if(i.imei1)ids.push("IMEI 1: "+i.imei1);
+  if(i.imei2)ids.push("IMEI 2: "+i.imei2);
+  if(i.serial)ids.push((isIMEI(i.serial)&&!i.imei1&&!i.imei2?"IMEI: ":"N.º serie: ")+i.serial);
+  var lines=[];
+  if(specs.length)lines.push({text:specs.join(" · "),ids:false});
+  if(ids.length)lines.push({text:ids.join(" · "),ids:true});
+  if(i.includes)lines.push({text:"Accesorios: "+i.includes,ids:false});
+  return lines;
 }
 function totals(){
   var items=readItems(),sub=0;
@@ -1412,14 +1559,11 @@ function render(){
 
   var rows="";
   t.items.forEach(function(i){
-    var detail=[];
-    if(i.brand||i.model)detail.push([i.brand,i.model].filter(Boolean).join(" "));
-    if(i.variant)detail.push(i.variant);
-    if(i.state&&i.state.indexOf("No aplica")!==0)detail.push("Estado: "+i.state);
-    if(i.serial)detail.push((isIMEI(i.serial)?"IMEI: ":"Identificación: ")+i.serial);
-    if(i.includes)detail.push("Incluye: "+i.includes);
-    rows+="<tr><td><span class=\"p-item-name\">"+esc(i.name||"Sin descripción")+"</span>"+
-      (detail.length?'<div class="p-item-detail">'+esc(detail.join(" · "))+"</div>":"")+
+    var lines=itemDetailLines(i);
+    rows+="<tr><td><span class=\"p-item-name\">"+esc(itemTitle(i))+"</span>"+
+      lines.map(function(line){
+        return '<div class="p-item-detail'+(line.ids?" ids":"")+'">'+esc(line.text)+"</div>";
+      }).join("")+
       '</td><td class="r">'+i.qty+'</td><td class="r">'+eur(i.price)+'</td><td class="r"><b>'+eur(i.qty*i.price)+"</b></td></tr>";
   });
   $("pItems").innerHTML=rows;
@@ -1516,9 +1660,8 @@ function summaryText(){
   lines.push(doc.buyer+": "+($("buyerName").value.trim()||"—"));
   lines.push("");
   t.items.forEach(function(i){
-    lines.push("• "+(i.name||"Sin descripción")+(i.qty>1?" x"+i.qty:"")+" — "+eur(i.qty*i.price));
-    var d=[i.brand,i.model,i.variant,i.state,i.serial?"ID: "+i.serial:"",i.includes?"Incluye: "+i.includes:""].filter(Boolean).join(" · ");
-    if(d)lines.push("  "+d);
+    lines.push("• "+itemTitle(i)+(i.qty>1?" x"+i.qty:"")+" — "+eur(i.qty*i.price));
+    itemDetailLines(i).forEach(function(d){lines.push("  "+d.text)});
   });
   lines.push("");
   if(t.disc>0)lines.push("Descuento: −"+eur(t.disc));
@@ -1572,9 +1715,8 @@ function whatsappText(){
   lines.push("Referencia: "+($("docNum").value.trim()||"—")+" · "+fmtDate($("docDate").value));
   lines.push("");
   t.items.forEach(function(i){
-    lines.push("• "+(i.name||"Sin descripción")+(i.qty>1?" x"+i.qty:"")+" — "+eur(i.qty*i.price));
-    var d=[i.brand,i.model,i.variant,i.state,i.serial?"ID: "+i.serial:"",i.includes?"Incluye: "+i.includes:""].filter(Boolean).join(" · ");
-    if(d)lines.push("  "+d);
+    lines.push("• "+itemTitle(i)+(i.qty>1?" x"+i.qty:"")+" — "+eur(i.qty*i.price));
+    itemDetailLines(i).forEach(function(d){lines.push("  "+d.text)});
   });
   lines.push("");
   lines.push("TOTAL: "+eur(t.total));
@@ -1642,8 +1784,16 @@ function applyState(s){
     var d=items[i]||{};
     var set=function(cls,v){var el=it.querySelector(cls);if(el)el.value=v==null?"":v};
     set(".f-name",d.name);set(".f-brand",d.brand);set(".f-model",d.model);set(".f-state",d.state||"Usado — buen estado");
-    set(".f-variant",d.variant);set(".f-serial",d.serial);set(".f-includes",d.includes);
+    /* Documentos anteriores: el color vivía en «variant» y el IMEI en
+       «serial» (campo único de identificación). Se reparten en los
+       campos nuevos de Sr. Lugo Phone sin perder nada. */
+    set(".f-color",d.color||d.variant);set(".f-ram",d.ram);set(".f-storage",d.storage);
+    set(".f-imei1",d.imei1||(isIMEI(d.serial)?d.serial:""));
+    set(".f-imei2",d.imei2);
+    set(".f-serial",(d.imei1||d.imei2||!isIMEI(d.serial))?d.serial:"");
+    set(".f-includes",d.includes);
     set(".f-qty",d.qty||1);set(".f-price",d.price||"");
+    updateModelList(it);
   });
   sigData.sigSeller=s.sigSeller||lsGet(LS_SIG)||"";
   drawSigToCanvas("sigSeller",sigData.sigSeller);
@@ -1659,7 +1809,7 @@ function storeHistory(arr){return lsSet(LS_HIST,JSON.stringify(arr))}
 function saveToHistory(){
   ensureDocNum();
   var state=collectState();
-  var hasContent=state.buyerName||state.items.some(function(i){return i.name});
+  var hasContent=state.buyerName||state.items.some(function(i){return i.name||i.brand||i.model});
   if(!hasContent){toast("Rellena al menos el comprador o un artículo antes de guardar.");return}
   var arr=loadHistory(),idx=-1;
   arr.forEach(function(x,i){if(x.id===state.id)idx=i});
@@ -1679,7 +1829,7 @@ function renderHistory(){
   var q=($("historySearch").value||"").trim().toLowerCase();
   var shown=arr.filter(function(s){
     if(!q)return true;
-    var hay=[s.buyerName,s.docNum,(DOCS[s.docType]||{}).title].concat((s.items||[]).map(function(i){return i.name+" "+i.brand+" "+i.model})).join(" ").toLowerCase();
+    var hay=[s.buyerName,s.docNum,(DOCS[s.docType]||{}).title].concat((s.items||[]).map(function(i){return [i.name,i.brand,i.model,i.color||i.variant,i.imei1,i.imei2,i.serial].filter(Boolean).join(" ")})).join(" ").toLowerCase();
     return hay.indexOf(q)>=0;
   });
   if(!arr.length){
@@ -1692,7 +1842,7 @@ function renderHistory(){
   }
   $("historyList").innerHTML=shown.map(function(s){
     var doc=DOCS[s.docType]||DOCS.venta;
-    var first=(s.items&&s.items[0]&&s.items[0].name)||"Sin descripción";
+    var first=(s.items&&s.items[0])?itemTitle(s.items[0]):"Sin descripción";
     var extra=s.items&&s.items.length>1?" +"+(s.items.length-1)+" más":"";
     return '<div class="history-item" data-id="'+esc(s.id)+'">'+
       '<div class="history-info"><div class="history-title">'+esc(first+extra)+'</div>'+
@@ -1850,7 +2000,7 @@ function updateDocNumFeedback(){
 /* ---- copia de seguridad: exportar / importar el historial completo ---- */
 var pendingImport=null;
 function isBlankDoc(){
-  return !$("buyerName").value.trim()&&readItems().every(function(i){return !i.name});
+  return !$("buyerName").value.trim()&&readItems().every(function(i){return !i.name&&!i.brand&&!i.model});
 }
 function exportBackup(){
   var arr=loadHistory(),sig=lsGet(LS_SIG)||"";
@@ -1884,9 +2034,15 @@ function cleanImportedDoc(s){
   var items=(Array.isArray(s.items)?s.items:[])
     .filter(function(i){return i&&typeof i==="object"&&!Array.isArray(i)})
     .map(function(i){
+      /* Copias anteriores: «variant» era el color y «serial» podía ser
+         el IMEI; se migran a los campos nuevos igual que al abrir. */
+      var color=importStr(i.color)||importStr(i.variant);
+      var serial=importStr(i.serial),imei1=importStr(i.imei1),imei2=importStr(i.imei2);
+      if(!imei1&&isIMEI(serial)){imei1=serial;serial=""}
       return{name:importStr(i.name),brand:importStr(i.brand),model:importStr(i.model),
-        state:importStr(i.state)||"Usado — buen estado",variant:importStr(i.variant),
-        serial:importStr(i.serial),includes:importStr(i.includes),
+        color:color,ram:importStr(i.ram),storage:importStr(i.storage),
+        state:importStr(i.state)||"Usado — buen estado",variant:color,
+        imei1:imei1,imei2:imei2,serial:serial,includes:importStr(i.includes),
         qty:Math.max(1,num(i.qty)||1),price:num(i.price)};
     });
   var total=(typeof s.total==="number"&&isFinite(s.total))?s.total:null;
