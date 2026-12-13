@@ -366,6 +366,219 @@ table.p-items td{padding:.55em .4em;border-bottom:1px solid #e2e2e2;color:#222}
   .p-watermark{opacity:.045}
   @page{size:A4;margin:0}
 }
+
+/* ---------- Selector de diseño de documento ---------- */
+.tpl-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.tpl-btn{text-align:left;border:1.5px solid var(--line);background:var(--panel2);border-radius:13px;padding:10px;display:grid;gap:7px;min-height:44px}
+.tpl-btn:hover{border-color:var(--gold)}
+.tpl-btn[aria-pressed="true"]{border-color:var(--gold);box-shadow:0 0 0 3px var(--gold-soft)}
+.tpl-preview{height:56px;border-radius:8px;padding:9px 11px;display:grid;align-content:start;gap:5px;border:1px solid var(--line);overflow:hidden}
+.tpl-preview i{display:block;height:5px;border-radius:3px;background:currentColor}
+.tpl-preview i.w1{width:62%}.tpl-preview i.w2{width:88%;opacity:.45}.tpl-preview i.w3{width:74%;opacity:.45}
+.tpl-preview.executive{background:#fff;color:#111}
+.tpl-preview.luxury{background:#0f0f13;color:#c9a227;border-color:#3d3626}
+.tpl-preview.corporate{background:#fff;color:#123a6d}
+.tpl-preview.tech{background:#fbfcfe;color:#0057ff;border-top:4px solid #0057ff}
+.tpl-name{font-weight:800;font-size:14.5px;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.tpl-badge{font-size:10.5px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--gold);border:1px solid var(--gold);border-radius:999px;padding:2px 8px}
+.tpl-desc{color:var(--muted);font-size:12.5px;line-height:1.4}
+@media (max-width:560px){.tpl-grid{grid-template-columns:1fr 1fr}.tpl-desc{display:none}}
+
+/* ---------- QR de verificación (al pie del documento) ---------- */
+.p-verify{margin-top:auto;padding-top:1.1em;display:flex;gap:1.05em;align-items:center}
+.p-qr{width:6.4em;height:6.4em;flex:none;background:#fff;padding:.4em;border:1px solid #d8d8d8;border-radius:.55em}
+.p-qr svg{width:100%;height:100%;display:block}
+.p-verify-text{font-size:.84em;color:#444;line-height:1.5;min-width:0}
+.p-verify-text b{display:block;font-size:.86em;letter-spacing:.14em;text-transform:uppercase;color:#111;margin-bottom:.25em}
+.p-verify-code{font-family:"IBM Plex Mono",monospace;font-size:.92em;white-space:nowrap}
+.paper .p-foot{margin-top:.95em}
+
+/* ---------- Plantilla Luxury: negro con dorado discreto ---------- */
+.paper[data-template="luxury"]{background:#0f0f13;color:#efe8d8}
+.paper[data-template="luxury"] .p-watermark{color:#c9a227;opacity:.05}
+.paper[data-template="luxury"] .p-head{border-bottom:4px double #c9a227}
+.paper[data-template="luxury"] .p-brand{color:#e6c877}
+.paper[data-template="luxury"] .p-brand small{color:#a98f4e}
+.paper[data-template="luxury"] .p-meta{color:#b8ab8d}
+.paper[data-template="luxury"] .p-meta b{color:#efe8d8}
+.paper[data-template="luxury"] .p-title{color:#e6c877}
+.paper[data-template="luxury"] .p-intro{color:#d8cfba}
+.paper[data-template="luxury"] .p-sec-head h3{color:#e6c877}
+.paper[data-template="luxury"] .p-sec-num{color:#c9a227}
+.paper[data-template="luxury"] .p-sec-head::after{border-top-color:#3d3626}
+.paper[data-template="luxury"] .p-party:last-child{border-left-color:#3d3626}
+.paper[data-template="luxury"] .p-party .p-side{color:#a98f4e}
+.paper[data-template="luxury"] .p-party h4{color:#efe8d8}
+.paper[data-template="luxury"] .p-party .who{color:#f7f1e0}
+.paper[data-template="luxury"] .p-party div{color:#cfc4ab}
+.paper[data-template="luxury"] .p-party .empty{color:#8a7f63}
+.paper[data-template="luxury"] table.p-items th{color:#c9a227;border-bottom-color:#c9a227}
+.paper[data-template="luxury"] table.p-items td{border-bottom-color:#2c2820;color:#e3dac6}
+.paper[data-template="luxury"] .p-item-name{color:#f7f1e0}
+.paper[data-template="luxury"] .p-item-detail{color:#b3a888}
+.paper[data-template="luxury"] .p-totals .row{color:#cfc4ab}
+.paper[data-template="luxury"] .p-totals .row.grand{background:#1c1a14;border-top-color:#c9a227;color:#e6c877}
+.paper[data-template="luxury"] .p-words{color:#cfc4ab}
+.paper[data-template="luxury"] .p-words b{color:#f7f1e0}
+.paper[data-template="luxury"] .p-paysum{border-top-color:#c9a227;border-bottom-color:#3d3626}
+.paper[data-template="luxury"] .p-paysum .cell+.cell{border-left-color:#3d3626}
+.paper[data-template="luxury"] .p-paysum .lab{color:#a98f4e}
+.paper[data-template="luxury"] .p-paysum .val{color:#f7f1e0}
+.paper[data-template="luxury"] .p-clause{color:#ddd3bd}
+.paper[data-template="luxury"] .p-clause b{color:#f7f1e0}
+.paper[data-template="luxury"] .p-clause-num{color:#c9a227}
+.paper[data-template="luxury"] .p-closing{color:#e3dac6}
+.paper[data-template="luxury"] .p-sign .sigimg img{filter:invert(.93) sepia(.35) saturate(1.4) hue-rotate(-8deg)}
+.paper[data-template="luxury"] .p-sign .line{border-top-color:#c9a227;color:#b3a888}
+.paper[data-template="luxury"] .p-sign .line b{color:#f7f1e0}
+.paper[data-template="luxury"] .p-qr{border-color:#c9a227}
+.paper[data-template="luxury"] .p-verify-text{color:#b3a888}
+.paper[data-template="luxury"] .p-verify-text b{color:#e6c877}
+.paper[data-template="luxury"] .p-foot{border-top-color:#3d3626;color:#a98f4e}
+
+/* ---------- Plantilla Corporate: azul marino y blanco ---------- */
+.paper[data-template="corporate"]{background:#fff;color:#16283f}
+.paper[data-template="corporate"] .p-watermark{color:#123a6d;opacity:.04}
+.paper[data-template="corporate"] .p-head{text-align:left;border-bottom:3px solid #123a6d;padding-bottom:.9em}
+.paper[data-template="corporate"] .p-brand{font-family:"Archivo","Helvetica Neue",Helvetica,Arial,sans-serif;font-weight:800;letter-spacing:.1em;text-indent:0;color:#123a6d;font-size:1.5em}
+.paper[data-template="corporate"] .p-brand small{color:#4a6f9e;letter-spacing:.34em;text-indent:0}
+.paper[data-template="corporate"] .p-meta{justify-content:flex-start;color:#4a5a6d}
+.paper[data-template="corporate"] .p-meta b{color:#123a6d}
+.paper[data-template="corporate"] .p-title-wrap{text-align:left}
+.paper[data-template="corporate"] .p-title{font-family:"Archivo","Helvetica Neue",Helvetica,Arial,sans-serif;font-size:1.32em;letter-spacing:.06em;text-indent:0;color:#123a6d}
+.paper[data-template="corporate"] .p-intro{color:#33475e}
+.paper[data-template="corporate"] .p-sec-num{background:#123a6d;color:#fff;width:1.75em;height:1.75em;display:grid;place-items:center;border-radius:.35em;font-size:.78em;flex:none}
+.paper[data-template="corporate"] .p-sec-num::after{content:none}
+.paper[data-template="corporate"] .p-sec-head h3{color:#123a6d}
+.paper[data-template="corporate"] .p-sec-head::after{border-top-color:#c7d6ea}
+.paper[data-template="corporate"] .p-party:last-child{border-left-color:#c7d6ea}
+.paper[data-template="corporate"] .p-party .p-side{color:#4a6f9e}
+.paper[data-template="corporate"] .p-party h4{color:#123a6d}
+.paper[data-template="corporate"] .p-party .who{color:#102a4d}
+.paper[data-template="corporate"] .p-party div{color:#3c4f66}
+.paper[data-template="corporate"] table.p-items th{background:#123a6d;color:#fff;border-bottom:none;padding:.55em .5em}
+.paper[data-template="corporate"] table.p-items td{border-bottom-color:#dde6f2;color:#24384f}
+.paper[data-template="corporate"] .p-item-name{color:#102a4d}
+.paper[data-template="corporate"] .p-item-detail{color:#5a6f88}
+.paper[data-template="corporate"] .p-totals .row{color:#3c4f66}
+.paper[data-template="corporate"] .p-totals .row.grand{background:#123a6d;color:#fff;border-top:none;border-radius:.4em}
+.paper[data-template="corporate"] .p-words{color:#3c4f66}
+.paper[data-template="corporate"] .p-words b{color:#102a4d}
+.paper[data-template="corporate"] .p-paysum{background:#eef3fa;border-top:none;border-bottom:none;border-radius:.5em;padding:.65em .95em}
+.paper[data-template="corporate"] .p-paysum .cell+.cell{border-left-color:#c7d6ea}
+.paper[data-template="corporate"] .p-paysum .lab{color:#4a6f9e}
+.paper[data-template="corporate"] .p-paysum .val{color:#102a4d}
+.paper[data-template="corporate"] .p-clause{color:#2c405a}
+.paper[data-template="corporate"] .p-clause b{color:#102a4d}
+.paper[data-template="corporate"] .p-clause-num{color:#123a6d}
+.paper[data-template="corporate"] .p-closing{color:#24384f}
+.paper[data-template="corporate"] .p-sign .line{border-top-color:#123a6d;color:#5a6f88}
+.paper[data-template="corporate"] .p-sign .line b{color:#102a4d}
+.paper[data-template="corporate"] .p-qr{border-color:#c7d6ea}
+.paper[data-template="corporate"] .p-verify-text{color:#4a5a6d}
+.paper[data-template="corporate"] .p-verify-text b{color:#123a6d}
+.paper[data-template="corporate"] .p-foot{border-top-color:#c7d6ea;color:#6b83a3}
+
+/* ---------- Plantilla Tech: geométrico para electrónica ---------- */
+.paper[data-template="tech"]{background:#fbfcfe;color:#0b1220;font-family:"Archivo","Helvetica Neue",Helvetica,Arial,sans-serif;border-top:6px solid #0057ff}
+.paper[data-template="tech"] .p-watermark{font-family:"Archivo",sans-serif;color:#0057ff;opacity:.04}
+.paper[data-template="tech"] .p-head{text-align:left;border-bottom:2px solid #0b1220;padding-bottom:.9em}
+.paper[data-template="tech"] .p-brand{font-family:"Archivo",sans-serif;font-weight:900;letter-spacing:.04em;text-indent:0;color:#0b1220;font-size:1.52em}
+.paper[data-template="tech"] .p-brand small{font-family:"IBM Plex Mono",monospace;color:#0057ff;letter-spacing:.3em;text-indent:0}
+.paper[data-template="tech"] .p-meta{justify-content:flex-start;font-family:"IBM Plex Mono",monospace;color:#52607a}
+.paper[data-template="tech"] .p-meta b{color:#0057ff}
+.paper[data-template="tech"] .p-title-wrap{text-align:left}
+.paper[data-template="tech"] .p-title{font-family:"Archivo",sans-serif;font-weight:800;font-size:1.34em;letter-spacing:.02em;text-indent:0;color:#0b1220;border-left:.3em solid #00b3a6;padding-left:.55em}
+.paper[data-template="tech"] .p-intro{color:#33415c}
+.paper[data-template="tech"] .p-sec-num{background:#0057ff;color:#fff;width:1.75em;height:1.75em;display:grid;place-items:center;border-radius:0;font-family:"IBM Plex Mono",monospace;font-size:.78em;flex:none}
+.paper[data-template="tech"] .p-sec-num::after{content:none}
+.paper[data-template="tech"] .p-sec-head h3{color:#0b1220;letter-spacing:.1em}
+.paper[data-template="tech"] .p-sec-head::after{border-top-color:#d4deee}
+.paper[data-template="tech"] .p-party:last-child{border-left-color:#d4deee}
+.paper[data-template="tech"] .p-party .p-side{font-family:"IBM Plex Mono",monospace;color:#0057ff}
+.paper[data-template="tech"] .p-party h4{color:#0b1220}
+.paper[data-template="tech"] .p-party .who{color:#0b1220}
+.paper[data-template="tech"] .p-party div{color:#3d4a63}
+.paper[data-template="tech"] table.p-items th{background:#0b1220;color:#fff;border-bottom:none;padding:.55em .5em;font-family:"IBM Plex Mono",monospace}
+.paper[data-template="tech"] table.p-items td{border-bottom-color:#e1e8f4;color:#1d2942}
+.paper[data-template="tech"] .p-item-name{color:#0b1220}
+.paper[data-template="tech"] .p-item-detail{color:#5a6a86}
+.paper[data-template="tech"] .p-totals .row{color:#3d4a63}
+.paper[data-template="tech"] .p-totals .row.grand{background:#0057ff;color:#fff;border-top:none}
+.paper[data-template="tech"] .p-words{color:#3d4a63}
+.paper[data-template="tech"] .p-words b{color:#0b1220}
+.paper[data-template="tech"] .p-paysum{border:1.5px solid #0b1220;padding:.6em .95em}
+.paper[data-template="tech"] .p-paysum .cell+.cell{border-left-color:#d4deee}
+.paper[data-template="tech"] .p-paysum .lab{font-family:"IBM Plex Mono",monospace;color:#0057ff}
+.paper[data-template="tech"] .p-paysum .val{color:#0b1220}
+.paper[data-template="tech"] .p-clause{color:#27334d}
+.paper[data-template="tech"] .p-clause b{color:#0b1220}
+.paper[data-template="tech"] .p-clause-num{color:#0057ff;font-family:"IBM Plex Mono",monospace}
+.paper[data-template="tech"] .p-closing{color:#1d2942}
+.paper[data-template="tech"] .p-sign .line{border-top:2px solid #0b1220;color:#5a6a86}
+.paper[data-template="tech"] .p-sign .line b{color:#0b1220}
+.paper[data-template="tech"] .p-qr{border:1.5px solid #0b1220;border-radius:0}
+.paper[data-template="tech"] .p-verify-text{color:#52607a}
+.paper[data-template="tech"] .p-verify-text b{color:#0057ff;font-family:"IBM Plex Mono",monospace}
+.paper[data-template="tech"] .p-foot{border-top-color:#d4deee;color:#52607a;font-family:"IBM Plex Mono",monospace}
+@media (max-width:560px){
+  .paper[data-template="corporate"] .p-brand,.paper[data-template="tech"] .p-brand{font-size:1.18em;letter-spacing:.03em}
+  .paper[data-template="corporate"] .p-title,.paper[data-template="tech"] .p-title{font-size:1.12em}
+  .p-qr{width:5.6em;height:5.6em}
+}
+
+/* Al imprimir, cualquier plantilla sale con fondo blanco y texto oscuro
+   y nítido (también Luxury), en la misma hoja A4 única. Los fondos de
+   color se retiran para que nada dependa de que la impresora imprima
+   fondos: el texto nunca queda blanco sobre blanco. El QR va siempre
+   en negro sobre blanco, escaneable en papel. */
+@media print{
+  .p-verify{padding-top:.8em;break-inside:avoid;page-break-inside:avoid}
+  .p-qr{width:6em;height:6em}
+  .paper[data-template]{background:#fff;color:#000}
+  .paper[data-template="tech"]{border-top:none}
+  .paper[data-template] .p-watermark{color:#000;opacity:.045}
+  .paper[data-template] .p-intro,.paper[data-template] .p-closing{color:#111}
+  .paper[data-template] .p-party .who,.paper[data-template] .p-item-name,
+  .paper[data-template] .p-words b,.paper[data-template] .p-paysum .val,
+  .paper[data-template] .p-clause b,.paper[data-template] .p-sign .line b,
+  .paper[data-template] .p-meta b{color:#000}
+  .paper[data-template] .p-party div,.paper[data-template] .p-clause,
+  .paper[data-template] table.p-items td,.paper[data-template] .p-totals .row,
+  .paper[data-template] .p-words,.paper[data-template] .p-verify-text{color:#222}
+  .paper[data-template] .p-item-detail,.paper[data-template] .p-sign .line,
+  .paper[data-template] .p-meta{color:#444}
+  .paper[data-template] .p-sign .sigimg img{filter:none}
+  .paper[data-template] .p-qr{background:#fff;border:1px solid #999;border-radius:.4em}
+  .paper[data-template="luxury"] .p-head{border-bottom:4px double #111}
+  .paper[data-template="luxury"] .p-brand,.paper[data-template="luxury"] .p-title,
+  .paper[data-template="luxury"] .p-sec-head h3,.paper[data-template="luxury"] .p-sec-num,
+  .paper[data-template="luxury"] .p-clause-num,.paper[data-template="luxury"] .p-verify-text b{color:#6d5200}
+  .paper[data-template="luxury"] .p-brand small,.paper[data-template="luxury"] .p-party .p-side,
+  .paper[data-template="luxury"] .p-paysum .lab,.paper[data-template="luxury"] .p-foot{color:#555}
+  .paper[data-template="luxury"] .p-party h4{color:#111}
+  .paper[data-template="luxury"] table.p-items th{color:#333;border-bottom:1.5px solid #6d5200}
+  .paper[data-template="luxury"] .p-totals .row.grand{background:#f0f0f0;border-top:2px solid #6d5200;color:#000}
+  .paper[data-template="luxury"] .p-paysum{border-top:1px solid #999;border-bottom:1px solid #ccc}
+  .paper[data-template="luxury"] .p-sign .line{border-top:1px solid #111}
+  .paper[data-template="corporate"] .p-brand,.paper[data-template="corporate"] .p-title,
+  .paper[data-template="corporate"] .p-sec-head h3,.paper[data-template="corporate"] .p-clause-num,
+  .paper[data-template="corporate"] .p-verify-text b,.paper[data-template="corporate"] .p-party h4{color:#123a6d}
+  .paper[data-template="corporate"] .p-sec-num{background:transparent;color:#123a6d;width:auto;height:auto;display:inline;font-size:.86em}
+  .paper[data-template="corporate"] .p-sec-num::after{content:"."}
+  .paper[data-template="corporate"] table.p-items th{background:transparent;color:#123a6d;border-bottom:1.5px solid #123a6d}
+  .paper[data-template="corporate"] .p-totals .row.grand{background:#eef3fa;color:#000;border-top:2px solid #123a6d}
+  .paper[data-template="corporate"] .p-paysum{background:transparent;border-top:1px solid #123a6d;border-bottom:1px solid #c7d6ea}
+  .paper[data-template="tech"] .p-brand,.paper[data-template="tech"] .p-title,
+  .paper[data-template="tech"] .p-sec-head h3,.paper[data-template="tech"] .p-party h4{color:#000}
+  .paper[data-template="tech"] .p-title{border-left-color:#0057ff}
+  .paper[data-template="tech"] .p-sec-num{background:transparent;color:#0057ff;width:auto;height:auto;display:inline;font-size:.86em}
+  .paper[data-template="tech"] .p-sec-num::after{content:"."}
+  .paper[data-template="tech"] table.p-items th{background:transparent;color:#000;border-bottom:2px solid #000}
+  .paper[data-template="tech"] .p-totals .row.grand{background:#e8efff;color:#000;border-top:2px solid #0057ff}
+  .paper[data-template="tech"] .p-paysum{border:none;border-top:1.5px solid #000;border-bottom:1px solid #ccc}
+  .paper[data-template="tech"] .p-sign .line{border-top:1.5px solid #000}
+}
 </style>
 </head>
 <body data-view="form">
@@ -390,7 +603,7 @@ table.p-items td{padding:.55em .4em;border-bottom:1px solid #e2e2e2;color:#222}
     </div>
   </div>
 </header>
-<p class="print-hint">Al imprimir sale solo el documento, en una sola hoja A4 y sin fecha ni enlace, con su estilo formal en blanco y negro. Elige calidad alta para que las letras salgan nítidas; si aun así aparecen fecha o enlace, desactiva «Encabezados y pies de página» en el diálogo de impresión.</p>
+<p class="print-hint">Al imprimir sale solo el documento, en una sola hoja A4 y sin fecha ni enlace, con fondo blanco y texto nítido en cualquier diseño (también Luxury). Elige calidad alta para que las letras salgan nítidas; si aun así aparecen fecha o enlace, desactiva «Encabezados y pies de página» en el diálogo de impresión.</p>
 
 <section class="history-wrap" id="historyPanel" hidden aria-label="Historial de documentos">
   <div class="card">
@@ -440,6 +653,30 @@ table.p-items td{padding:.55em .4em;border-bottom:1px solid #e2e2e2;color:#222}
           <label class="field"><span>Fecha</span><input id="docDate" type="date"></label>
           <label class="field full"><span>Lugar</span><input id="docPlace" value="Avilés" autocomplete="off"></label>
         </div>
+        <p class="subhead" style="margin-top:18px">Diseño de documento</p>
+        <div class="tpl-grid" id="tplGrid" role="group" aria-label="Diseño de documento">
+          <button type="button" class="tpl-btn" data-template="executive" aria-pressed="true">
+            <span class="tpl-preview executive" aria-hidden="true"><i class="w1"></i><i class="w2"></i><i class="w3"></i></span>
+            <span class="tpl-name">Executive <span class="tpl-badge">Predeterminada</span></span>
+            <span class="tpl-desc">Formal en blanco, negro y grises, como un documento oficial.</span>
+          </button>
+          <button type="button" class="tpl-btn" data-template="luxury" aria-pressed="false">
+            <span class="tpl-preview luxury" aria-hidden="true"><i class="w1"></i><i class="w2"></i><i class="w3"></i></span>
+            <span class="tpl-name">Luxury</span>
+            <span class="tpl-desc">Negro con dorado discreto, acabado premium.</span>
+          </button>
+          <button type="button" class="tpl-btn" data-template="corporate" aria-pressed="false">
+            <span class="tpl-preview corporate" aria-hidden="true"><i class="w1"></i><i class="w2"></i><i class="w3"></i></span>
+            <span class="tpl-name">Corporate</span>
+            <span class="tpl-desc">Azul marino y blanco, estructura empresarial.</span>
+          </button>
+          <button type="button" class="tpl-btn" data-template="tech" aria-pressed="false">
+            <span class="tpl-preview tech" aria-hidden="true"><i class="w1"></i><i class="w2"></i><i class="w3"></i></span>
+            <span class="tpl-name">Tech</span>
+            <span class="tpl-desc">Moderno y geométrico, para electrónica y telefonía.</span>
+          </button>
+        </div>
+        <p class="hint" style="margin:10px 0 0">Mismos datos, solo cambia la presentación: la vista previa se actualiza al momento sin perder lo rellenado, y la página recuerda el último diseño elegido. Al imprimir, cualquier diseño sale con fondo blanco y texto nítido en una sola hoja A4.</p>
       </section>
 
       <!-- 02 Personas -->
@@ -547,7 +784,7 @@ table.p-items td{padding:.55em .4em;border-bottom:1px solid #e2e2e2;color:#222}
   <div class="previewcol">
     <div class="preview-label"><span>Documento</span><span class="live">● Se actualiza al escribir</span></div>
     <div class="paperwrap">
-      <article class="paper" id="paper" aria-label="Vista previa del documento">
+      <article class="paper" id="paper" data-template="executive" aria-label="Vista previa del documento">
         <div class="p-watermark" aria-hidden="true"><span class="wm-line">SR.LUGO SERVICES</span><span class="wm-line">SR.LUGO SERVICES</span><span class="wm-line">SR.LUGO SERVICES</span><span class="wm-line">SR.LUGO SERVICES</span><span class="wm-line">SR.LUGO SERVICES</span></div>
         <div class="p-head">
           <div class="p-brandwrap">
@@ -606,10 +843,17 @@ table.p-items td{padding:.55em .4em;border-bottom:1px solid #e2e2e2;color:#222}
             <div class="p-sign" id="pSignBuyerWrap" style="display:none"><div class="sigimg" id="pSigBuyer"></div><div class="line"><b id="pSignBuyerName">—</b><span id="pSignBuyerRole">Comprador</span></div></div>
           </div>
         </section>
+        <div class="p-verify">
+          <div class="p-qr" id="pQr" role="img" aria-label="Código QR de verificación del documento"></div>
+          <div class="p-verify-text"><b>Verificación del documento</b>
+            Escanee el código QR para comprobar el número, la fecha, el tipo de documento, el comprador y el total emitidos por SR.LUGO SERVICES. Si algún dato no coincide con lo impreso, el documento ha sido alterado.<br>
+            <span class="p-verify-code" id="pVerifyCode"></span>
+          </div>
+        </div>
         <div class="p-foot">SR.LUGO SERVICES · Gracias por su confianza</div>
       </article>
     </div>
-    <p class="preview-note">El documento lleva una marca de agua muy difuminada solo con «SR.LUGO SERVICES», para dificultar copias y falsificaciones. Con «Imprimir» sale solo el documento, en A4 y con la marca de agua; si tu impresora o la app no responden, descárgalo y ábrelo para imprimirlo. Por WhatsApp se envía el resumen del recibo listo para mandar; el documento completo se adjunta descargándolo y adjuntándolo en el chat, porque WhatsApp no permite adjuntar el archivo automáticamente desde la web.</p>
+    <p class="preview-note">El documento lleva una marca de agua muy difuminada solo con «SR.LUGO SERVICES» y, al pie, un código QR de verificación con el número, la fecha, el tipo de documento, el comprador y el total, para dificultar copias y falsificaciones: el QR se actualiza al escribir y sale igual en pantalla, en el documento descargado y al imprimir. Con «Imprimir» sale solo el documento, en A4 y con la marca de agua; si tu impresora o la app no responden, descárgalo y ábrelo para imprimirlo. Por WhatsApp se envía el resumen del recibo listo para mandar; el documento completo se adjunta descargándolo y adjuntándolo en el chat, porque WhatsApp no permite adjuntar el archivo automáticamente desde la web.</p>
   </div>
 </main>
 
@@ -793,10 +1037,245 @@ function totals(){
 }
 
 /* ---- guardado local (solo en este navegador/dispositivo) ---- */
-var LS_SIG="srlugo_mi_firma_v1",LS_HIST="srlugo_historial_v1",LS_NUM="srlugo_numeracion_v1";
+var LS_SIG="srlugo_mi_firma_v1",LS_HIST="srlugo_historial_v1",LS_NUM="srlugo_numeracion_v1",LS_TPL="srlugo_plantilla_v1";
 function lsGet(k){try{return localStorage.getItem(k)}catch(e){return null}}
 function lsSet(k,v){try{localStorage.setItem(k,v);return true}catch(e){return false}}
 function lsRemove(k){try{localStorage.removeItem(k)}catch(e){}}
+
+/* ---- diseño de documento: cuatro plantillas sobre los mismos datos ----
+   Executive es la formal actual y la predeterminada. La página recuerda
+   la última plantilla elegida en este navegador; cada documento guardado
+   en el historial conserva también la suya. */
+var TEMPLATES={executive:1,luxury:1,corporate:1,tech:1};
+var currentTemplate="executive";
+function setTemplate(name,remember){
+  if(!TEMPLATES[name])name="executive";
+  currentTemplate=name;
+  $("paper").setAttribute("data-template",name);
+  document.querySelectorAll(".tpl-btn").forEach(function(b){
+    b.setAttribute("aria-pressed",b.getAttribute("data-template")===name?"true":"false");
+  });
+  if(remember!==false)lsSet(LS_TPL,name);
+}
+$("tplGrid").addEventListener("click",function(e){
+  var btn=e.target.closest(".tpl-btn");if(!btn)return;
+  setTemplate(btn.getAttribute("data-template"));
+  render();
+});
+
+/* ---- QR de verificación ----
+   Codifica los datos esenciales del justificante (vendedor, número,
+   fecha, tipo de documento, comprador y total) más un código corto de
+   comprobación calculado sobre esos datos: si alguien altera el papel,
+   el QR deja de coincidir con lo impreso. Se genera aquí mismo como
+   SVG (sin librerías ni red), así que sale igual en pantalla, dentro
+   del documento descargado y al imprimir, siempre en negro sobre
+   blanco para que se pueda escanear. */
+function qrMatrix(text){
+  var bytes=[],utf8=unescape(encodeURIComponent(text));
+  for(var i=0;i<utf8.length;i++)bytes.push(utf8.charCodeAt(i));
+  /* Por versión 1-10, corrección L: [codewords de datos, EC por bloque,
+     n.º de bloques, bits de resto] */
+  var TABLE=[null,[19,7,1,0],[34,10,1,7],[55,15,1,7],[80,20,1,7],[108,26,1,7],
+    [136,18,2,7],[156,20,2,0],[194,24,2,0],[232,30,2,0],[274,18,4,0]];
+  var ALIGN=[null,[],[6,18],[6,22],[6,26],[6,30],[6,34],[6,22,38],[6,24,42],[6,26,46],[6,28,50]];
+  var version=0;
+  for(var v=1;v<=10;v++){
+    if(bytes.length*8<=TABLE[v][0]*8-(v<10?12:20)){version=v;break}
+  }
+  if(!version)return null;
+  var dataCw=TABLE[version][0],ecPer=TABLE[version][1],nBlocks=TABLE[version][2],remBits=TABLE[version][3];
+  var bits=[];
+  function push(val,len){for(var i=len-1;i>=0;i--)bits.push((val>>>i)&1)}
+  push(4,4);push(bytes.length,version<10?8:16);
+  bytes.forEach(function(b){push(b,8)});
+  push(0,Math.min(4,dataCw*8-bits.length));
+  while(bits.length%8)bits.push(0);
+  var data=[];
+  for(var i=0;i<bits.length;i+=8){var b=0;for(var j=0;j<8;j++)b=(b<<1)|bits[i+j];data.push(b)}
+  for(var pad=0;data.length<dataCw;pad++)data.push(pad%2?0x11:0xEC);
+  var EXP=[],LOG=[];
+  for(var i=0,x=1;i<255;i++){EXP[i]=x;LOG[x]=i;x<<=1;if(x&0x100)x^=0x11D}
+  function gmul(a,b){return a&&b?EXP[(LOG[a]+LOG[b])%255]:0}
+  var gen=[1];
+  for(var i=0;i<ecPer;i++){
+    var ng=new Array(gen.length+1).fill(0);
+    for(var j=0;j<gen.length;j++){ng[j]^=gmul(gen[j],EXP[i]);ng[j+1]^=gen[j]}
+    gen=ng;
+  }
+  function rsRemainder(block){
+    var res=new Array(ecPer).fill(0);
+    block.forEach(function(b){
+      var factor=b^res.shift();res.push(0);
+      for(var i=0;i<ecPer;i++)res[i]^=gmul(gen[ecPer-1-i],factor);
+    });
+    return res;
+  }
+  var shortLen=Math.floor(dataCw/nBlocks),longCount=dataCw%nBlocks,shortCount=nBlocks-longCount;
+  var blocks=[],pos=0;
+  for(var i=0;i<nBlocks;i++){
+    var len=shortLen+(i>=shortCount?1:0);
+    var blk=data.slice(pos,pos+len);pos+=len;
+    blocks.push({data:blk,ec:rsRemainder(blk)});
+  }
+  var finalBits=[];
+  function pushFinal(b){for(var i=7;i>=0;i--)finalBits.push((b>>>i)&1)}
+  var maxLen=Math.max.apply(null,blocks.map(function(b){return b.data.length}));
+  for(var i=0;i<maxLen;i++)blocks.forEach(function(b){if(i<b.data.length)pushFinal(b.data[i])});
+  for(var i=0;i<ecPer;i++)blocks.forEach(function(b){pushFinal(b.ec[i])});
+  for(var i=0;i<remBits;i++)finalBits.push(0);
+  var size=version*4+17,mod=[],func=[];
+  for(var y=0;y<size;y++){mod.push(new Array(size).fill(0));func.push(new Array(size).fill(false))}
+  function set(x,y,val){if(x>=0&&x<size&&y>=0&&y<size){mod[y][x]=val;func[y][x]=true}}
+  for(var i=0;i<size;i++){set(6,i,i%2===0?1:0);set(i,6,i%2===0?1:0)}
+  function finder(cx,cy){
+    for(var dy=-4;dy<=4;dy++)for(var dx=-4;dx<=4;dx++){
+      var d=Math.max(Math.abs(dx),Math.abs(dy));
+      set(cx+dx,cy+dy,(d!==2&&d!==4)?1:0);
+    }
+  }
+  finder(3,3);finder(size-4,3);finder(3,size-4);
+  var centers=ALIGN[version];
+  centers.forEach(function(cy){centers.forEach(function(cx){
+    var skip=centers.length>1&&((cx===centers[0]&&cy===centers[0])||
+      (cx===centers[0]&&cy===centers[centers.length-1])||
+      (cx===centers[centers.length-1]&&cy===centers[0]));
+    if(skip)return;
+    for(var dy=-2;dy<=2;dy++)for(var dx=-2;dx<=2;dx++)
+      set(cx+dx,cy+dy,Math.max(Math.abs(dx),Math.abs(dy))!==1?1:0);
+  })});
+  for(var i=0;i<9;i++){if(!func[8][i])set(i,8,0);if(!func[i][8])set(8,i,0)}
+  for(var i=0;i<8;i++){set(size-1-i,8,0);set(8,size-1-i,0)}
+  set(8,size-8,1);
+  if(version>=7){
+    var rem=version;
+    for(var i=0;i<12;i++)rem=(rem<<1)^(((rem>>>11)&1)?0x1F25:0);
+    var vbits=(version<<12)|rem;
+    for(var i=0;i<18;i++){
+      var bit=(vbits>>>i)&1;
+      set(size-11+i%3,Math.floor(i/3),bit);
+      set(Math.floor(i/3),size-11+i%3,bit);
+    }
+  }
+  var placed=mod.map(function(r){return r.slice()}),bitIdx=0;
+  for(var right=size-1;right>=1;right-=2){
+    if(right===6)right=5;
+    var upward=((right+1)&2)===0;
+    for(var vert=0;vert<size;vert++){
+      for(var j=0;j<2;j++){
+        var x=right-j,y=upward?size-1-vert:vert;
+        if(!func[y][x])placed[y][x]=bitIdx<finalBits.length?finalBits[bitIdx++]:0;
+      }
+    }
+  }
+  function maskBit(mask,x,y){
+    switch(mask){
+      case 0:return (x+y)%2===0;
+      case 1:return y%2===0;
+      case 2:return x%3===0;
+      case 3:return (x+y)%3===0;
+      case 4:return (Math.floor(y/2)+Math.floor(x/3))%2===0;
+      case 5:return ((x*y)%2+(x*y)%3)===0;
+      case 6:return (((x*y)%2+(x*y)%3)%2)===0;
+      default:return (((x+y)%2+(x*y)%3)%2)===0;
+    }
+  }
+  function applyFormat(m,mask){
+    var fdata=(1<<3)|mask,rem=fdata; /* corrección L = 01 */
+    for(var i=0;i<10;i++)rem=(rem<<1)^(((rem>>>9)&1)?0x537:0);
+    var fbits=((fdata<<10)|rem)^0x5412;
+    function get(i){return (fbits>>>i)&1}
+    for(var i=0;i<=5;i++)m[i][8]=get(i);
+    m[7][8]=get(6);m[8][8]=get(7);m[8][7]=get(8);
+    for(var i=9;i<15;i++)m[8][14-i]=get(i);
+    for(var i=0;i<8;i++)m[8][size-1-i]=get(i);
+    for(var i=8;i<15;i++)m[size-15+i][8]=get(i);
+    m[size-8][8]=1;
+  }
+  function penalty(m){
+    var score=0;
+    function runScore(line){
+      var s=0,run=1;
+      for(var i=1;i<=line.length;i++){
+        if(i<line.length&&line[i]===line[i-1])run++;
+        else{if(run>=5)s+=3+(run-5);run=1}
+      }
+      return s;
+    }
+    var pat1=[1,0,1,1,1,0,1,0,0,0,0],pat2=[0,0,0,0,1,0,1,1,1,0,1];
+    function patScore(line){
+      var s=0;
+      for(var i=0;i+11<=line.length;i++){
+        var a=true,b=true;
+        for(var j=0;j<11;j++){if(line[i+j]!==pat1[j])a=false;if(line[i+j]!==pat2[j])b=false}
+        if(a||b)s+=40;
+      }
+      return s;
+    }
+    for(var y=0;y<size;y++){
+      var col=m.map(function(r){return r[y]});
+      score+=runScore(m[y])+runScore(col)+patScore(m[y])+patScore(col);
+    }
+    for(var y=0;y<size-1;y++)for(var x=0;x<size-1;x++)
+      if(m[y][x]===m[y][x+1]&&m[y][x]===m[y+1][x]&&m[y][x]===m[y+1][x+1])score+=3;
+    var dark=0;m.forEach(function(r){r.forEach(function(c){dark+=c})});
+    score+=Math.floor(Math.abs(dark*100/(size*size)-50)/5)*10;
+    return score;
+  }
+  var best=null,bestScore=Infinity;
+  for(var mask=0;mask<8;mask++){
+    var m=placed.map(function(r){return r.slice()});
+    for(var y=0;y<size;y++)for(var x=0;x<size;x++)
+      if(!func[y][x]&&maskBit(mask,x,y))m[y][x]^=1;
+    applyFormat(m,mask);
+    var s=penalty(m);
+    if(s<bestScore){bestScore=s;best=m}
+  }
+  return best;
+}
+function qrSvg(text){
+  var m=qrMatrix(text);
+  if(!m)return "";
+  var size=m.length,path="";
+  for(var y=0;y<size;y++){
+    var x=0;
+    while(x<size){
+      if(!m[y][x]){x++;continue}
+      var run=1;
+      while(x+run<size&&m[y][x+run])run++;
+      path+="M"+x+" "+y+"h"+run+"v1h"+(-run)+"z";
+      x+=run;
+    }
+  }
+  return '<svg xmlns="http://www.w3.org/2000/svg" viewBox="-4 -4 '+(size+8)+" "+(size+8)+
+    '" shape-rendering="crispEdges" aria-hidden="true"><rect x="-4" y="-4" width="'+(size+8)+
+    '" height="'+(size+8)+'" fill="#ffffff"/><path d="'+path+'" fill="#000000"/></svg>';
+}
+function verifyCode(core){
+  var h=0x811c9dc5,utf8=unescape(encodeURIComponent(core));
+  for(var i=0;i<utf8.length;i++){h^=utf8.charCodeAt(i);h=Math.imul(h,0x01000193)}
+  return ("000000"+(h>>>0).toString(16).toUpperCase()).slice(-6);
+}
+var lastQrPayload="";
+function updateQR(doc,total){
+  var buyer=$("buyerName").value.trim()||"—";
+  if(buyer.length>48)buyer=buyer.slice(0,48).trim()+"…";
+  var core=[
+    "SR.LUGO SERVICES",
+    "Vendedor: SR.LUGO SERVICES",
+    "Documento: "+($("docNum").value.trim()||"—"),
+    "Tipo: "+doc.title,
+    "Fecha: "+($("docDate").value||"—"),
+    doc.buyer+": "+buyer,
+    "Total: "+total.toFixed(2).replace(".",",")+" EUR"
+  ].join("\n");
+  var code=verifyCode(core);
+  var payload=core+"\nCódigo de verificación: "+code;
+  $("pVerifyCode").textContent="N.º "+($("docNum").value.trim()||"—")+" · Código "+code;
+  if(payload===lastQrPayload)return;
+  lastQrPayload=payload;
+  $("pQr").innerHTML=qrSvg(payload);
+}
 
 /* ---- firmas ---- */
 var sigData={sigSeller:"",sigBuyer:""};
@@ -1024,6 +1503,7 @@ function render(){
   $("pSignBuyerName").textContent=$("buyerName").value.trim()||"—";
   $("pSignSellerRole").textContent=doc.seller;
   $("pSignBuyerRole").textContent=doc.buyer;
+  updateQR(doc,t.total);
 }
 document.addEventListener("input",render);
 document.addEventListener("change",render);
@@ -1142,7 +1622,7 @@ function collectState(){
     payMethod:pillValue("payMethod"),payStatus:pillValue("payStatus"),paidAmount:$("paidAmount").value,dueDate:$("dueDate").value,
     warranty:pillValue("warranty"),notes:$("notes").value,
     buyerSig:$("buyerSigToggle").checked,sigSeller:sigData.sigSeller,sigBuyer:sigData.sigBuyer,
-    total:t.total
+    template:currentTemplate,total:t.total
   };
 }
 function applyState(s){
@@ -1169,6 +1649,7 @@ function applyState(s){
   drawSigToCanvas("sigSeller",sigData.sigSeller);
   sigData.sigBuyer=s.sigBuyer||"";
   drawSigToCanvas("sigBuyer",sigData.sigBuyer);
+  if(s.template)setTemplate(s.template);
   render();
 }
 function loadHistory(){
@@ -1379,6 +1860,7 @@ function exportBackup(){
     exportedAt:new Date().toISOString(),
     counters:syncCountersFromHistory(arr),
     signature:sig,
+    template:currentTemplate,
     history:arr
   };
   var d=new Date(),pad=function(n){return String(n).padStart(2,"0")};
@@ -1424,6 +1906,7 @@ function cleanImportedDoc(s){
     paidAmount:importStr(s.paidAmount),dueDate:importStr(s.dueDate),
     warranty:importStr(s.warranty)||"12 meses",notes:importStr(s.notes),
     buyerSig:!!s.buyerSig,sigSeller:validSig(s.sigSeller),sigBuyer:validSig(s.sigBuyer),
+    template:TEMPLATES[s.template]?s.template:"executive",
     total:total
   };
 }
@@ -1507,6 +1990,7 @@ function doImport(mode){
   }else if(pendingImport.signature){
     sigNote=" Se ha conservado tu firma actual de este dispositivo.";
   }
+  if(pendingImport.template&&(mode==="replace"||!lsGet(LS_TPL)))setTemplate(pendingImport.template);
   var openRemoved=false;
   if(currentHistoryId&&!finalArr.some(function(s){return s.id===currentHistoryId})){
     currentHistoryId=null;openRemoved=true;
@@ -1537,7 +2021,7 @@ $("backupFile").addEventListener("change",function(e){
   reader.onload=function(){
     try{
       var data=JSON.parse(String(reader.result||""));
-      var rawHistory,signature="",counters={},exportedAt="";
+      var rawHistory,signature="",counters={},exportedAt="",template="";
       if(Array.isArray(data)){
         rawHistory=data;
       }else if(data&&Array.isArray(data.history)){
@@ -1546,6 +2030,7 @@ $("backupFile").addEventListener("change",function(e){
         signature=validSig(data.signature);
         counters=(data.counters&&typeof data.counters==="object"&&!Array.isArray(data.counters))?data.counters:{};
         exportedAt=importStr(data.exportedAt);
+        template=TEMPLATES[data.template]?data.template:"";
       }else throw new Error("formato");
       var seen={},cleaned=[];
       rawHistory.forEach(function(s){
@@ -1553,7 +2038,7 @@ $("backupFile").addEventListener("change",function(e){
         if(c&&!seen[c.id]){seen[c.id]=true;cleaned.push(c)}
       });
       if(!cleaned.length&&!signature)throw new Error("vacia");
-      pendingImport={history:cleaned,signature:signature,counters:counters,exportedAt:exportedAt};
+      pendingImport={history:cleaned,signature:signature,counters:counters,exportedAt:exportedAt,template:template};
       showImportPrompt();
     }catch(err){
       pendingImport=null;
@@ -1570,6 +2055,7 @@ $("backupFile").addEventListener("change",function(e){
 (function init(){
   var d=new Date(),pad=function(n){return String(n).padStart(2,"0")};
   $("docDate").value=d.getFullYear()+"-"+pad(d.getMonth()+1)+"-"+pad(d.getDate());
+  setTemplate(lsGet(LS_TPL)||"executive",false);
   newDocNum();
   restoreDefaultSignature();
   addItem();
