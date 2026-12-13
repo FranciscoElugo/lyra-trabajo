@@ -8,7 +8,7 @@
 <title>SR.LUGO SERVICES</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700;800;900&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700;800;900&family=IBM+Plex+Mono:wght@400;500;600&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500;1,600&display=swap" rel="stylesheet">
 <style>
 :root{
   --bg:#eef0f4; --panel:#ffffff; --panel2:#f6f7fa; --ink:#14161c; --muted:#6b7280;
@@ -198,49 +198,89 @@ table.p-items .r,table.p-items th.r{text-align:right;white-space:nowrap}
 .p-sign .line b{color:#191b21;display:block;font-size:1.02em}
 .p-foot{margin-top:auto;padding-top:3.4em;text-align:center;font-size:.72em;letter-spacing:.22em;text-transform:uppercase;color:#a3a9b6}
 
-/* ---------- Estructura formal del justificante ----------
-   Secciones numeradas: 1 Partes · 2 Detalle e importe · 3 Cláusulas ·
-   4 Condiciones · 5 Conformidad y firmas. El texto de las cláusulas
-   y condiciones no cambia; solo cambia su presentación. */
-.p-brandwrap{display:flex;align-items:center;gap:.75em}
-.p-mark{width:2.6em;height:2.6em;border-radius:.55em;background:#161a26;color:#e8c877;display:grid;place-items:center;font-weight:900;font-size:.95em;letter-spacing:.02em;flex:none}
-.p-meta{border:1px solid #e3e6ee;border-radius:.6em;padding:.5em .75em;background:#fafbfc}
-.p-title-wrap{text-align:center;margin:1.35em 0 .9em}
-.p-title{margin:0;text-transform:uppercase;letter-spacing:.045em;font-size:1.42em}
-.p-title-rule{display:flex;align-items:center;gap:.55em;max-width:340px;margin:.65em auto 0}
-.p-title-rule::before,.p-title-rule::after{content:"";flex:1;border-top:1.5px solid #c39a3b}
-.p-title-rule span{width:.5em;height:.5em;background:#c39a3b;transform:rotate(45deg);flex:none}
-.p-intro{text-align:justify;margin:0}
-.p-sec{margin-top:1.2em}
-.p-sec-head{display:flex;align-items:center;gap:.65em;margin-bottom:.75em}
-.p-sec-num{width:1.7em;height:1.7em;border-radius:.4em;background:#161a26;color:#e8c877;display:grid;place-items:center;font-family:"IBM Plex Mono",monospace;font-size:.8em;font-weight:600;flex:none}
-.p-sec-head h3{margin:0;font-size:.83em;font-weight:800;letter-spacing:.16em;text-transform:uppercase;color:#161a26;white-space:nowrap}
-.p-sec-head::after{content:"";flex:1;border-top:1px solid #d8dce6}
-.p-parties{margin-bottom:0}
-.p-party{border-top:3px solid #161a26}
-.p-party:last-child{border-top-color:#c39a3b}
-.p-party .p-side{font-size:.64em;letter-spacing:.18em;text-transform:uppercase;color:#8a90a0;margin-bottom:.35em}
+/* ---------- Documento: clásico premium × minimalista moderno ----------
+   Del 1 (clásico premium): tipografía serif, dorado y crema, serio.
+   Del 2 (minimalista moderno): blanco, negro, mucho aire y limpio,
+   sin cajas ni fondos oscuros: solo líneas finas.
+   Compactado para una sola hoja A4: cláusulas y condiciones a dos
+   columnas, totales + importe en letras + pago consolidados en un
+   bloque, cabeceras de parte en una línea y firma más contenida.
+   El texto de cláusulas y condiciones no cambia. */
+.paper{background:#fffdf8;color:#1c1a16;padding:6.4% 7%;line-height:1.5}
+.p-watermark{font-family:"Playfair Display",Georgia,serif;color:#8a6d2f;opacity:.05}
+.p-head{align-items:flex-start;border-bottom:1px solid #1c1a16;padding-bottom:.85em;position:relative}
+.p-head::after{content:"";position:absolute;left:0;bottom:-1px;width:16%;border-bottom:2.5px solid #b08a3e}
+.p-brandwrap{display:flex;align-items:center;gap:.8em}
+.p-mark{width:2.5em;height:2.5em;border-radius:50%;background:transparent;border:1px solid #c9a959;color:#8a6a24;font-family:"Playfair Display",Georgia,serif;font-size:.92em;font-weight:600;letter-spacing:.04em;display:grid;place-items:center;flex:none}
+.p-brand{font-family:"Playfair Display",Georgia,serif;font-weight:600;letter-spacing:.09em;font-size:1.5em;color:#1c1a16}
+.p-brand small{font-family:"Archivo",system-ui,sans-serif;font-size:.4em;letter-spacing:.34em;color:#8a6a24;font-weight:700;margin-top:.55em}
+.p-meta{border:none;background:transparent;padding:.2em 0 0;font-family:"Archivo",system-ui,sans-serif;font-size:.84em;color:#77705f;line-height:1.65}
+.p-meta b{color:#1c1a16;font-weight:700;letter-spacing:.04em}
+.p-title-wrap{text-align:center;margin:1em 0 .55em}
+.p-title{margin:0;font-family:"Playfair Display",Georgia,serif;font-weight:600;font-size:1.52em;letter-spacing:.07em;text-transform:uppercase;color:#1c1a16}
+.p-title-rule{max-width:260px;margin:.55em auto 0;gap:.5em}
+.p-title-rule::before,.p-title-rule::after{border-top:1px solid #c9a959}
+.p-title-rule span{width:.42em;height:.42em;background:#b08a3e}
+.p-intro{font-family:"Playfair Display",Georgia,serif;font-style:italic;font-size:1.04em;color:#57523f;text-align:center;max-width:94%;margin:0 auto}
+.p-sec{margin-top:1.05em}
+.p-sec-head{display:flex;align-items:center;gap:.6em;margin-bottom:.6em}
+.p-sec-num{width:auto;height:auto;border-radius:0;background:transparent;color:#8a6a24;font-family:"Playfair Display",Georgia,serif;font-size:1.08em;font-weight:600}
+.p-sec-num::after{content:"."}
+.p-sec-head h3{font-size:.72em;font-weight:700;letter-spacing:.24em;color:#1c1a16}
+.p-sec-head::after{border-top:1px solid #e3d9c2}
+.p-parties{gap:2em;margin-bottom:0}
+.p-party{border:none;background:transparent;border-radius:0;padding:0}
+.p-party:last-child{border-left:1px solid #e9e0cb;padding-left:1.4em}
+.p-party .p-side{display:inline;font-family:"Playfair Display",Georgia,serif;font-style:italic;font-size:.95em;letter-spacing:0;text-transform:none;color:#8a8271;margin:0}
+.p-party .p-side::after{content:" — ";color:#b08a3e}
+.p-party h4{display:inline;margin:0;font-size:.7em;letter-spacing:.2em;color:#8a6a24}
+.p-party>div:last-child{margin-top:.35em}
+.p-party .who{font-family:"Playfair Display",Georgia,serif;font-weight:600;font-size:1.18em;color:#1c1a16}
+.p-party div{color:#57523f;font-size:.9em}
+.p-party .empty{color:#a39a83}
 table.p-items{margin-bottom:0}
-table.p-items th{background:#161a26;color:#fff;border-bottom:none;padding:.6em .55em}
-table.p-items td{padding:.65em .55em}
-.p-totals{margin-top:.9em;border:1px solid #e3e6ee;border-radius:.65em;padding:.55em .85em;background:#fafbfc;width:min(66%,320px)}
-.p-words{background:#faf6ea;border:1px solid #eadfbe;border-radius:.6em;padding:.55em .85em}
+table.p-items th{background:transparent;color:#8a8271;font-size:.68em;letter-spacing:.2em;border-bottom:1.5px solid #1c1a16;padding:.45em .4em}
+table.p-items td{padding:.55em .4em;border-bottom:1px solid #ece4d0}
+.p-item-name{font-weight:700;color:#1c1a16}
+.p-item-detail{color:#77705f;font-size:.86em;margin-top:.15em}
+.p-totals{float:right;width:min(44%,280px);margin:.65em 0 0;border:none;background:transparent;border-radius:0;padding:0;font-size:.94em}
+.p-totals .row{padding:.14em 0;color:#57523f}
+.p-totals .row.grand{border-top:1px solid #b08a3e;margin-top:.3em;padding-top:.4em;font-family:"Playfair Display",Georgia,serif;font-weight:600;font-size:1.32em;color:#1c1a16}
+.p-words{margin:.75em 0 0;padding:.2em 1.6em 0 0;background:none;border:none;border-radius:0;font-family:"Playfair Display",Georgia,serif;font-style:italic;font-size:1.02em;color:#57523f;max-width:54%}
+.p-words b{color:#1c1a16;font-weight:600}
 .p-words:empty{display:none}
-.p-paysum{display:grid;grid-template-columns:repeat(3,1fr);gap:.6em;margin-top:.8em}
-.p-paysum .cell{border:1px solid #e3e6ee;border-radius:.6em;padding:.55em .75em;background:#fafbfc;min-width:0}
-.p-paysum .lab{font-size:.64em;letter-spacing:.16em;text-transform:uppercase;color:#8a90a0;font-weight:700;margin-bottom:.2em}
-.p-paysum .val{font-weight:800;font-size:.95em;color:#161a26;overflow-wrap:break-word}
+.p-paysum{clear:both;display:grid;grid-template-columns:repeat(3,1fr);gap:0;margin-top:.85em;border-top:1px solid #e3d9c2;border-bottom:1px solid #e3d9c2;padding:.55em 0}
+.p-paysum .cell{border:none;background:transparent;border-radius:0;padding:0 1em}
+.p-paysum .cell:first-child{padding-left:0}
+.p-paysum .cell+.cell{border-left:1px solid #e9e0cb}
+.p-paysum .lab{font-size:.62em;letter-spacing:.2em;color:#8a8271;margin-bottom:.15em}
+.p-paysum .val{font-size:.92em;font-weight:700;color:#1c1a16}
 .p-conds{margin-top:0;border-top:none;padding-top:0}
-.p-clause-list{list-style:none;margin:0;padding:0;display:grid;gap:.45em}
-.p-clause{display:flex;gap:.7em;align-items:flex-start;border:1px solid #e8eaf0;border-radius:.6em;padding:.55em .7em;color:#454b58;font-size:.88em;line-height:1.45}
-.p-conds.clausulas .p-clause{background:#fcfbf7;border-color:#ece2c8}
-.p-clause-num{flex:none;min-width:2.15em;height:1.75em;padding:0 .35em;display:grid;place-items:center;border-radius:999px;background:#161a26;color:#e8c877;font-family:"IBM Plex Mono",monospace;font-size:.8em;font-weight:600;margin-top:.05em}
-.p-conds.condiciones .p-clause-num{background:#eef0f4;color:#161a26;border:1px solid #d8dce6}
-.p-clause b{color:#161a26}
-.p-closing{margin:0 0 .15em;color:#454b58;font-style:italic}
-.p-signs{margin-top:.35em;padding-top:0}
-.p-sec.firmas{margin-bottom:1.5em}
-.p-foot{border-top:1px solid #e3e6ee;padding-top:.85em}
+.p-clause-list{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:.6em 1.7em}
+.p-clause{display:flex;gap:.55em;align-items:flex-start;border:none;background:transparent;border-radius:0;padding:0;color:#45413a;font-size:.86em;line-height:1.44}
+.p-conds.clausulas .p-clause{background:transparent;border-color:transparent}
+.p-clause-num{flex:none;min-width:1.85em;height:auto;padding:0;display:block;border-radius:0;background:transparent;color:#8a6a24;font-family:"Playfair Display",Georgia,serif;font-size:.98em;font-weight:600;margin-top:0}
+.p-conds.condiciones .p-clause-num{background:transparent;color:#8a6a24;border:none}
+.p-clause b{color:#1c1a16}
+.p-closing{margin:0 0 .1em;font-family:"Playfair Display",Georgia,serif;font-style:italic;font-size:1em;color:#57523f}
+.p-signs{margin-top:.2em;padding-top:0;gap:2.4em}
+.p-sign .sigimg{height:3.9em;padding-left:8%}
+.p-sign .sigimg img{max-height:3.9em}
+.p-sign .line{border-top:1px solid #1c1a16;padding-top:.4em;font-size:.84em;color:#77705f}
+.p-sign .line b{font-family:"Playfair Display",Georgia,serif;font-weight:600;font-size:1.1em;color:#1c1a16}
+.p-sign .line span{letter-spacing:.16em;text-transform:uppercase;font-size:.8em}
+.p-sec.firmas{margin-bottom:.9em}
+.p-foot{border-top:1px solid #e3d9c2;padding-top:.65em;font-size:.66em;letter-spacing:.26em;color:#a39a83}
+@media (max-width:560px){
+  .p-parties{gap:1em}
+  .p-party:last-child{padding-left:.85em}
+  .p-clause-list{gap:.5em 1em}
+  .p-clause-num{min-width:1.6em}
+  .p-totals{width:48%}
+  .p-words{max-width:50%;padding-right:.8em}
+  .p-paysum .cell{padding:0 .6em}
+  .p-paysum .cell:first-child{padding-left:0}
+}
 .print-hint{max-width:1440px;margin:0 auto;padding:10px 18px 0;text-align:right;font-size:12.5px;color:var(--muted);line-height:1.45}
 @media (max-width:980px){.print-hint{padding:10px 14px 0;text-align:left;font-size:12px}}
 
@@ -281,64 +321,42 @@ table.p-items td{padding:.65em .55em}
   .layout{display:block;padding:0;max-width:none;height:auto}
   .previewcol{position:static;display:block!important;height:auto}
   .paperwrap{overflow:visible;height:auto;border-radius:0}
-  /* Una sola hoja A4 (297mm): la hoja mide 292mm contando su padding
-     (box-sizing:border-box), con 5mm de margen de seguridad para redondeos
-     del navegador, y el espaciado va un poco más compacto que en pantalla
-     para que el contenido habitual (1 artículo, condiciones y firma) quepa
-     con holgura. El pie va abajo del todo de esa misma hoja gracias a su
-     margin-top:auto, sin hueco fijo extra que lo empuje a otra página.
-     Si hay muchas líneas y no cabe, el contenido fluye a la segunda hoja
-     de forma natural, sin hoja en blanco ni pie huérfano. */
-  .paper{box-sizing:border-box;box-shadow:none;border-radius:0;min-height:292mm;width:100%;font-size:12.6px;font-weight:500;line-height:1.48;padding:13mm 13mm 9mm;overflow:hidden;background:#fff;color:#000;text-rendering:optimizeLegibility}
+  /* Una sola hoja A4 (297mm): la hoja mide 291mm contando su padding
+     (box-sizing:border-box), con margen de seguridad para redondeos del
+     navegador. Con el diseño compacto (cláusulas a dos columnas, bloque
+     de totales/pago consolidado y firma contenida) un justificante
+     típico de una línea entra completo, firma y pie incluidos; el pie
+     va abajo del todo de esa misma hoja gracias a su margin-top:auto.
+     Si hay muchas líneas y no cabe, el contenido fluye a la segunda
+     hoja de forma natural, sin hoja en blanco ni pie huérfano. */
+  .paper{box-sizing:border-box;box-shadow:none;border-radius:0;min-height:291mm;width:100%;font-size:12.2px;line-height:1.46;padding:11mm 12mm 8mm;overflow:hidden;background:#fff;color:#161410;text-rendering:optimizeLegibility}
   .paper>*{flex:none}
-  /* Blanco y negro nítido para papel: en pantalla el documento conserva su
-     color, pero al imprimir todo el texto va en negro puro y con más peso,
-     para que la impresora no lo reproduzca borroso como hacía con los
-     grises claros y el dorado. */
-  .paper *{color:#000!important;background:transparent!important;border-color:#000!important;box-shadow:none!important}
-  .p-party,table.p-items td,.p-clause,.p-paysum .cell,.p-totals,.p-words,.p-meta{border-color:#555!important}
-  .p-brand small,.p-party h4,.p-party .p-side{color:#000!important}
-  /* Cabecera de tabla, números de sección y de cláusula en negro sólido
-     con texto blanco, para que la estructura se lea también en papel. */
-  table.p-items th,.p-sec-num,.p-clause-num,.p-mark{background:#000!important;color:#fff!important}
-  .p-conds.condiciones .p-clause-num{background:#fff!important;color:#000!important;border:1px solid #000!important}
-  .p-title-rule::before,.p-title-rule::after{border-color:#000!important}
-  .p-title-rule span{background:#000!important}
-  .p-head{padding-bottom:.8em;break-inside:avoid;page-break-inside:avoid}
-  .p-meta{font-size:.88em;font-weight:500;line-height:1.55}
-  .p-title-wrap{margin:1em 0 .7em;break-inside:avoid;page-break-inside:avoid}
-  .p-title{margin:0;line-height:1.2}
-  .p-intro{font-size:1.02em;margin:0}
-  .p-sec{margin-top:.95em}
-  .p-sec-head{margin-bottom:.6em;break-inside:avoid;page-break-inside:avoid;break-after:avoid;page-break-after:avoid}
-  .p-sec-head::after{border-color:#000!important}
-  .p-parties{margin-bottom:0;break-inside:avoid;page-break-inside:avoid}
-  .p-party{padding:.65em .9em}
-  .p-party div{font-size:.96em}
-  .p-party .empty{color:#000!important}
-  table.p-items{margin-bottom:0}
-  table.p-items th{font-size:.76em;padding:.5em}
-  table.p-items td{padding:.5em}
+  /* Dorado oscuro y líneas crema: nítido en color y también en blanco
+     y negro, donde el dorado se lee como un gris oscuro definido. */
+  .p-brand small,.p-party h4,.p-sec-num,.p-clause-num,.p-mark{color:#6e5416}
+  .p-head{padding-bottom:.7em;break-inside:avoid;page-break-inside:avoid}
+  .p-meta{font-size:.86em;line-height:1.6}
+  .p-title-wrap{margin:.75em 0 .4em;break-inside:avoid;page-break-inside:avoid}
+  .p-title{line-height:1.2}
+  .p-intro{font-size:1.02em}
+  .p-sec{margin-top:.85em}
+  .p-sec-head{margin-bottom:.52em;break-inside:avoid;page-break-inside:avoid;break-after:avoid;page-break-after:avoid}
+  .p-parties{break-inside:avoid;page-break-inside:avoid}
+  table.p-items th{padding:.42em .4em}
+  table.p-items td{padding:.42em .4em}
   table.p-items tr{break-inside:avoid;page-break-inside:avoid}
-  .p-item-detail{font-size:.94em}
-  .p-totals{margin-top:.7em;break-inside:avoid;page-break-inside:avoid}
-  .p-totals .row{padding:.16em 0}
-  .p-totals .row.grand{margin-top:.22em;padding-top:.38em}
-  .p-words{font-size:.96em;margin-top:.6em}
-  .p-words:empty{display:none}
-  .p-paysum{margin-top:.65em;break-inside:avoid;page-break-inside:avoid}
-  .p-paysum .cell{padding:.45em .65em}
-  .p-paysum .lab{color:#000!important}
-  .p-clause-list{gap:.38em}
-  .p-clause{font-size:.93em;line-height:1.44;font-weight:500;padding:.45em .6em;break-inside:avoid;page-break-inside:avoid}
-  .p-closing{font-size:.98em}
-  .p-signs{margin-top:.3em;padding-top:0;break-inside:avoid;page-break-inside:avoid;break-after:avoid;page-break-after:avoid}
-  .p-sign .line{font-size:.9em}
-  .p-sec.firmas{margin-bottom:1.1em;break-inside:avoid;page-break-inside:avoid}
-  .p-foot{font-size:.76em;font-weight:700;padding-top:.7em;border-color:#555!important;break-inside:avoid;page-break-inside:avoid;break-before:avoid;page-break-before:avoid}
-  /* La marca de agua sigue muy difuminada, también en blanco y negro. */
-  .p-watermark{opacity:.055;color:#000!important}
-  .p-watermark span{color:#000!important}
+  .p-totals{margin-top:.55em;break-inside:avoid;page-break-inside:avoid}
+  .p-words{margin-top:.6em}
+  .p-paysum{margin-top:.65em;padding:.42em 0;break-inside:avoid;page-break-inside:avoid}
+  .p-clause-list{gap:.52em 1.6em}
+  .p-clause{font-size:.86em;line-height:1.4;break-inside:avoid;page-break-inside:avoid}
+  .p-signs{break-inside:avoid;page-break-inside:avoid;break-after:avoid;page-break-after:avoid}
+  .p-sign .sigimg{height:3.5em}
+  .p-sign .sigimg img{max-height:3.5em}
+  .p-sec.firmas{margin-bottom:.8em;break-inside:avoid;page-break-inside:avoid}
+  .p-foot{break-inside:avoid;page-break-inside:avoid;break-before:avoid;page-break-before:avoid}
+  /* La marca de agua sigue muy difuminada, también en papel. */
+  .p-watermark{opacity:.045}
   @page{size:A4;margin:0}
 }
 </style>
@@ -365,7 +383,7 @@ table.p-items td{padding:.65em .55em}
     </div>
   </div>
 </header>
-<p class="print-hint">Al imprimir sale solo el documento, en blanco y negro nítido y sin fecha ni enlace. En tu impresora elige «Blanco y negro» y calidad alta para que las letras salgan perfectas; si aun así aparecen fecha o enlace, desactiva «Encabezados y pies de página» en el diálogo de impresión.</p>
+<p class="print-hint">Al imprimir sale solo el documento, en una sola hoja A4 y sin fecha ni enlace, con su estilo dorado y crema; en blanco y negro también se lee perfecto. Elige calidad alta para que las letras salgan nítidas; si aun así aparecen fecha o enlace, desactiva «Encabezados y pies de página» en el diálogo de impresión.</p>
 
 <section class="history-wrap" id="historyPanel" hidden aria-label="Historial de documentos">
   <div class="card">
@@ -1047,8 +1065,8 @@ function downloadDoc(){
   var html="<!doctype html><html lang=\"es\"><head><meta charset=\"utf-8\">"+
     "<meta name=\"viewport\" content=\"width=device-width,initial-scale=1\">"+
     "<title>SR.LUGO SERVICES — "+esc($("docNum").value.trim()||"documento")+"</title>"+
-    "<link href=\"https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700;800;900&family=IBM+Plex+Mono:wght@400;500;600&display=swap\" rel=\"stylesheet\">"+
-    "<style>"+styles+"body{background:#e8eaf0;padding:24px}.paper{max-width:820px;margin:0 auto;font-size:14px;min-height:1120px}@media print{body{background:#fff;padding:0}.paper{box-shadow:none;max-width:none;min-height:292mm;margin:0}}</style></head>"+
+    "<link href=\"https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700;800;900&family=IBM+Plex+Mono:wght@400;500;600&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500;1,600&display=swap\" rel=\"stylesheet\">"+
+    "<style>"+styles+"body{background:#e8eaf0;padding:24px}.paper{max-width:820px;margin:0 auto;font-size:13.5px;min-height:1160px}@media print{body{background:#fff;padding:0}.paper{box-shadow:none;max-width:none;min-height:291mm;margin:0}}</style></head>"+
     "<body>"+$("paper").outerHTML+"</body></html>";
   var blob=new Blob([html],{type:"text/html;charset=utf-8"});
   var a=document.createElement("a");
