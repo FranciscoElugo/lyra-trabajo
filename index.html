@@ -703,7 +703,7 @@ table.p-items td{padding:.55em .4em;border-bottom:1px solid #e2e2e2;color:#222}
       <!-- 03 Artículos -->
       <section class="card">
         <h2><span class="num">03</span> <span id="itemsHead">Artículos</span></h2>
-        <p class="hint">Añade una línea por cada cosa, como en Sr. Lugo Phone. En «Marca» se despliega una lista larga para elegir (o escribe la tuya), y en «Modelo» sale la lista de modelos de esa marca: por ejemplo, Marca «iPhone» → Modelo «17 Pro Max». RAM y almacenamiento también tienen sugerencias, y el IMEI 1 y el IMEI 2 se comprueban al momento (15 dígitos).</p>
+        <p class="hint">Añade una línea por cada cosa, como en Sr. Lugo Phone. El título de cada artículo se genera solo con Marca + Modelo + Almacenamiento (ej.: «iPhone 17 Pro Max 256 GB»), sin rellenarlo aparte. En «Marca» se despliega una lista larga para elegir (o escribe la tuya), y en «Modelo» sale la lista de modelos de esa marca: por ejemplo, Marca «iPhone» → Modelo «17 Pro Max». RAM y almacenamiento también tienen sugerencias, y el IMEI 1 y el IMEI 2 se comprueban al momento (15 dígitos). Solo para cosas sin marca ni modelo (un servicio, unos lápices…) hay al final de cada línea una descripción libre opcional: si la rellenas, manda como título.</p>
         <div id="items"></div>
         <button type="button" class="additem" id="addItem">+ Añadir otra línea</button>
         <div class="grid" style="margin-top:16px">
@@ -1086,7 +1086,6 @@ function itemHTML(){
   return '<div class="item-top"><span class="tag">LÍNEA '+itemSeq+'</span><strong class="item-title">Artículo</strong>'+
     '<button type="button" class="remove">Quitar</button></div>'+
     '<div class="grid">'+
-    '<label class="field full"><span>Nombre / descripción <b>*</b></span><input class="f-name" autocomplete="off" placeholder="Ej.: iPhone 17 Pro Max 256 GB"></label>'+
     '<label class="field"><span>Marca</span><input class="f-brand" list="brandList" autocomplete="off" placeholder="Escribe o elige una marca"></label>'+
     '<label class="field"><span>Modelo</span><input class="f-model" list="'+modelListId+'" autocomplete="off" placeholder="Elige de la lista o escríbelo"><datalist class="model-list" id="'+modelListId+'"></datalist></label>'+
     '<label class="field"><span>Color</span><input class="f-color" autocomplete="off" placeholder="Negro, gris, talla 42…"></label>'+
@@ -1097,6 +1096,7 @@ function itemHTML(){
     '<label class="field"><span>IMEI 2</span><input class="f-imei2 money" autocomplete="off" inputmode="numeric" placeholder="15 dígitos (si tiene)"><small class="feedback" aria-live="polite"></small></label>'+
     '<label class="field"><span>N.º serie</span><input class="f-serial money" autocomplete="off" placeholder="Opcional"><small class="feedback" aria-live="polite"></small></label>'+
     '<label class="field"><span>Accesorios</span><input class="f-includes" autocomplete="off" placeholder="Caja, cargador, funda…"></label>'+
+    '<label class="field full"><span>Descripción libre (opcional)</span><input class="f-desc" autocomplete="off" placeholder="Solo si no tiene marca/modelo: ej.: servicio de… , lápices…"><small class="docnum-note">Déjala vacía y el título saldrá solo de Marca + Modelo + Almacenamiento. Si la rellenas, será el título del artículo.</small></label>'+
     '<label class="field"><span>Cantidad</span><input class="f-qty money" type="number" min="1" step="1" inputmode="numeric" value="1"></label>'+
     '<label class="field"><span>Precio unitario (€) <b>*</b></span><input class="f-price money" type="number" min="0" step="0.01" inputmode="decimal" placeholder="0,00"></label>'+
     '</div>';
@@ -1132,7 +1132,10 @@ function readItems(){
   var out=[];
   document.querySelectorAll(".item").forEach(function(it){
     var g=function(cls){var el=it.querySelector(cls);return el?el.value.trim():""};
-    out.push({name:g(".f-name"),brand:g(".f-brand"),model:g(".f-model"),
+    /* «desc» es la descripción libre opcional. Se guarda también como
+       «name» para que historiales y copias de versiones anteriores
+       sigan leyéndola sin perder nada. */
+    out.push({desc:g(".f-desc"),name:g(".f-desc"),brand:g(".f-brand"),model:g(".f-model"),
       color:g(".f-color"),ram:g(".f-ram"),storage:g(".f-storage"),state:g(".f-state"),
       imei1:g(".f-imei1"),imei2:g(".f-imei2"),serial:g(".f-serial"),includes:g(".f-includes"),
       /* «variant» era el antiguo «Color / talla / medida»: se conserva
@@ -1143,11 +1146,60 @@ function readItems(){
   return out;
 }
 /* Título y detalle compacto de una línea para el documento, el resumen
-   copiado y el WhatsApp: marca y modelo, color, RAM, almacenamiento y
-   estado en una línea; IMEI 1, IMEI 2, n.º de serie y accesorios en
-   otra. Así todo cabe sin apretar la hoja A4 única. */
+   copiado y el WhatsApp. El título se genera solo con Marca + Modelo +
+   Almacenamiento (ej.: «iPhone 17 Pro Max 256 GB»): ya no hay campo
+   «Nombre / descripción» que lo duplique. Solo manda la descripción
+   libre opcional («desc») cuando se rellena, para artículos o servicios
+   sin marca ni modelo. Los documentos guardados con el antiguo campo
+   «name» se migran al vuelo: si ese nombre solo repetía marca, modelo
+   y/o almacenamiento, se usa el título automático; si decía algo más
+   (ej.: «Tablet Samsung Galaxy Tab A11+ 128 GB»), se conserva tal cual
+   como título, sin perder nada. El detalle va compacto debajo: color,
+   RAM y estado en una línea; IMEI 1, IMEI 2, n.º de serie y accesorios
+   en otra, para que todo siga cabiendo en la hoja A4 única. */
+function normTitle(v){
+  return String(v||"").trim().toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"")
+    .replace(/(\d)\s*(gb|tb)\b/g,"$1$2").replace(/\s+/g," ");
+}
+function autoTitle(i){
+  var parts=[i.brand,i.model].filter(Boolean);
+  var storage=specText(i.storage,"storage");
+  /* Si el modelo ya lleva el almacenamiento escrito, no se repite. */
+  if(storage&&normTitle(parts.join(" ")).indexOf(normTitle(storage))<0)parts.push(storage);
+  return parts.join(" ");
+}
+function itemDesc(i){return String((i&&i.desc)||(i&&i.name)||"").trim()}
+function descIsRedundant(i){
+  var desc=itemDesc(i);
+  if(!desc)return true;
+  if(!i.brand&&!i.model)return false;
+  var n=normTitle(desc);
+  return n===normTitle(autoTitle(i))||
+    n===normTitle([i.brand,i.model].filter(Boolean).join(" "))||
+    n===normTitle(i.model)||n===normTitle(i.brand);
+}
 function itemTitle(i){
-  return i.name||[i.brand,i.model].filter(Boolean).join(" ")||"Sin descripción";
+  if(!descIsRedundant(i))return itemDesc(i);
+  return autoTitle(i)||itemDesc(i)||"Sin descripción";
+}
+/* Migración de una línea guardada con el antiguo «Nombre / descripción»
+   al abrirla o importarla: si el nombre solo repetía marca/modelo (y el
+   almacenamiento, que se rescata al campo Almacenamiento si estaba
+   vacío), la descripción libre queda vacía y el título sale automático,
+   idéntico. Si el nombre decía algo más, se conserva entero en la
+   descripción libre y sigue mandando como título. */
+function migrateDesc(d){
+  var desc=itemDesc(d),storage=String(d.storage||"").trim();
+  if(!desc)return{desc:"",storage:storage};
+  var probe={desc:desc,brand:d.brand,model:d.model,storage:storage};
+  if(descIsRedundant(probe))return{desc:"",storage:storage};
+  if(!storage&&(d.brand||d.model)){
+    var head=[d.brand,d.model].filter(Boolean).join(" ");
+    var rest=desc.slice(head.length).trim();
+    if(normTitle(desc).indexOf(normTitle(head)+" ")===0&&/^\d+([.,]\d+)?\s*(GB|TB)$/i.test(rest))
+      return{desc:"",storage:rest.replace(/\s+/g," ").toUpperCase().replace(/(\d)(GB|TB)$/,"$1 $2")};
+  }
+  return{desc:desc,storage:storage};
 }
 function specText(v,kind){
   v=String(v||"").trim();
@@ -1158,13 +1210,16 @@ function specText(v,kind){
 }
 function itemDetailLines(i){
   var specs=[];
-  /* Sin nombre, el título ya es «Marca Modelo»: no se repite debajo. */
-  if(i.name&&(i.brand||i.model))specs.push([i.brand,i.model].filter(Boolean).join(" "));
+  /* Con título automático, marca, modelo y almacenamiento ya van en el
+     título: no se repiten debajo. Solo si manda la descripción libre
+     se detallan debajo, para no perder el dato. */
+  var auto=descIsRedundant(i);
+  if(!auto&&(i.brand||i.model))specs.push([i.brand,i.model].filter(Boolean).join(" "));
   var color=i.color||i.variant;
   if(color)specs.push(color);
   var ram=specText(i.ram,"ram"),storage=specText(i.storage,"storage");
   if(ram)specs.push(ram);
-  if(storage)specs.push(storage);
+  if(storage&&!auto)specs.push(storage);
   if(i.state&&i.state.indexOf("No aplica")!==0)specs.push("Estado: "+i.state);
   var ids=[];
   if(i.imei1)ids.push("IMEI 1: "+i.imei1);
@@ -1540,6 +1595,13 @@ function render(){
   $("pSigns").classList.toggle("only-seller",!buyerSig);
   validateSerials();
   updateDocNumFeedback();
+  /* La cabecera de cada línea muestra el título que saldrá en el
+     documento: el automático (Marca + Modelo + Almacenamiento) o la
+     descripción libre si se ha rellenado. */
+  document.querySelectorAll(".item").forEach(function(it,i){
+    var titleEl=it.querySelector(".item-title");
+    if(titleEl)titleEl.textContent=(t.items[i]&&itemTitle(t.items[i])!=="Sin descripción")?itemTitle(t.items[i]):doc.col;
+  });
 
   $("pNum").textContent=$("docNum").value.trim()||"—";
   document.querySelectorAll(".wm-line").forEach(function(s){s.textContent="SR.LUGO SERVICES"});
@@ -1783,11 +1845,16 @@ function applyState(s){
   document.querySelectorAll(".item").forEach(function(it,i){
     var d=items[i]||{};
     var set=function(cls,v){var el=it.querySelector(cls);if(el)el.value=v==null?"":v};
-    set(".f-name",d.name);set(".f-brand",d.brand);set(".f-model",d.model);set(".f-state",d.state||"Usado — buen estado");
-    /* Documentos anteriores: el color vivía en «variant» y el IMEI en
-       «serial» (campo único de identificación). Se reparten en los
-       campos nuevos de Sr. Lugo Phone sin perder nada. */
-    set(".f-color",d.color||d.variant);set(".f-ram",d.ram);set(".f-storage",d.storage);
+    set(".f-brand",d.brand);set(".f-model",d.model);set(".f-state",d.state||"Usado — buen estado");
+    /* Documentos anteriores: el color vivía en «variant», el IMEI en
+       «serial» (campo único de identificación) y el título en el campo
+       «Nombre / descripción» («name»), ya retirado. Se reparten en los
+       campos actuales sin perder nada: el nombre que solo duplicaba
+       marca/modelo/almacenamiento desaparece y el título sale
+       automático; el que decía algo más queda en la descripción libre. */
+    var mig=migrateDesc(d);
+    set(".f-desc",mig.desc);
+    set(".f-color",d.color||d.variant);set(".f-ram",d.ram);set(".f-storage",mig.storage);
     set(".f-imei1",d.imei1||(isIMEI(d.serial)?d.serial:""));
     set(".f-imei2",d.imei2);
     set(".f-serial",(d.imei1||d.imei2||!isIMEI(d.serial))?d.serial:"");
@@ -1809,7 +1876,7 @@ function storeHistory(arr){return lsSet(LS_HIST,JSON.stringify(arr))}
 function saveToHistory(){
   ensureDocNum();
   var state=collectState();
-  var hasContent=state.buyerName||state.items.some(function(i){return i.name||i.brand||i.model});
+  var hasContent=state.buyerName||state.items.some(function(i){return i.desc||i.brand||i.model});
   if(!hasContent){toast("Rellena al menos el comprador o un artículo antes de guardar.");return}
   var arr=loadHistory(),idx=-1;
   arr.forEach(function(x,i){if(x.id===state.id)idx=i});
@@ -1829,7 +1896,7 @@ function renderHistory(){
   var q=($("historySearch").value||"").trim().toLowerCase();
   var shown=arr.filter(function(s){
     if(!q)return true;
-    var hay=[s.buyerName,s.docNum,(DOCS[s.docType]||{}).title].concat((s.items||[]).map(function(i){return [i.name,i.brand,i.model,i.color||i.variant,i.imei1,i.imei2,i.serial].filter(Boolean).join(" ")})).join(" ").toLowerCase();
+    var hay=[s.buyerName,s.docNum,(DOCS[s.docType]||{}).title].concat((s.items||[]).map(function(i){return [itemTitle(i),i.desc,i.name,i.brand,i.model,i.storage,i.color||i.variant,i.imei1,i.imei2,i.serial].filter(Boolean).join(" ")})).join(" ").toLowerCase();
     return hay.indexOf(q)>=0;
   });
   if(!arr.length){
@@ -2000,7 +2067,7 @@ function updateDocNumFeedback(){
 /* ---- copia de seguridad: exportar / importar el historial completo ---- */
 var pendingImport=null;
 function isBlankDoc(){
-  return !$("buyerName").value.trim()&&readItems().every(function(i){return !i.name&&!i.brand&&!i.model});
+  return !$("buyerName").value.trim()&&readItems().every(function(i){return !i.desc&&!i.brand&&!i.model});
 }
 function exportBackup(){
   var arr=loadHistory(),sig=lsGet(LS_SIG)||"";
@@ -2034,13 +2101,18 @@ function cleanImportedDoc(s){
   var items=(Array.isArray(s.items)?s.items:[])
     .filter(function(i){return i&&typeof i==="object"&&!Array.isArray(i)})
     .map(function(i){
-      /* Copias anteriores: «variant» era el color y «serial» podía ser
-         el IMEI; se migran a los campos nuevos igual que al abrir. */
+      /* Copias anteriores: «variant» era el color, «serial» podía ser
+         el IMEI y «name» era el antiguo «Nombre / descripción»; se
+         migran a los campos actuales igual que al abrir, sin perder
+         nada (la descripción se guarda como «desc» y también como
+         «name» para versiones anteriores). */
       var color=importStr(i.color)||importStr(i.variant);
       var serial=importStr(i.serial),imei1=importStr(i.imei1),imei2=importStr(i.imei2);
       if(!imei1&&isIMEI(serial)){imei1=serial;serial=""}
-      return{name:importStr(i.name),brand:importStr(i.brand),model:importStr(i.model),
-        color:color,ram:importStr(i.ram),storage:importStr(i.storage),
+      var mig=migrateDesc({desc:importStr(i.desc),name:importStr(i.name),
+        brand:importStr(i.brand),model:importStr(i.model),storage:importStr(i.storage)});
+      return{desc:mig.desc,name:mig.desc,brand:importStr(i.brand),model:importStr(i.model),
+        color:color,ram:importStr(i.ram),storage:mig.storage,
         state:importStr(i.state)||"Usado — buen estado",variant:color,
         imei1:imei1,imei2:imei2,serial:serial,includes:importStr(i.includes),
         qty:Math.max(1,num(i.qty)||1),price:num(i.price)};
