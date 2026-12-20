@@ -732,6 +732,16 @@ table.p-items td{padding:.55em .4em;border-bottom:1px solid #e2e2e2;color:#222}
           <label class="field"><span>Descuento (€)</span><input id="discount" class="money" type="number" min="0" step="0.01" inputmode="decimal" placeholder="0,00"></label>
           <label class="field"><span>Envío / otros (€)</span><input id="shipping" class="money" type="number" min="0" step="0.01" inputmode="decimal" placeholder="0,00"></label>
         </div>
+        <label class="toggle" style="margin-top:14px">
+          <input type="checkbox" id="vatToggle" role="switch">
+          <span class="track" aria-hidden="true"><span class="thumb"></span></span>
+          <span class="ttext">Desglosar IVA en el documento
+            <span class="tsub">Para cuando el comprador necesita factura con IVA deducible. Los precios se entienden con IVA incluido y el documento muestra base imponible, cuota de IVA y total.</span>
+          </span>
+        </label>
+        <div class="grid" id="vatRow" style="margin-top:14px;display:none">
+          <label class="field"><span>Tipo de IVA (%)</span><input id="vatRate" class="money" type="number" min="0" max="100" step="0.01" inputmode="decimal" value="21"></label>
+        </div>
       </section>
 
       <!-- 04 Pago y garantía -->
@@ -1257,7 +1267,11 @@ function totals(){
   var items=readItems(),sub=0;
   items.forEach(function(i){sub+=i.qty*i.price});
   var disc=num($("discount").value),ship=num($("shipping").value);
-  return{items:items,sub:sub,disc:disc,ship:ship,total:Math.max(0,sub-disc+ship)};
+  var total=Math.max(0,sub-disc+ship);
+  var vatOn=!!($("vatToggle")&&$("vatToggle").checked),vatRate=vatOn?Math.max(0,num($("vatRate").value)):0;
+  var base=vatOn&&vatRate>0?Math.round(total/(1+vatRate/100)*100)/100:total;
+  var vat=vatOn?Math.round((total-base)*100)/100:0;
+  return{items:items,sub:sub,disc:disc,ship:ship,total:total,vatOn:vatOn,vatRate:vatRate,base:base,vat:vat};
 }
 
 /* ---- guardado local (solo en este navegador/dispositivo) ---- */
@@ -1719,6 +1733,10 @@ function render(){
   var th='<div class="row"><span>Subtotal</span><span>'+eur(t.sub)+"</span></div>";
   if(t.disc>0)th+='<div class="row"><span>Descuento</span><span>−'+eur(t.disc)+"</span></div>";
   if(t.ship>0)th+='<div class="row"><span>Envío / otros</span><span>'+eur(t.ship)+"</span></div>";
+  if(t.vatOn){
+    th+='<div class="row"><span>Base imponible</span><span>'+eur(t.base)+"</span></div>";
+    th+='<div class="row"><span>IVA ('+String(t.vatRate).replace(".",",")+' %)</span><span>'+eur(t.vat)+"</span></div>";
+  }
   th+='<div class="row grand"><span>Total</span><span>'+eur(t.total)+"</span></div>";
   var paid=status==="pagado"?t.total:Math.min(t.total,num($("paidAmount").value));
   if(status!=="pagado"&&type!=="presupuesto"){
@@ -1797,6 +1815,7 @@ function render(){
   $("pSignBuyerRole").textContent=doc.buyer;
   updateQR(doc,t.total);
 }
+$("vatToggle").addEventListener("change",function(){$("vatRow").style.display=$("vatToggle").checked?"":"none";render()});
 document.addEventListener("input",render);
 document.addEventListener("change",render);
 
@@ -1814,6 +1833,7 @@ function summaryText(){
   lines.push("");
   if(t.disc>0)lines.push("Descuento: −"+eur(t.disc));
   if(t.ship>0)lines.push("Envío/otros: "+eur(t.ship));
+  if(t.vatOn){lines.push("Base imponible: "+eur(t.base));lines.push("IVA ("+String(t.vatRate).replace(".",",")+" %): "+eur(t.vat))}
   lines.push("TOTAL: "+eur(t.total)+" ("+importeLetras(t.total)+")");
   lines.push("Pago: "+pillValue("payMethod")+" · "+({pagado:"Pagado completo",senal:"Señal a cuenta",pendiente:"Pendiente"})[pillValue("payStatus")]);
   lines.push("Garantía: "+pillValue("warranty"));
@@ -1867,6 +1887,7 @@ function whatsappText(){
     itemDetailLines(i).forEach(function(d){lines.push("  "+d.text)});
   });
   lines.push("");
+  if(t.vatOn){lines.push("Base imponible: "+eur(t.base));lines.push("IVA ("+String(t.vatRate).replace(".",",")+" %): "+eur(t.vat))}
   lines.push("TOTAL: "+eur(t.total));
   lines.push("Pago: "+pillValue("payMethod")+" · "+({pagado:"Pagado completo",senal:"Señal a cuenta",pendiente:"Pendiente"})[pillValue("payStatus")]);
   lines.push("Garantía: "+pillValue("warranty"));
@@ -1908,7 +1929,7 @@ function collectState(){
     docType:pillValue("docType"),docNum:$("docNum").value.trim(),docDate:$("docDate").value,docPlace:$("docPlace").value.trim(),
     sellerName:$("sellerName").value.trim(),sellerId:$("sellerId").value.trim(),sellerPhone:$("sellerPhone").value.trim(),sellerAddr:$("sellerAddr").value.trim(),
     buyerName:$("buyerName").value.trim(),buyerId:$("buyerId").value.trim(),buyerPhone:$("buyerPhone").value.trim(),buyerAddr:$("buyerAddr").value.trim(),
-    items:t.items,discount:$("discount").value,shipping:$("shipping").value,
+    items:t.items,discount:$("discount").value,shipping:$("shipping").value,vatOn:t.vatOn,vatRate:$("vatRate").value,
     payMethod:pillValue("payMethod"),payStatus:pillValue("payStatus"),paidAmount:$("paidAmount").value,dueDate:$("dueDate").value,
     warranty:pillValue("warranty"),notes:$("notes").value,
     buyerSig:$("buyerSigToggle").checked,sigSeller:sigData.sigSeller,sigBuyer:sigData.sigBuyer,
@@ -1923,6 +1944,7 @@ function applyState(s){
   $("sellerName").value=s.sellerName||"";$("sellerId").value=s.sellerId||"";$("sellerPhone").value=s.sellerPhone||"";$("sellerAddr").value=s.sellerAddr||"";
   $("buyerName").value=s.buyerName||"";$("buyerId").value=s.buyerId||"";$("buyerPhone").value=s.buyerPhone||"";$("buyerAddr").value=s.buyerAddr||"";
   $("discount").value=s.discount||"";$("shipping").value=s.shipping||"";
+  $("vatToggle").checked=!!s.vatOn;$("vatRate").value=s.vatRate||"21";$("vatRow").style.display=s.vatOn?"":"none";
   $("paidAmount").value=s.paidAmount||"";$("dueDate").value=s.dueDate||"";$("notes").value=s.notes||"";
   $("buyerSigToggle").checked=!!s.buyerSig;
   $("items").innerHTML="";itemSeq=0;
@@ -2066,6 +2088,7 @@ $("btnClear").addEventListener("click",function(){
   $("items").innerHTML="";itemSeq=0;addItem();
   var cvB=$("sigBuyer");cvB.getContext("2d").clearRect(0,0,cvB.width,cvB.height);sigData.sigBuyer="";
   $("buyerSigToggle").checked=false;
+  $("vatToggle").checked=false;$("vatRate").value="21";$("vatRow").style.display="none";
   currentHistoryId=null;
   issuedDocNum="";
   restoreDefaultSignature();
@@ -2215,7 +2238,7 @@ function cleanImportedDoc(s){
     docNum:importStr(s.docNum),docDate:importStr(s.docDate),docPlace:importStr(s.docPlace),
     sellerName:importStr(s.sellerName),sellerId:importStr(s.sellerId),sellerPhone:importStr(s.sellerPhone),sellerAddr:importStr(s.sellerAddr),
     buyerName:importStr(s.buyerName),buyerId:importStr(s.buyerId),buyerPhone:importStr(s.buyerPhone),buyerAddr:importStr(s.buyerAddr),
-    items:items,discount:importStr(s.discount),shipping:importStr(s.shipping),
+    items:items,discount:importStr(s.discount),shipping:importStr(s.shipping),vatOn:!!s.vatOn,vatRate:importStr(s.vatRate)||"21",
     payMethod:importStr(s.payMethod)||"Efectivo",payStatus:importStr(s.payStatus)||"pagado",
     paidAmount:importStr(s.paidAmount),dueDate:importStr(s.dueDate),
     warranty:importStr(s.warranty)||"12 meses",notes:importStr(s.notes),
