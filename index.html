@@ -1736,6 +1736,7 @@ function render(){
   if(t.vatOn){
     th+='<div class="row"><span>Base imponible</span><span>'+eur(t.base)+"</span></div>";
     th+='<div class="row"><span>IVA ('+String(t.vatRate).replace(".",",")+' %)</span><span>'+eur(t.vat)+"</span></div>";
+    th+='<div class="row" style="display:block;text-align:right;font-size:.92em">Base imponible de '+eur(t.base)+', + IVA de '+eur(t.vat)+' para un total de '+eur(t.total)+'</div>';
   }
   th+='<div class="row grand"><span>Total</span><span>'+eur(t.total)+"</span></div>";
   var paid=status==="pagado"?t.total:Math.min(t.total,num($("paidAmount").value));
